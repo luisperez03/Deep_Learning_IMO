@@ -12,11 +12,12 @@ kernelspec:
 (sec-avance-colab)=
 # Resultados recibidos de Colab
 
-El paquete `tesis_imo_e3_secuencia_v4-20261128T013803Z-1-001.zip` contiene veinte corridas
-completas del original y nueve de SegFormer corregido. Se verificaron configuración,
-identidad, huella de cada mejor checkpoint, número de épocas y coincidencia entre la mejor
-validación del historial y `result.json`. El nombre del archivo usa fecha UTC; este registro
-se integra en la jornada local del 27 de noviembre.
+La campaña está completa: 120 corridas verificadas, doce modelos con diez semillas cada uno (los dos brazos del
+original y los diez rivales). El inventario `inventario_campana.csv` de la carpeta de la campaña registra, para cada
+corrida, su carpeta y su estado; se verificaron configuración, identidad, huella del mejor checkpoint, número de épocas
+y coincidencia entre la mejor validación del historial y `result.json`. En los rivales del E2, las semillas 11 a 71 son
+las del benchmark y las 89 a 107 se entrenaron en el E3 con la misma receta. Los datos de este capítulo se generan con
+`scripts/avance_desde_inventario.py` del tablero (repositorio `hazmat13-e3`).
 
 ## Resultados de validación
 
@@ -35,8 +36,9 @@ print('Diferencia media pareada UNet-AT − base:',round(report['diferencia_val_
 
 Cada valor corresponde al mejor Dice por grupo en validación de una corrida, utilizado
 para seleccionar época. La dispersión es entre semillas; no es un intervalo de confianza.
-SegFormer aún tiene una semilla pendiente y su media puede cambiar. No se combinan estos
-valores con la tabla histórica de test del E2.
+No se combinan estos valores con la tabla histórica de test del E2. En las compactas a0498, las semillas 11 a 71
+sirvieron para elegir la arquitectura y las 89 a 107 rinden algo menos (sesgo de selección esperado): la media de
+diez semillas es la cifra que se usa.
 
 ## Comparación de los dos brazos
 
@@ -55,11 +57,11 @@ ax.legend(title='Semilla',bbox_to_anchor=(1.02,1),loc='upper left',fontsize=8)
 fig.tight_layout();plt.show()
 ```
 
-UNet-AT obtiene media 0,7862 frente a 0,8077 de su base: diferencia −0,0215.
-El resultado no respalda una mejora global en esta validación. No se declara todavía
-refutada o confirmada la hipótesis específica del tercil pequeño, porque requiere
-evaluación por tamaño y la comparación final definida en el protocolo. Tampoco se
-atribuye la diferencia a C1 o C2 sin sus ablaciones.
+UNet-AT obtiene media 0,7862 frente a 0,8077 de su base: diferencia −0,0215. Validación no respalda una mejora
+global. La hipótesis del tercil pequeño y la atribución a C1 o C2 se deciden en test: {ref}`sec-test-original`.
+
+Una versión exploratoria, t4 (hasta 50 épocas y reducción de la tasa de aprendizaje en meseta), se eligió después de
+ver validación y se declaró antes de abrir test; alcanza 0,8087 de media en validación con diez semillas.
 
 ## Curvas de entrenamiento y validación
 
@@ -90,6 +92,6 @@ El artefacto representativo del original se selecciona por la mediana inferior d
 entre las diez semillas (semilla 11). La demostración aplica el posproceso C2 completo;
 la salida de probabilidad del núcleo por sí sola no es la máscara final del rótulo.
 
-Faltan la última semilla de SegFormer, las nuevas corridas de los demás rivales y la revisión
-previa a la evaluación final. La inspección visual de test se mantiene separada del cierre
-estadístico. Los capítulos previos sobre limitaciones y tareas abiertas siguen aplicándose.
+La evaluación única en test del original está hecha ({ref}`sec-test-original`). Falta la de los cien checkpoints
+de los rivales, que se corre en Colab con `experiments/evaluar_test_campana.py`. La inspección visual de test se
+mantiene separada del cierre estadístico.

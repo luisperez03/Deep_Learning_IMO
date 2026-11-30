@@ -12,11 +12,11 @@ kernelspec:
 (sec-resultados)=
 # Resultados
 
-```{admonition} Actualización: paquete de Colab recibido
+```{admonition} Actualización del 30 de noviembre: campaña completa y test del original
 :class: note
-Se integraron 20 corridas del original y 9 de SegFormer, verificadas contra sus checkpoints.
-Las tablas, curvas y la lectura de estos resultados están en {ref}`sec-avance-colab`.
-Las menciones a evaluación pendiente se refieren al cierre final, no a la ausencia de entrenamiento.
+La campaña quedó completa: 120 de 120 corridas verificadas en validación ({ref}`sec-avance-colab`). El original se
+evaluó una sola vez en test: la hipótesis queda refutada y la ablación muestra que C2 aporta y C1 resta
+({ref}`sec-test-original`). El contraste contra los diez rivales espera su evaluación en test.
 ```
 
 

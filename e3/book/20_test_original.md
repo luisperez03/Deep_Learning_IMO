@@ -1,0 +1,113 @@
+---
+jupytext:
+  text_representation:
+    extension: .md
+    format_name: myst
+kernelspec:
+  display_name: Python libro E3
+  language: python
+  name: python3
+---
+
+(sec-test-original)=
+# Test del original: evaluación única
+
+Este capítulo informa la parte de la evaluación final que solo involucra al modelo original: la hipótesis (H1a y H1b,
+protocolo §6) y la ablación 2³ con el contraste frente a OKR (§8). El contraste confirmatorio contra los diez rivales
+(§5) espera la evaluación de sus cien corridas en Colab y se informará en {ref}`sec-resultados`.
+
+## Cómo se evaluó
+
+- **Declaración previa.** Cada versión del original se declaró en `test_final/declaraciones.json` antes de la primera
+  apertura de test: v1 desde el protocolo congelado (`e3-protocolo-v2`), y t4, su base y la v3 con hora UTC y regla
+  de decisión. Las versiones posteriores a ver validación son exploratorias y no reemplazan a v1.
+- **Congelamiento.** `congelamiento_pretest.json` fija la lista cerrada de corridas con el SHA-256 de cada checkpoint.
+- **Control previo.** Antes de abrir test, cada uno de los 30 checkpoints (20 de v1 y 10 de t4) reprodujo su Dice de
+  validación registrado dentro de 0,002; la mayor diferencia fue 0,0005.
+- **Una sola vez.** `sello.json` registra la primera apertura (2026-11-30, 04:48 UTC) y la huella de cada corrida
+  evaluada; ninguna se evalúa dos veces.
+- **Métrica.** Dice por grupo: media de las imágenes de cada grupo en cada semilla y luego media de las diez semillas.
+  El tercil chico son los 41 grupos (de 122) con menor área etiquetada media, definidos con las etiquetas, sin modelo.
+- **Cálculo.** `test_final/analizar_original_sin_rivales.py` repite, con las mismas funciones y la misma semilla del
+  bootstrap (20261130), lo que hará `analizar_test_e3.py`; con datos sintéticos ambos dan cifras idénticas.
+
+```{code-cell} python3
+:tags: [hide-input]
+import json
+from pathlib import Path
+import pandas as pd
+t = json.loads(Path('../data/test_original.json').read_text(encoding='utf-8'))
+display(pd.DataFrame([{'Modelo': m['nombre'], 'Dice por grupo (122)': round(m['dice'], 4),
+                       'Tercil chico (41)': round(m['dice_chico'], 4)} for m in t['modelos']]).style.hide(axis='index'))
+```
+
+## Hipótesis: refutada
+
+```{code-cell} python3
+:tags: [hide-input]
+h1a, h1b = t['H1a'], t['H1b']
+print(f"H1a (tercil chico, UNet-AT − base): d = {h1a['media_d']:.4f}; IC 95 % [{h1a['ic95'][0]:.4f}, {h1a['ic95'][1]:.4f}]; "
+      f"p Wilcoxon {h1a['p_wilcoxon']:.3f}, bootstrap {h1a['p_bootstrap']:.3f}, t {h1a['p_t']:.3f}; cumple: {h1a['cumple']}")
+print(f"H1b (122 grupos): d = {h1b['media_d']:.4f}; IC 90 % [{h1b['ic90'][0]:.4f}, {h1b['ic90'][1]:.4f}]; cumple: {h1b['cumple']}")
+print('Hipótesis refutada:', t['refutada'])
+```
+
+H1a pedía que UNet-AT superara a su base en el tercil chico por al menos 0,02, con las tres pruebas significativas y
+el IC 95 % por encima de cero. La diferencia observada es −0,007 y su intervalo contiene el cero: no hay mejora en los
+rótulos pequeños. H1b pedía que en los 122 grupos el límite inferior del IC 90 % quedara por encima de −0,02; queda en
+−0,029, así que tampoco se sostiene la no inferioridad. Según la regla congelada, basta que falle una para refutar la
+hipótesis; fallan las dos. El resultado coincide con lo que anticipaba validación (−0,0215 entre los brazos).
+
+## Ablación 2³
+
+```{code-cell} python3
+:tags: [hide-input]
+nombres = {'C1': 'C1 (cabeza auxiliar, g0 = 4)', 'C2a': 'C2a (expansión consistente)', 'C2b': 'C2b (inglete)',
+           'C1xC2a': 'C1 × C2a', 'C1xC2b': 'C1 × C2b', 'C2axC2b': 'C2a × C2b', 'C1xC2axC2b': 'C1 × C2a × C2b'}
+display(pd.DataFrame([{'Efecto': nombres[k], 'Estimación': round(e['efecto'], 4),
+                       'IC 95 %': f"[{e['ic95'][0]:.4f}, {e['ic95'][1]:.4f}]"} for k, e in t['efectos'].items()])
+        .style.hide(axis='index'))
+display(pd.DataFrame([{'Celda': v, 'd (122 grupos)': round(c['todos'], 4), 'p máx. Holm': f"{c['p_todos']:.3g}",
+                       'd (tercil chico)': round(c['chico'], 4), 'p máx. Holm ': f"{c['p_chico']:.3g}"}
+                      for v, c in t['celdas'].items()]).style.hide(axis='index'))
+o = t['okr']
+print(f"C2 completa − OKR: {o['todos']['media_d']:.4f} [{o['todos']['ic95'][0]:.4f}, {o['todos']['ic95'][1]:.4f}] en los 122 grupos; "
+      f"{o['tercil_chico']['media_d']:.4f} [{o['tercil_chico']['ic95'][0]:.4f}, {o['tercil_chico']['ic95'][1]:.4f}] en el tercil chico")
+```
+
+El efecto principal de una pieza es la media de las cuatro celdas que la incluyen menos la media de las cuatro que no.
+La segunda tabla compara cada celda con el modelo completo (d = celda − completo), con Holm sobre las siete.
+
+Las predicciones declaradas en {ref}`sec-ablacion` se cumplen o fallan así:
+
+- *Casi toda la ganancia del tercil chico viene de C1*: **falla**. C1 resta 0,028 de Dice en promedio y su intervalo
+  no toca el cero.
+- *La ventaja desaparece al quitar C1 y no aparece con C1 sin C2a*: **falla en su primera parte**, porque no hay
+  ventaja que desaparezca: la celda sin C1 (base con C2) supera al modelo completo.
+- *El HD95 del tercil chico baja*: no se calculó en este adelanto; los CSV por imagen contienen el HD95.
+
+La pieza que sí funciona es la expansión consistente C2a (+0,022). C2 completa supera a OKR, la expansión estándar de
+DBNet, por 0,031 en el conjunto y por 0,075 en el tercil chico, con intervalos lejos del cero. El inglete C2b resta
+(−0,019). Las interacciones son pequeñas frente a los efectos principales, salvo C2a × C2b (+0,020), que indica que el
+inglete solo deja de restar cuando la expansión es consistente.
+
+## Versión exploratoria t4
+
+```{code-cell} python3
+:tags: [hide-input]
+e = t['t4_menos_v1']
+print(f"t4: validación {t['val_t4']['media']:.4f} ± {t['val_t4']['de']:.4f} (10 semillas)")
+print(f"t4 − v1 en test: {e['media_d']:.4f}; IC 95 % [{e['ic95'][0]:.4f}, {e['ic95'][1]:.4f}]")
+```
+
+t4 conserva la arquitectura y el brazo `dbnet_at`, con hasta 50 épocas y reducción de la tasa de aprendizaje en meseta.
+Se eligió con la semilla 11 en validación entre cuatro configuraciones y se declaró antes de abrir test, así que es
+exploratoria. Mejora a v1 en 0,022 y queda al nivel de la base de v1 (0,8243 frente a 0,8232): la receta más larga
+recupera lo que costaba C1, pero no lleva al original por encima de su base. Su control con la misma receta
+(`base_t4`) y la v3 están en entrenamiento; se agregarán aquí cuando se evalúen, en familias aparte.
+
+## Lectura
+
+La idea completa no mejora a la base en los rótulos pequeños, que era su objetivo, y cuesta algo de Dice en el
+conjunto. La ablación localiza la causa: la cabeza auxiliar C1 perjudica, mientras que la expansión consistente C2
+aporta y lo hace sobre todo en los rótulos pequeños. Para el trabajo futuro, C2 es la pieza que vale conservar.

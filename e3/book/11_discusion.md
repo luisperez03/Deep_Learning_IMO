@@ -19,6 +19,13 @@ La discrepancia entre OpenCV 4.10 y 4.11 mostró que la rasterización afecta la
 
 El tablero permite inspeccionar fallos sobre una misma fotografía para todas las redes disponibles. Su selección aleatoria no elimina la exposición al test ni convierte ejemplos en evidencia de superioridad.
 
-## Discusión pendiente del original
+## Discusión del original
 
-La hipótesis requiere contrastar `dbnet_at` con `dbnet` en el tercil pequeño y en el conjunto completo, con diferencias e intervalos por la unidad de análisis especificada. Las ablaciones deben separar C1 y C2. Deben revisarse potencia, familia de comparaciones y multiplicidad antes de concluir. Un resultado no significativo no probaría equivalencia; una media mayor tampoco bastaría para acreditar R3. La evaluación adicional y la revisión de novedad siguen abiertas.
+En test, UNet-AT no mejora a su base en el tercil de rótulos pequeños (d = −0,007, IC 95 % [−0,020; 0,005]) y queda
+por debajo en los 122 grupos (d = −0,021, límite inferior del IC 90 % −0,029): la hipótesis queda refutada por las dos
+condiciones ({ref}`sec-test-original`). La ablación separa las piezas: la cabeza auxiliar C1 resta (−0,028) y la
+expansión consistente C2a suma (+0,022); C2 completa supera a OKR por 0,075 en el tercil chico. El mecanismo que se
+proponía como principal (atenuar el encogimiento) es el que falla, y el secundario (expandir con la misma regla) es el
+que funciona. Un intervalo que contiene el cero en H1a no prueba equivalencia: dice que una mejora de 0,02 en los
+rótulos pequeños es poco compatible con los datos. El contraste contra los rivales (R3) y la evaluación adicional
+siguen abiertos.
