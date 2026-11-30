@@ -53,7 +53,7 @@ código, redactar borradores y verificar consistencia: Claude Code (Anthropic) y
 Codex). Cada resultado que se reporta sale de un archivo versionado y ejecutable (scripts, cuadernos y pruebas), no
 de una respuesta del asistente; las cifras se recalculan con `experiments/reproduccion_independiente.py`. Las
 decisiones de diseño, el protocolo y la interpretación son de los autores. Otras herramientas: PyTorch, ONNX Runtime,
-Dash, Jupyter Book, Google Colab (GPU NVIDIA L4), GitHub Actions y Render.
+Dash, Jupyter Book, Google Colab (GPU NVIDIA L4 y T4), GitHub Actions y Render.
 
 ```{list-table} Firmas
 :header-rows: 1
@@ -90,7 +90,9 @@ del contenedor Docker y la prueba de humo contra el contenedor.
 
 Alcance: es una reproducción automatizada desde un entorno limpio, no una reproducción por una persona ajena al
 equipo. No reentrena modelos (requiere GPU; las identidades y huellas de cada corrida las audita
-`experiments/auditar_campana.py`) ni evalúa el test del original, que no se ha evaluado.
+`experiments/auditar_campana.py`) ni repite la evaluación en test, que se hace una sola vez
+({ref}`sec-test-original`); su análisis sí se puede repetir desde los CSV por imagen con
+`test_final/analizar_original_sin_rivales.py`.
 
 (sec-anexo-humo)=
 ## Anexo B. Prueba de humo del despliegue
