@@ -17,8 +17,10 @@
 | 3 | El corrimiento calibrado en una rejilla de −0,5 a 1,0 px | Train, 200 primeras (`calibrar_ajuste.py`) | Dice del oráculo 0,969 con −0,25; de 0,86 a 0,97 en la rejilla | Fijar −0,25 provisionalmente | Lo eligió la regla fijada antes (el mayor Dice). La sensibilidad tan alta al ajuste indicaba otro problema. 2026-11-17 |
 | 4 | Diagnóstico en formas sintéticas: un cuadrado de 32 px con C1 se reconstruía con un anillo de más | Sintético (`geometria_sintetica.py`), sin datos | La bisección cruzaba en el escalón de al lado de la región correcta | Agregar el refinamiento en píxeles (`_refinar`): elegir la región que, encogida con la regla, reproduce el núcleo | Error de la inversa en un espacio discreto, no de la regla. 2026-11-17 |
 | 5 | Refinamiento en píxeles y recalibración del corrimiento | Train, 200 primeras | Dice del oráculo de 0,969 a 0,971 en toda la rejilla; elegido 0,75 (0,9707) | **Versión candidata a congelar** | El refinamiento quitó la sensibilidad al ajuste. 2026-11-17 |
+| 6 | **UNet-AT v3, enmienda** (`experiments/protocolo_v3.md`). Red: U-Net a0593. Cabezas: máscara sigmoide, más P y T con C1 como pérdida auxiliar (λ = 0,1). Inferencia: máscara ∪ C2 en componentes < 719 px. Control sin C1. Además, la base DBNet con la receta t4 | Ninguno nuevo: se decidió con el diagnóstico de v1 **en validación** (`mejora_original/plan.md` del repo de estudio) y con la corrida t4 en validación. Sin test | — (sin pruebas previas; una sola variante) | **Declarada y congelada** antes de abrir test y de entrenar; etiqueta `e3-protocolo-v3` | v1 pierde contra su base por lo que aprende con los núcleos C1 en regiones medianas y grandes, por capacidad y por poco entrenamiento. C2 funciona. La v3 se eligió **después de ver validación**: es una enmienda, y v1 sigue siendo el modelo preregistrado. 2026-11-29 |
 
-**Nd = 5** variantes evaluadas, sin contar la referencia.
+**Nd = 5** variantes evaluadas, sin contar la referencia, hasta el congelamiento de v1. **Nd = 6** con la
+enmienda v3 del 2026-11-29 (fila 6).
 
 **Vistos después de la variante 5, sin ninguna decisión posterior:**
 - El oráculo completo en las 218 imágenes de validación y en todo train (`resultados/oraculo_at.json`).
