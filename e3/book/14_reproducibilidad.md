@@ -74,7 +74,7 @@ independiente de las cifras publicadas está en {ref}`sec-anexo-reproduccion`.
   - DE entre semillas e IC 95 % por grupos en la tabla principal
   - {ref}`sec-resultados`
 * - Datos
-  - HAZMAT-13: enlace y huellas en la declaración de datos; no se redistribuyen imágenes
+  - HAZMAT-13 (MIT, MRL 2021): enlace, licencia, cita y huellas en la declaración de datos; las 218 fotografías de test se redistribuyen en el tablero con su licencia
   - `data/DATA_STATEMENT.md`
 * - Código
   - <https://github.com/luisperez03/Deep_Learning_IMO>, licencia MIT. Protocolo congelado con la etiqueta `e3-protocolo-v2` (2026-11-24, antes de las corridas); `experiments/verificar_congelamiento.py` comprueba en CI que protocolo, estándar, procedencia y bitácora no cambiaron. Reproducción independiente en {ref}`sec-anexo-reproduccion`

@@ -48,6 +48,5 @@ La página Modelos sigue el orden de la sustentación en cuatro pestañas:
    explicación quepa en el límite de 120 s del servidor gratuito. Incluye el diagnóstico por caso y el comparador de
    test.
 
-En el sitio publicado no están la galería del EDA ni el comparador de test, porque necesitan las fotografías del
-conjunto, que no se redistribuyen; en local se conectan con variables de entorno. Siguen fuera de la aplicación la
-inferencia en vivo del original y la integración de VM-UNet en la comparación.
+El comparador de test usa las 218 fotografías de test de HAZMAT-13, que se redistribuyen con su licencia MIT
+(`datos_test/LICENSE_HAZMAT13`). La galería del EDA necesita las 1.685 imágenes y queda solo en local, por tamaño.

@@ -12,7 +12,8 @@
 - **Entrenamiento:** desde cero, sin pesos preentrenados; Adam, tasa 1e-3, lote 2, hasta 30 épocas, paciencia 5.
 - **Código:** `src/geometria_at.py`, `src/original_model.py`, `training/entrenar_original.py`; procedencia y
   SHA-256 en `experiments/procedencia.md`.
-- **Licencia del código:** MIT (`LICENSE`); no cubre las fotografías ni las máscaras de HAZMAT-13.
+- **Licencia del código:** MIT (`LICENSE`). HAZMAT-13 tiene su propia licencia MIT (Copyright (c) 2021 MRL Advanced
+  Mobile Robotics Laboratory; `data/DATA_STATEMENT.md`).
 
 ## Uso previsto
 
@@ -54,7 +55,7 @@ por grupos de similitud perceptual (semilla 20261106); 234 imágenes excluidas. 
 
 - Sesgos del conjunto: fotografías de origen y fecha desconocidos, sin metadatos de adquisición, con parte proveniente de
   competencias de robótica; geografía no documentada por imagen; clases desbalanceadas.
-- Titularidad de las imágenes sin confirmar: no se redistribuyen.
+- Fotografías de origen y fecha no documentados por imagen (licencia del conjunto: MIT).
 - Riesgo de uso: una máscara incorrecta podría leerse como confirmación de ausencia de un rótulo.
 
 ## Reproducibilidad

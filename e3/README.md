@@ -52,5 +52,5 @@ Versiones en `requirements-train.txt`; cuadernos de Colab en `training/colab/`. 
 
 ## Licencia y datos
 
-La licencia del código la decide el equipo y todavía no existe `LICENSE`. La licencia de las imágenes de HAZMAT-13
-está sin confirmar: ver `data/DATA_STATEMENT.md`.
+El código tiene licencia MIT (`LICENSE`). HAZMAT-13 tiene licencia MIT de sus autores (Copyright (c) 2021 MRL Advanced
+Mobile Robotics Laboratory, <https://github.com/mrl-amrl/HAZMAT13>); detalle y cita en `data/DATA_STATEMENT.md`.

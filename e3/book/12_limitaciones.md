@@ -10,7 +10,7 @@ El documento recuperado `experiments/estandar.md` se incluye como antecedente. S
 ## Otras limitaciones
 
 - **Test observado.** Los rivales se evaluaron en E1 y E2; ahora el comparador visual permite inspeccionar las 218 imágenes. Esta exposición debe declararse en el cierre, sin usarla para ajustar recetas o seleccionar semillas. No se presenta como una evaluación confirmatoria independiente.
-- **Un solo conjunto de datos**, con licencia de imágenes sin confirmar (`data/DATA_STATEMENT.md`).
+- **Un solo conjunto de datos** (HAZMAT-13, licencia MIT; `data/DATA_STATEMENT.md`).
 - **Sin metadatos de adquisición**: la agrupación por similitud perceptual no sustituye la independencia por escena.
 - **Supuestos del teorema** violados por los datos reales (píxeles, no convexidad, errores de la red;
   {ref}`sec-teorema`).

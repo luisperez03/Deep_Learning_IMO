@@ -29,7 +29,7 @@ Release de avance: `https://github.com/luisperez03/Deep_Learning_IMO/releases/ta
 
 Las huellas de los paquetes están en `continuidad/*.sha256`. Los registros ligeros recibidos se conservan en
 `continuidad/registros_colab/`; contienen rutas del entorno de origen que deben adaptarse al equipo receptor.
-Las fotografías y máscaras reales del dataset **no se redistribuyen** en GitHub.
+Las fotografías y máscaras del dataset (MIT, MRL 2021) no se versionan en este repositorio; se descargan del enlace oficial.
 Se necesita el paquete E2 de datos y máscaras que ya usa Colab (`paquete_colab_e2_v2.zip`), las compactas
 recuperadas (`compactas_a0498_e3.zip`) y los checkpoints históricos para auditar las 120 corridas.
 Si falta alguno, solicitarlo a Luisa; no inventar rutas ni regenerar particiones.

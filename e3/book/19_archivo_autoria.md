@@ -27,8 +27,8 @@ Componentes publicados aparte:
 
 Desviación declarada respecto del protocolo (§11): el protocolo preveía servir los artefactos ONNX desde un almacén
 privado. Se publicaron en el repositorio del dashboard porque son pesos propios entrenados desde cero, sin
-preentrenamiento, y no contienen imágenes del conjunto; las fotografías y máscaras de HAZMAT-13 siguen sin
-redistribuirse.
+preentrenamiento. Las 218 fotografías de test de HAZMAT-13 y sus máscaras se publican en el mismo repositorio con la
+licencia MIT del conjunto (`datos_test/LICENSE_HAZMAT13`).
 
 ## Declaración de autoría, contribuciones y uso de herramientas
 
