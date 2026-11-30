@@ -16,3 +16,7 @@ El documento recuperado `experiments/estandar.md` se incluye como antecedente. S
   {ref}`sec-teorema`).
 - **Asimetría de esfuerzo de diseño** del original frente a los rivales (`design_log.md`).
 - **Energía solo estimada**, calibración del original solo sobre el núcleo.
+- **Localización por objeto exploratoria**: se definió después de ver test en Dice; describe, no decide.
+- **Sin punto de operación común**: cada modelo se comparó con su propio umbral, así que precisión y recall no están
+  igualados entre modelos.
+- **Test agotado**: cualquier variante nueva necesita datos de test sin usar.

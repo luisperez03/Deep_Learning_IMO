@@ -171,7 +171,7 @@ C1 ni de C2.
 ## Localización por objeto (exploratorio)
 
 El Dice premia el traslape de píxeles; un sistema que después recorta y lee el rótulo necesita, más bien, encontrar
-cada rótulo y entregar un recorte que lo contenga. Este análisis, propuesto por Luis Pérez, mide eso. Se declaró en
+cada rótulo y entregar un recorte que lo contenga. Este análisis mide eso. Se declaró en
 `test_final/declaracion_localizacion.md` y se commiteó antes de calcular nada; es posterior a ver test en Dice, así
 que es exploratorio y no cambia ningún veredicto.
 

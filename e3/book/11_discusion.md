@@ -27,5 +27,28 @@ condiciones ({ref}`sec-test-original`). La ablación separa las piezas: la cabez
 expansión consistente C2a suma (+0,022); C2 completa supera a OKR por 0,075 en el tercil chico. El mecanismo que se
 proponía como principal (atenuar el encogimiento) es el que falla, y el secundario (expandir con la misma regla) es el
 que funciona. Un intervalo que contiene el cero en H1a no prueba equivalencia: dice que una mejora de 0,02 en los
-rótulos pequeños es poco compatible con los datos. El contraste contra los rivales (R3) y la evaluación adicional
-siguen abiertos.
+rótulos pequeños es poco compatible con los datos.
+
+Contra los diez rivales, UNet-AT no supera a ninguno y cinco son significativamente mejores ({ref}`sec-resultados`).
+Parte de la explicación está en la base: UNet-AT comparte el esqueleto de la U-Net compacta, el mejor rival (0,877),
+pero su base con la representación de DBNet llega a 0,823. La representación cuesta unos 0,05 de Dice sobre la misma
+red, y C1 y C2 se montaron sobre una base que ya partía en desventaja. Las versiones exploratorias apuntan en la misma
+dirección: con más entrenamiento (t4) la base mejora tanto como UNet-AT, y la v3, sobre una red más fuerte, supera a
+seis rivales pero no a su control sin C1.
+
+El análisis exploratorio de localización por objeto matiza la lectura sin cambiarla. La familia DBNet, incluida
+UNet-AT, es la más precisa y la que menos falsos positivos comete (unos 0,14 por imagen, frente a casi uno de las
+compactas), a costa de encontrar algo menos de rótulos (94 % frente a 98 %). En precisión y falsos positivos UNet-AT
+supera a los diez rivales, pero no se distingue de su base: el perfil proviene de la representación de DBNet y no de
+C1 ni de C2. Además, la comparación se hizo en el punto de operación de cada modelo; con un umbral más alto, los
+rivales también cometerían menos falsos positivos.
+
+## Trabajo futuro
+
+- **C2 sobre una base sin el costo de la representación de DBNet**: una cabeza de máscara directa sobre la U-Net
+  compacta o la a0593, con C2 como paso de inferencia, comparada en validación con su control de la misma receta. La
+  forma de C2 probada en la v3 (unir los componentes chicos) restó; habría que diseñarla de nuevo.
+- **Comparación en un punto de operación común**: recall por objeto con un tope de falsos positivos por imagen, o un
+  costo declarado que pese más un falso positivo que un rótulo perdido, con el umbral de cada modelo elegido en
+  validación.
+- Ambas exigen un protocolo congelado antes de mirar y datos de test sin usar: el test de HAZMAT-13 ya se evaluó.
