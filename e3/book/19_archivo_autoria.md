@@ -47,6 +47,9 @@ revisaron el conjunto y responden por él en la sustentación.
 | Dashboard publicado (Render, pestañas de Modelos, explicación por oclusión, CI, prueba de humo) | Principal | Primera versión del tablero |
 | Libro E3 | Capítulos de método, protocolo y cierre | Estructura, integración de resultados y revisión editorial |
 | Reproducción independiente y congelamiento verificado | Principal | Revisión |
+| Búsqueda de la receta t4 (`hpo_extendido`) y sus 10 corridas | Revisión | Principal |
+| Enmienda v3 y controles con la misma receta (base_t4, base_v3) | Principal | Revisión |
+| Evaluación única en test, análisis y métricas secundarias | Principal | Revisión |
 
 **Uso de herramientas, incluidas las de inteligencia artificial.** Se usaron asistentes de IA para escribir y revisar
 código, redactar borradores y verificar consistencia: Claude Code (Anthropic) y asistentes de OpenAI (ChatGPT y
