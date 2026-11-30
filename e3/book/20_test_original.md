@@ -14,7 +14,7 @@ kernelspec:
 
 Este capítulo informa la parte de la evaluación final que solo involucra al modelo original: la hipótesis (H1a y H1b,
 protocolo §6) y la ablación 2³ con el contraste frente a OKR (§8). El contraste confirmatorio contra los diez rivales
-(§5) espera la evaluación de sus cien corridas en Colab y se informará en {ref}`sec-resultados`.
+(§5) está en {ref}`sec-resultados`.
 
 ## Cómo se evaluó
 
@@ -125,8 +125,8 @@ Se eligió con la semilla 11 en validación entre cuatro configuraciones y se de
 exploratoria. Mejora a v1 en 0,022, pero la receta más larga mejora también a la base: su control con la misma receta
 (`base_t4`, brazo `dbnet`, declarado a la vez que t4) llega a 0,8315. Frente a ese control, t4 queda 0,007 por debajo
 en los 122 grupos, con el intervalo entero bajo cero, y sin diferencia en el tercil chico. La conclusión de v1 no
-depende de la receta: con más entrenamiento, DBNet-AT sigue sin superar a su base. La v3 está en entrenamiento y se
-agregará en familia aparte.
+depende de la receta: con más entrenamiento, DBNet-AT sigue sin superar a su base. La v3, en familia aparte, se
+informa en la sección siguiente.
 
 ## Enmienda v3
 
@@ -143,6 +143,13 @@ if 'v3' in t:
         print(f"{nombre}: {c['todos']['media_d']:.4f} en 122 grupos; {c['tercil_chico']['media_d']:.4f} en el tercil chico "
               f"[{c['tercil_chico']['ic95'][0]:.4f}, {c['tercil_chico']['ic95'][1]:.4f}]")
     print(f"v3 − v1: {v['contra_v1']['media_d']:.4f} [{v['contra_v1']['ic95'][0]:.4f}, {v['contra_v1']['ic95'][1]:.4f}]")
+    if 'rivales' in t:
+        display(pd.DataFrame([{'Rival': r['nombre'], 'd (v3 − rival)': round(r['v3']['media_d'], 4),
+                               'IC 95 %': f"[{r['v3']['ic95'][0]:.4f}, {r['v3']['ic95'][1]:.4f}]",
+                               'p máx. Holm 10': round(r['v3']['p_max_holm'], 4),
+                               'p máx. Holm 20': round(r['v3']['p_max_holm20'], 4),
+                               'δ de Cliff': round(r['v3']['cliff'], 3), 'Supera': r['v3']['supera']}
+                              for r in sorted(t['rivales'], key=lambda r: -r['dice'])]).style.hide(axis='index'))
 else:
     print('La v3 y su control se evalúan en test cuando estén completas las 10 semillas de cada brazo (protocolo_v3.md).')
 ```
@@ -152,6 +159,14 @@ C1 como pérdida auxiliar y una salida que une la máscara con los componentes c
 sin C1. El contraste principal es v3 − base_v3 en los 122 grupos y en el tercil chico, con Holm sobre los dos; se
 declara a favor si el p más alto es menor que 0,05, la diferencia es de al menos 0,02 y el IC 95 % queda por encima de
 cero. Es exploratoria y no reemplaza a v1.
+
+El resultado es desfavorable para la idea. v3 queda por debajo de su control en los 122 grupos (−0,006) y más en el
+tercil chico (−0,016), con los intervalos enteros bajo cero. C1 en la máscara no cambia nada medible, y la unión con
+los componentes chicos de C2 resta, sobre todo en los rótulos pequeños, que eran su objetivo. Frente a los rivales,
+en su propia familia (Holm 10; la conclusión es la misma con Holm sobre 20, juntando v1 y v3), v3 supera a seis de
+diez; frente a FCN, SegNet y TransUNet la diferencia es significativa pero el δ de Cliff no llega a 0,147, y frente a
+la U-Net compacta no hay diferencia. Como el control rinde igual o mejor, esa ventaja viene de la red a0593 y no de
+C1 ni de C2.
 
 ## Lectura
 
