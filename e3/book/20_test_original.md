@@ -22,8 +22,8 @@ protocolo §6) y la ablación 2³ con el contraste frente a OKR (§8). El contra
   apertura de test: v1 desde el protocolo congelado (`e3-protocolo-v2`), y t4, su base y la v3 con hora UTC y regla
   de decisión. Las versiones posteriores a ver validación son exploratorias y no reemplazan a v1.
 - **Congelamiento.** `congelamiento_pretest.json` fija la lista cerrada de corridas con el SHA-256 de cada checkpoint.
-- **Control previo.** Antes de abrir test, cada uno de los 30 checkpoints (20 de v1 y 10 de t4) reprodujo su Dice de
-  validación registrado dentro de 0,002; la mayor diferencia fue 0,0005.
+- **Control previo.** Antes de abrir test, cada uno de los 40 checkpoints (20 de v1, 10 de t4 y 10 de base_t4)
+  reprodujo su Dice de validación registrado dentro de 0,002; la mayor diferencia fue 0,0005.
 - **Una sola vez.** `sello.json` registra la primera apertura (2026-11-30, 04:48 UTC) y la huella de cada corrida
   evaluada; ninguna se evalúa dos veces.
 - **Métrica.** Dice por grupo: media de las imágenes de cada grupo en cada semilla y luego media de las diez semillas.
@@ -84,12 +84,28 @@ Las predicciones declaradas en {ref}`sec-ablacion` se cumplen o fallan así:
   no toca el cero.
 - *La ventaja desaparece al quitar C1 y no aparece con C1 sin C2a*: **falla en su primera parte**, porque no hay
   ventaja que desaparezca: la celda sin C1 (base con C2) supera al modelo completo.
-- *El HD95 del tercil chico baja*: no se calculó en este adelanto; los CSV por imagen contienen el HD95.
+- *El HD95 del tercil chico baja*: **falla**. La diferencia es −0,49 px con un IC 95 % de −4,96 a 5,17 px y p de
+  0,43 a 0,85: no hay cambio detectable en el borde de los rótulos pequeños.
 
 La pieza que sí funciona es la expansión consistente C2a (+0,022). C2 completa supera a OKR, la expansión estándar de
 DBNet, por 0,031 en el conjunto y por 0,075 en el tercil chico, con intervalos lejos del cero. El inglete C2b resta
 (−0,019). Las interacciones son pequeñas frente a los efectos principales, salvo C2a × C2b (+0,020), que indica que el
 inglete solo deja de restar cuando la expansión es consistente.
+
+## Métricas secundarias
+
+Las secundarias preregistradas (§7) se calculan con `test_final/secundarias_original.py`, con el mismo bootstrap.
+
+| UNet-AT v1 − base | 122 grupos | Tercil chico |
+|---|---|---|
+| IoU | −0,026 [−0,035; −0,018] | −0,008 [−0,021; 0,005] |
+| HD95 (px, menor es mejor) | +1,21 [−0,90; 3,50] | −0,49 [−4,96; 5,17] |
+
+En Dice, los terciles 2 y 3 caen con UNet-AT (0,795 y 0,818 frente a 0,821 y 0,849 de la base). La brecha "tercil
+chico − resto" se achica (−0,014 frente a −0,035), pero no porque mejore el tercil chico: lo que baja es el resto. Lo
+único que apunta en la dirección del diseño es descriptivo: UNet-AT pierde menos regiones en el tercil chico (8,2 %
+frente a 9,5 % de la base), sin que eso alcance a mover el Dice. El Dice por región por intervalos de área no se puede
+calcular con los CSV por imagen, que guardan cuántas regiones hay y cuántas se pierden, no el Dice de cada una.
 
 ## Versión exploratoria t4
 
