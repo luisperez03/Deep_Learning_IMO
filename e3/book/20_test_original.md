@@ -128,6 +128,31 @@ en los 122 grupos, con el intervalo entero bajo cero, y sin diferencia en el ter
 depende de la receta: con más entrenamiento, DBNet-AT sigue sin superar a su base. La v3 está en entrenamiento y se
 agregará en familia aparte.
 
+## Enmienda v3
+
+```{code-cell} python3
+:tags: [hide-input]
+if 'v3' in t:
+    v = t['v3']
+    for amb, nombre in (('todos', '122 grupos'), ('tercil_chico', 'tercil chico')):
+        c = v['principal'][amb]
+        print(f"v3 − base_v3 ({nombre}): {c['media_d']:.4f}; IC 95 % [{c['ic95'][0]:.4f}, {c['ic95'][1]:.4f}]; "
+              f"p máx. Holm {c['p_max_holm']:.3g}; a favor: {c['a_favor']}")
+    for k, nombre in (('c1_mascara_menos_base', 'C1 (máscara v3 − base_v3)'), ('c2_en_inferencia', 'C2 (v3 − máscara v3)')):
+        c = v[k]
+        print(f"{nombre}: {c['todos']['media_d']:.4f} en 122 grupos; {c['tercil_chico']['media_d']:.4f} en el tercil chico "
+              f"[{c['tercil_chico']['ic95'][0]:.4f}, {c['tercil_chico']['ic95'][1]:.4f}]")
+    print(f"v3 − v1: {v['contra_v1']['media_d']:.4f} [{v['contra_v1']['ic95'][0]:.4f}, {v['contra_v1']['ic95'][1]:.4f}]")
+else:
+    print('La v3 y su control se evalúan en test cuando estén completas las 10 semillas de cada brazo (protocolo_v3.md).')
+```
+
+La v3 se declaró en `experiments/protocolo_v3.md` antes de abrir test: la red de la U-Net a0593 con cabeza de máscara,
+C1 como pérdida auxiliar y una salida que une la máscara con los componentes chicos de C2. Su control es la misma red
+sin C1. El contraste principal es v3 − base_v3 en los 122 grupos y en el tercil chico, con Holm sobre los dos; se
+declara a favor si el p más alto es menor que 0,05, la diferencia es de al menos 0,02 y el IC 95 % queda por encima de
+cero. Es exploratoria y no reemplaza a v1.
+
 ## Lectura
 
 La idea completa no mejora a la base en los rótulos pequeños, que era su objetivo, y cuesta algo de Dice en el
