@@ -98,13 +98,19 @@ inglete solo deja de restar cuando la expansión es consistente.
 e = t['t4_menos_v1']
 print(f"t4: validación {t['val_t4']['media']:.4f} ± {t['val_t4']['de']:.4f} (10 semillas)")
 print(f"t4 − v1 en test: {e['media_d']:.4f}; IC 95 % [{e['ic95'][0]:.4f}, {e['ic95'][1]:.4f}]")
+for amb, nombre in (('todos', '122 grupos'), ('tercil_chico', 'tercil chico')):
+    c = t['t4_menos_base'][amb]
+    print(f"t4 − base_t4 ({nombre}): {c['media_d']:.4f}; IC 95 % [{c['ic95'][0]:.4f}, {c['ic95'][1]:.4f}]; "
+          f"p Wilcoxon {c['p_wilcoxon']:.3f}, bootstrap {c['p_bootstrap']:.3f}, t {c['p_t']:.3f}")
 ```
 
 t4 conserva la arquitectura y el brazo `dbnet_at`, con hasta 50 épocas y reducción de la tasa de aprendizaje en meseta.
 Se eligió con la semilla 11 en validación entre cuatro configuraciones y se declaró antes de abrir test, así que es
-exploratoria. Mejora a v1 en 0,022 y queda al nivel de la base de v1 (0,8243 frente a 0,8232): la receta más larga
-recupera lo que costaba C1, pero no lleva al original por encima de su base. Su control con la misma receta
-(`base_t4`) y la v3 están en entrenamiento; se agregarán aquí cuando se evalúen, en familias aparte.
+exploratoria. Mejora a v1 en 0,022, pero la receta más larga mejora también a la base: su control con la misma receta
+(`base_t4`, brazo `dbnet`, declarado a la vez que t4) llega a 0,8315. Frente a ese control, t4 queda 0,007 por debajo
+en los 122 grupos, con el intervalo entero bajo cero, y sin diferencia en el tercil chico. La conclusión de v1 no
+depende de la receta: con más entrenamiento, DBNet-AT sigue sin superar a su base. La v3 está en entrenamiento y se
+agregará en familia aparte.
 
 ## Lectura
 
