@@ -101,18 +101,20 @@ equipo. No reentrena modelos (requiere GPU; las identidades y huellas de cada co
 ## Anexo B. Prueba de humo del despliegue
 
 `scripts/prueba_humo.py` del repositorio del dashboard (solo biblioteca estándar) contra
-<https://hazmat13-e3.onrender.com>, el 2026-11-28 a las 04:28 UTC. Reporte: `experiments/prueba_humo_render.json`.
+<https://hazmat13-e3.onrender.com>, el 2026-11-30 a las 19:05 UTC, después de publicar el test completo (rivales, v3 y
+localización). Reporte: `experiments/prueba_humo_render.json`.
 
 | Comprobación | Resultado | Segundos |
 |---|---|---|
-| Páginas Contexto, EDA y Modelos | 200 | 0,4 a 1,0 |
-| Layout y lista de callbacks de Dash | Servidos (11 callbacks) | 0,9 |
-| Cabeceras de seguridad (nosniff, DENY, no-referrer) | Presentes | 0,5 |
+| Páginas Contexto, EDA y Modelos | 200 | 0,4 a 0,5 |
+| Explorador de variables del EDA | Responde (Spearman calculado) | 0,6 |
+| Layout y lista de callbacks de Dash | Servidos (13 callbacks) | 0,7 |
+| Cabeceras de seguridad (nosniff, DENY, no-referrer) | Presentes | 0,4 |
 | Predicción en vivo FCN a0498 con una imagen sintética | Máscara recibida | 1,8 |
-| Predicción en vivo U-Net a0498 con una imagen sintética | Máscara recibida | 3,2 |
-| Archivo que no es imagen | Rechazado con mensaje, sin error del servidor | 0,5 |
-| Explicación por oclusión, FCN (parches de 32 px) | Mapa recibido | 34,9 |
-| Explicación por oclusión, U-Net (parches de 64 px) | Mapa recibido | 40,9 |
+| Predicción en vivo U-Net a0498 con una imagen sintética | Máscara recibida | 3,0 |
+| Archivo que no es imagen | Rechazado con mensaje, sin error del servidor | 0,4 |
+| Explicación por oclusión, FCN (parches de 32 px) | Mapa recibido | 35,5 |
+| Explicación por oclusión, U-Net (parches de 64 px) | Mapa recibido | 41,0 |
 
-Resultado: 10 de 10. La imagen de prueba se genera en el propio script; no se usan fotografías del conjunto. En el plan
+Resultado: 11 de 11. La imagen de prueba se genera en el propio script; no se usan fotografías del conjunto. En el plan
 gratuito de Render, la primera visita tras un periodo sin uso tarda de 30 a 60 s en despertar el servicio.
