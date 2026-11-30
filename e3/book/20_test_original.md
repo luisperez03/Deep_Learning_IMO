@@ -168,6 +168,53 @@ diez; frente a FCN, SegNet y TransUNet la diferencia es significativa pero el δ
 la U-Net compacta no hay diferencia. Como el control rinde igual o mejor, esa ventaja viene de la red a0593 y no de
 C1 ni de C2.
 
+## Localización por objeto (exploratorio)
+
+El Dice premia el traslape de píxeles; un sistema que después recorta y lee el rótulo necesita, más bien, encontrar
+cada rótulo y entregar un recorte que lo contenga. Este análisis, propuesto por Luis Pérez, mide eso. Se declaró en
+`test_final/declaracion_localizacion.md` y se commiteó antes de calcular nada; es posterior a ver test en Dice, así
+que es exploratorio y no cambia ningún veredicto.
+
+- **Objeto:** cada componente conexo de la etiqueta. Un candidato acierta si su IoU de máscara con un objeto es al
+  menos 0,25 (emparejamiento uno a uno, húngaro).
+- **P1, RLR@90:** fracción de objetos de los que algún recorte del modelo (caja del candidato ampliada en un margen
+  m, de no más de la mitad de la imagen) contiene al menos el 90 % del área. **P2:** recall por objeto.
+- **Precisión y FP por imagen** acompañan a P1 y P2: un modelo solo tiene *ventaja operacional* si gana en P1 o P2
+  sin perder precisión ni sumar falsos positivos.
+- Lo único que se eligió fue el margen m\*, en validación y con la semilla 11 de cada modelo.
+
+```{code-cell} python3
+:tags: [hide-input]
+L = json.loads(Path('../data/localizacion_test.json').read_text(encoding='utf-8'))
+print(f"m* = {L['m_estrella']} (RLR@90 media en validación por margen: "
+      + ", ".join(f"{m}: {v:.3f}" for m, v in L['rlr90_val_media_por_m'].items()) + ")")
+D = L['descriptivo']['todos']
+display(pd.DataFrame([{'Modelo': L['nombres'][k], 'P1 RLR@90': round(d['P1_rlr90'], 3),
+                       'P2 recall': round(d['P2_recall_m025'], 3), 'Precisión': round(d['precision_m025'], 3),
+                       'FP por imagen': round(d['fp_por_imagen'], 2), 'F2': round(d['F2_m025'], 3)}
+                      for k, d in sorted(D.items(), key=lambda x: -x[1]['P1_rlr90'])]).style.hide(axis='index'))
+for z, nz in (('todos', '122 grupos'), ('tercil_chico', 'tercil chico')):
+    C = L['contrastes'][z]
+    for fam, foco in (('v1_vs_rivales', 'v1'), ('v3_vs_rivales', 'v3')):
+        gana = [L['nombres'][k] for k, c in C[fam].items() if c['ventaja_operacional']]
+        pierde = [L['nombres'][k] for k, c in C[fam].items() if c['rival_con_ventaja']]
+        print(f"{nz}: {foco} con ventaja operacional sobre {', '.join(gana) or 'ninguno'}; "
+              f"rivales con ventaja sobre {foco}: {', '.join(pierde) or 'ninguno'}")
+    for n in ('v1_menos_base', 'v3_menos_base_v3'):
+        c = C[n]
+        print(f"  {n}: d P1 {c['P1_rlr90']['media_d']:+.3f} [{c['P1_rlr90']['ic95'][0]:+.3f}, {c['P1_rlr90']['ic95'][1]:+.3f}]; "
+              f"ventaja: {c['ventaja_operacional']}")
+```
+
+La lectura cambia de forma, no de fondo. Las redes de la familia DBNet (v1, su base, t4 y base_t4) son las más
+conservadoras: la mayor precisión y los menos falsos positivos (unos 0,15 por imagen), a cambio de menos recall que las
+compactas, que encuentran más rótulos (RLR@90 cercana a 0,97) con casi un falso positivo por imagen. Con la regla
+declarada, v1 tiene ventaja operacional sobre cuatro rivales en los 122 grupos (DeepLabv3+, U-Net++, PIDNet-S y
+SegNeXt-T: más recall, más precisión y menos falsos positivos), ninguna en el tercil chico, y ningún rival la tiene
+sobre ella, porque los que encuentran más rótulos lo pagan en falsos positivos. Pero v1 no se distingue de su base,
+así que ese perfil viene de la representación de DBNet y no de C1 ni de C2. La v3 tiene ventaja sobre SegNeXt-T,
+SegFormer-B0 y VM-UNet, y tampoco se distingue de su control. Ninguna pieza propuesta mejora la localización.
+
 ## Lectura
 
 La idea completa no mejora a la base en los rótulos pequeños, que era su objetivo, y cuesta algo de Dice en el
