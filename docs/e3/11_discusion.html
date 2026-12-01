@@ -1,0 +1,509 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="es" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Discusión &#8212; Entregable 3: UNet-AT y benchmark de segmentación de rótulos HAZMAT</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script src="_static/translations.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '11_discusion';</script>
+    <link rel="index" title="Índice" href="genindex.html" />
+    <link rel="search" title="Búsqueda" href="search.html" />
+    <link rel="next" title="Limitaciones" href="12_limitaciones.html" />
+    <link rel="prev" title="Exportación y tablero de comparación" href="10_exportacion_dashboard.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    <p class="title logo__title">Entregable 3: UNet-AT y benchmark de segmentación de rótulos HAZMAT</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Resumen: UNet-AT y benchmark de rótulos HAZMAT
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_diseno_experimental.html">Diseño experimental: protocolo y potencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Discusión</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/11_discusion.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
+  </button>
+`);
+</script>
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Discusión</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectura-del-benchmark-historico">Lectura del benchmark histórico</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tamano-del-objeto-y-motivacion-del-mecanismo">Tamaño del objeto y motivación del mecanismo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecciones-de-integracion">Lecciones de integración</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discusion-del-original">Discusión del original</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trabajo-futuro">Trabajo futuro</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="discusion">
+<span id="sec-discusion"></span><h1>Discusión<a class="headerlink" href="#discusion" title="Permalink to this heading">#</a></h1>
+<section id="lectura-del-benchmark-historico">
+<h2>Lectura del benchmark histórico<a class="headerlink" href="#lectura-del-benchmark-historico" title="Permalink to this heading">#</a></h2>
+<p>TransUNet presenta el mayor Dice medio de validación del E2 (0,8532) y un Dice de test de 0,8626. La FCN histórica alcanza 0,8535 en test con 72.145 parámetros, frente a 105.322.001 de TransUNet. La diferencia de medias es 0,0091. Esto ilustra el compromiso entre desempeño y tamaño, pero no demuestra equivalencia ni superioridad estadística. Los intervalos por grupos y la dispersión entre semillas se informan en <a class="reference internal" href="07_resultados.html#sec-resultados"><span class="std std-ref">Resultados</span></a>.</p>
+<p>La selección posterior de a0498 cambia la configuración de las compactas. La eficiencia y las métricas históricas no se trasladan automáticamente a esos artefactos. La media de una configuración, el resultado de una semilla representativa y el Dice de una imagen cumplen funciones distintas.</p>
+</section>
+<section id="tamano-del-objeto-y-motivacion-del-mecanismo">
+<h2>Tamaño del objeto y motivación del mecanismo<a class="headerlink" href="#tamano-del-objeto-y-motivacion-del-mecanismo" title="Permalink to this heading">#</a></h2>
+<p>En <code class="docutils literal notranslate"><span class="pre">data/limitacion_area.csv</span></code>, las diez redes tienen una diferencia puntual positiva entre el tercil grande y el pequeño en validación, de 0,0528 a 0,1198 de Dice. Sin embargo, el intervalo del 95 % de esa diferencia excluye cero solo en cinco redes. El patrón motiva examinar el tamaño del objeto, sin convertirlo en una pérdida estadísticamente establecida para todas las arquitecturas ni atribuirlo exclusivamente al borde.</p>
+<p>UNet-AT propone conservar núcleos de objetos delgados y reconstruir las regiones mediante expansión consistente. Las pruebas geométricas verifican casos sintéticos y la implementación bajo una versión fijada de OpenCV. No permiten concluir que la red entrenada mejore en fotografías ni que supere a los rivales.</p>
+</section>
+<section id="lecciones-de-integracion">
+<h2>Lecciones de integración<a class="headerlink" href="#lecciones-de-integracion" title="Permalink to this heading">#</a></h2>
+<p>La discrepancia entre OpenCV 4.10 y 4.11 mostró que la rasterización afecta la comparación aun sin cambiar pesos ni geometría. Registrar la versión en la identidad del entrenamiento evita mezclar entornos al reanudar. SegNet muestra además que coincidencia de máscaras y paridad de probabilidades no son equivalentes: la exportación ONNX falló el segundo criterio.</p>
+<p>El tablero permite inspeccionar fallos sobre una misma fotografía para todas las redes disponibles. Su selección aleatoria no elimina la exposición al test ni convierte ejemplos en evidencia de superioridad.</p>
+</section>
+<section id="discusion-del-original">
+<h2>Discusión del original<a class="headerlink" href="#discusion-del-original" title="Permalink to this heading">#</a></h2>
+<p>En test, UNet-AT no mejora a su base en el tercil de rótulos pequeños (d = −0,007, IC 95 % [−0,020; 0,005]) y queda
+por debajo en los 122 grupos (d = −0,021, límite inferior del IC 90 % −0,029): la hipótesis queda refutada por las dos
+condiciones (<a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>). La ablación separa las piezas: la cabeza auxiliar C1 resta (−0,028) y la
+expansión consistente C2a suma (+0,022); C2 completa supera a OKR por 0,075 en el tercil chico. El mecanismo que se
+proponía como principal (atenuar el encogimiento) es el que falla, y el secundario (expandir con la misma regla) es el
+que funciona. Un intervalo que contiene el cero en H1a no prueba equivalencia: dice que una mejora de 0,02 en los
+rótulos pequeños es poco compatible con los datos.</p>
+<p>Contra los diez rivales, UNet-AT no supera a ninguno y cinco son significativamente mejores (<a class="reference internal" href="07_resultados.html#sec-resultados"><span class="std std-ref">Resultados</span></a>).
+Parte de la explicación está en la base: UNet-AT comparte el esqueleto de la U-Net compacta, el mejor rival (0,877),
+pero su base con la representación de DBNet llega a 0,823. La representación cuesta unos 0,05 de Dice sobre la misma
+red, y C1 y C2 se montaron sobre una base que ya partía en desventaja. Las versiones exploratorias apuntan en la misma
+dirección: con más entrenamiento (t4) la base mejora tanto como UNet-AT, y la v3, sobre una red más fuerte, supera a
+seis rivales pero no a su control sin C1.</p>
+<p>El análisis exploratorio de localización por objeto matiza la lectura sin cambiarla. La familia DBNet, incluida
+UNet-AT, es la más precisa y la que menos falsos positivos comete (unos 0,14 por imagen, frente a casi uno de las
+compactas), a costa de encontrar algo menos de rótulos (94 % frente a 98 %). En precisión y falsos positivos UNet-AT
+supera a los diez rivales, pero no se distingue de su base: el perfil proviene de la representación de DBNet y no de
+C1 ni de C2. Además, la comparación se hizo en el punto de operación de cada modelo; con un umbral más alto, los
+rivales también cometerían menos falsos positivos.</p>
+</section>
+<section id="trabajo-futuro">
+<h2>Trabajo futuro<a class="headerlink" href="#trabajo-futuro" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>C2 sobre una base sin el costo de la representación de DBNet</strong>: una cabeza de máscara directa sobre la U-Net
+compacta o la a0593, con C2 como paso de inferencia, comparada en validación con su control de la misma receta. La
+forma de C2 probada en la v3 (unir los componentes chicos) restó; habría que diseñarla de nuevo.</p></li>
+<li><p><strong>Comparación en un punto de operación común</strong>: recall por objeto con un tope de falsos positivos por imagen, o un
+costo declarado que pese más un falso positivo que un rótulo perdido, con el umbral de cada modelo elegido en
+validación.</p></li>
+<li><p>Ambas exigen un protocolo congelado antes de mirar y datos de test sin usar: el test de HAZMAT-13 ya se evaluó.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+                <footer class="bd-footer-article">
+                  
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="10_exportacion_dashboard.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Exportación y tablero de comparación</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="12_limitaciones.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Limitaciones</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div></div>
+  
+</div>
+
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectura-del-benchmark-historico">Lectura del benchmark histórico</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tamano-del-objeto-y-motivacion-del-mecanismo">Tamaño del objeto y motivación del mecanismo</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecciones-de-integracion">Lecciones de integración</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discusion-del-original">Discusión del original</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trabajo-futuro">Trabajo futuro</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Autores: por completar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

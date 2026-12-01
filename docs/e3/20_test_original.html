@@ -1,0 +1,1199 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="es" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Test del original: evaluación única &#8212; Entregable 3: UNet-AT y benchmark de segmentación de rótulos HAZMAT</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script src="_static/translations.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '20_test_original';</script>
+    <link rel="index" title="Índice" href="genindex.html" />
+    <link rel="search" title="Búsqueda" href="search.html" />
+    <link rel="next" title="Archivo, autoría y anexos" href="19_archivo_autoria.html" />
+    <link rel="prev" title="Resultados recibidos de Colab" href="18_avance_colab.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    <p class="title logo__title">Entregable 3: UNet-AT y benchmark de segmentación de rótulos HAZMAT</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Resumen: UNet-AT y benchmark de rótulos HAZMAT
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_diseno_experimental.html">Diseño experimental: protocolo y potencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
+<li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Test del original: evaluación única</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/20_test_original.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
+  </button>
+`);
+</script>
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Test del original: evaluación única</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#como-se-evaluo">Cómo se evaluó</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hipotesis-refutada">Hipótesis: refutada</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ablacion-23">Ablación 2³</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metricas-secundarias">Métricas secundarias</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-exploratoria-t4">Versión exploratoria t4</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enmienda-v3">Enmienda v3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#localizacion-por-objeto-exploratorio">Localización por objeto (exploratorio)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectura">Lectura</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="test-del-original-evaluacion-unica">
+<span id="sec-test-original"></span><h1>Test del original: evaluación única<a class="headerlink" href="#test-del-original-evaluacion-unica" title="Permalink to this heading">#</a></h1>
+<p>Este capítulo informa la parte de la evaluación final que solo involucra al modelo original: la hipótesis (H1a y H1b,
+protocolo §6) y la ablación 2³ con el contraste frente a OKR (§8). El contraste confirmatorio contra los diez rivales
+(§5) está en <a class="reference internal" href="07_resultados.html#sec-resultados"><span class="std std-ref">Resultados</span></a>.</p>
+<section id="como-se-evaluo">
+<h2>Cómo se evaluó<a class="headerlink" href="#como-se-evaluo" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Declaración previa.</strong> Cada versión del original se declaró en <code class="docutils literal notranslate"><span class="pre">test_final/declaraciones.json</span></code> antes de la primera
+apertura de test: v1 desde el protocolo congelado (<code class="docutils literal notranslate"><span class="pre">e3-protocolo-v2</span></code>), y t4, su base y la v3 con hora UTC y regla
+de decisión. Las versiones posteriores a ver validación son exploratorias y no reemplazan a v1.</p></li>
+<li><p><strong>Congelamiento.</strong> <code class="docutils literal notranslate"><span class="pre">congelamiento_pretest.json</span></code> fija la lista cerrada de corridas con el SHA-256 de cada checkpoint.</p></li>
+<li><p><strong>Control previo.</strong> Antes de abrir test, cada uno de los 40 checkpoints (20 de v1, 10 de t4 y 10 de base_t4)
+reprodujo su Dice de validación registrado dentro de 0,002; la mayor diferencia fue 0,0005.</p></li>
+<li><p><strong>Una sola vez.</strong> <code class="docutils literal notranslate"><span class="pre">sello.json</span></code> registra la primera apertura (2026-11-30, 04:48 UTC) y la huella de cada corrida
+evaluada; ninguna se evalúa dos veces.</p></li>
+<li><p><strong>Métrica.</strong> Dice por grupo: media de las imágenes de cada grupo en cada semilla y luego media de las diez semillas.
+El tercil chico son los 41 grupos (de 122) con menor área etiquetada media, definidos con las etiquetas, sin modelo.</p></li>
+<li><p><strong>Cálculo.</strong> <code class="docutils literal notranslate"><span class="pre">test_final/analizar_original_sin_rivales.py</span></code> repite, con las mismas funciones y la misma semilla del
+bootstrap (20261130), lo que hará <code class="docutils literal notranslate"><span class="pre">analizar_test_e3.py</span></code>; con datos sintéticos ambos dan cifras idénticas.</p></li>
+</ul>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">json</span>
+<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;../data/test_original.json&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span><span class="s1">&#39;Modelo&#39;</span><span class="p">:</span> <span class="n">m</span><span class="p">[</span><span class="s1">&#39;nombre&#39;</span><span class="p">],</span> <span class="s1">&#39;Dice por grupo (122)&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s1">&#39;dice&#39;</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span>
+                       <span class="s1">&#39;Tercil chico (41)&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s1">&#39;dice_chico&#39;</span><span class="p">],</span> <span class="mi">4</span><span class="p">)}</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s1">&#39;modelos&#39;</span><span class="p">]])</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;index&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output text_html"><style type="text/css">
+</style>
+<table id="T_cb5b9">
+  <thead>
+    <tr>
+      <th id="T_cb5b9_level0_col0" class="col_heading level0 col0" >Modelo</th>
+      <th id="T_cb5b9_level0_col1" class="col_heading level0 col1" >Dice por grupo (122)</th>
+      <th id="T_cb5b9_level0_col2" class="col_heading level0 col2" >Tercil chico (41)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_cb5b9_row0_col0" class="data row0 col0" >UNet-AT v1 (preregistrado)</td>
+      <td id="T_cb5b9_row0_col1" class="data row0 col1" >0.802000</td>
+      <td id="T_cb5b9_row0_col2" class="data row0 col2" >0.792800</td>
+    </tr>
+    <tr>
+      <td id="T_cb5b9_row1_col0" class="data row1 col0" >Base DBNet (v1)</td>
+      <td id="T_cb5b9_row1_col1" class="data row1 col1" >0.823200</td>
+      <td id="T_cb5b9_row1_col2" class="data row1 col2" >0.799800</td>
+    </tr>
+    <tr>
+      <td id="T_cb5b9_row2_col0" class="data row2 col0" >t4 (exploratorio)</td>
+      <td id="T_cb5b9_row2_col1" class="data row2 col1" >0.824300</td>
+      <td id="T_cb5b9_row2_col2" class="data row2 col2" >0.802400</td>
+    </tr>
+    <tr>
+      <td id="T_cb5b9_row3_col0" class="data row3 col0" >base_t4 (control de t4, misma receta)</td>
+      <td id="T_cb5b9_row3_col1" class="data row3 col1" >0.831500</td>
+      <td id="T_cb5b9_row3_col2" class="data row3 col2" >0.805200</td>
+    </tr>
+    <tr>
+      <td id="T_cb5b9_row4_col0" class="data row4 col0" >UNet-AT v3 (enmienda, salida declarada)</td>
+      <td id="T_cb5b9_row4_col1" class="data row4 col1" >0.886700</td>
+      <td id="T_cb5b9_row4_col2" class="data row4 col2" >0.855100</td>
+    </tr>
+    <tr>
+      <td id="T_cb5b9_row5_col0" class="data row5 col0" >v3, máscara sola (sin C2)</td>
+      <td id="T_cb5b9_row5_col1" class="data row5 col1" >0.892300</td>
+      <td id="T_cb5b9_row5_col2" class="data row5 col2" >0.868500</td>
+    </tr>
+    <tr>
+      <td id="T_cb5b9_row6_col0" class="data row6 col0" >base_v3 (control de v3, sin C1)</td>
+      <td id="T_cb5b9_row6_col1" class="data row6 col1" >0.892800</td>
+      <td id="T_cb5b9_row6_col2" class="data row6 col2" >0.870900</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+</section>
+<section id="hipotesis-refutada">
+<h2>Hipótesis: refutada<a class="headerlink" href="#hipotesis-refutada" title="Permalink to this heading">#</a></h2>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h1a</span><span class="p">,</span> <span class="n">h1b</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="s1">&#39;H1a&#39;</span><span class="p">],</span> <span class="n">t</span><span class="p">[</span><span class="s1">&#39;H1b&#39;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;H1a (tercil chico, UNet-AT − base): d = </span><span class="si">{</span><span class="n">h1a</span><span class="p">[</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">; IC 95 % [</span><span class="si">{</span><span class="n">h1a</span><span class="p">[</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">h1a</span><span class="p">[</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">]; &quot;</span>
+      <span class="sa">f</span><span class="s2">&quot;p Wilcoxon </span><span class="si">{</span><span class="n">h1a</span><span class="p">[</span><span class="s1">&#39;p_wilcoxon&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, bootstrap </span><span class="si">{</span><span class="n">h1a</span><span class="p">[</span><span class="s1">&#39;p_bootstrap&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, t </span><span class="si">{</span><span class="n">h1a</span><span class="p">[</span><span class="s1">&#39;p_t&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">; cumple: </span><span class="si">{</span><span class="n">h1a</span><span class="p">[</span><span class="s1">&#39;cumple&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;H1b (122 grupos): d = </span><span class="si">{</span><span class="n">h1b</span><span class="p">[</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">; IC 90 % [</span><span class="si">{</span><span class="n">h1b</span><span class="p">[</span><span class="s1">&#39;ic90&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">h1b</span><span class="p">[</span><span class="s1">&#39;ic90&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">]; cumple: </span><span class="si">{</span><span class="n">h1b</span><span class="p">[</span><span class="s1">&#39;cumple&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Hipótesis refutada:&#39;</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="s1">&#39;refutada&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>H1a (tercil chico, UNet-AT − base): d = -0.0070; IC 95 % [-0.0203, 0.0053]; p Wilcoxon 0.211, bootstrap 0.273, t 0.295; cumple: False
+H1b (122 grupos): d = -0.0213; IC 90 % [-0.0286, -0.0144]; cumple: False
+Hipótesis refutada: True
+</pre></div>
+</div>
+</div>
+</div>
+<p>H1a pedía que UNet-AT superara a su base en el tercil chico por al menos 0,02, con las tres pruebas significativas y
+el IC 95 % por encima de cero. La diferencia observada es −0,007 y su intervalo contiene el cero: no hay mejora en los
+rótulos pequeños. H1b pedía que en los 122 grupos el límite inferior del IC 90 % quedara por encima de −0,02; queda en
+−0,029, así que tampoco se sostiene la no inferioridad. Según la regla congelada, basta que falle una para refutar la
+hipótesis; fallan las dos. El resultado coincide con lo que anticipaba validación (−0,0215 entre los brazos).</p>
+</section>
+<section id="ablacion-23">
+<h2>Ablación 2³<a class="headerlink" href="#ablacion-23" title="Permalink to this heading">#</a></h2>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nombres</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;C1&#39;</span><span class="p">:</span> <span class="s1">&#39;C1 (cabeza auxiliar, g0 = 4)&#39;</span><span class="p">,</span> <span class="s1">&#39;C2a&#39;</span><span class="p">:</span> <span class="s1">&#39;C2a (expansión consistente)&#39;</span><span class="p">,</span> <span class="s1">&#39;C2b&#39;</span><span class="p">:</span> <span class="s1">&#39;C2b (inglete)&#39;</span><span class="p">,</span>
+           <span class="s1">&#39;C1xC2a&#39;</span><span class="p">:</span> <span class="s1">&#39;C1 × C2a&#39;</span><span class="p">,</span> <span class="s1">&#39;C1xC2b&#39;</span><span class="p">:</span> <span class="s1">&#39;C1 × C2b&#39;</span><span class="p">,</span> <span class="s1">&#39;C2axC2b&#39;</span><span class="p">:</span> <span class="s1">&#39;C2a × C2b&#39;</span><span class="p">,</span> <span class="s1">&#39;C1xC2axC2b&#39;</span><span class="p">:</span> <span class="s1">&#39;C1 × C2a × C2b&#39;</span><span class="p">}</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span><span class="s1">&#39;Efecto&#39;</span><span class="p">:</span> <span class="n">nombres</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="s1">&#39;Estimación&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="s1">&#39;efecto&#39;</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span>
+                       <span class="s1">&#39;IC 95 %&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;[</span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">}</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s1">&#39;efectos&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
+        <span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;index&#39;</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span><span class="s1">&#39;Celda&#39;</span><span class="p">:</span> <span class="n">v</span><span class="p">,</span> <span class="s1">&#39;d (122 grupos)&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;todos&#39;</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span> <span class="s1">&#39;p máx. Holm&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;p_todos&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                       <span class="s1">&#39;d (tercil chico)&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;chico&#39;</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span> <span class="s1">&#39;p máx. Holm &#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;p_chico&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">}</span>
+                      <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s1">&#39;celdas&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;index&#39;</span><span class="p">))</span>
+<span class="n">o</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="s1">&#39;okr&#39;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;C2 completa − OKR: </span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;todos&#39;</span><span class="p">][</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;todos&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;todos&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">] en los 122 grupos; &quot;</span>
+      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;tercil_chico&#39;</span><span class="p">][</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;tercil_chico&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;tercil_chico&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">] en el tercil chico&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output text_html"><style type="text/css">
+</style>
+<table id="T_b4a7f">
+  <thead>
+    <tr>
+      <th id="T_b4a7f_level0_col0" class="col_heading level0 col0" >Efecto</th>
+      <th id="T_b4a7f_level0_col1" class="col_heading level0 col1" >Estimación</th>
+      <th id="T_b4a7f_level0_col2" class="col_heading level0 col2" >IC 95 %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_b4a7f_row0_col0" class="data row0 col0" >C1 (cabeza auxiliar, g0 = 4)</td>
+      <td id="T_b4a7f_row0_col1" class="data row0 col1" >-0.027600</td>
+      <td id="T_b4a7f_row0_col2" class="data row0 col2" >[-0.0360, -0.0197]</td>
+    </tr>
+    <tr>
+      <td id="T_b4a7f_row1_col0" class="data row1 col0" >C2a (expansión consistente)</td>
+      <td id="T_b4a7f_row1_col1" class="data row1 col1" >0.022000</td>
+      <td id="T_b4a7f_row1_col2" class="data row1 col2" >[0.0162, 0.0278]</td>
+    </tr>
+    <tr>
+      <td id="T_b4a7f_row2_col0" class="data row2 col0" >C2b (inglete)</td>
+      <td id="T_b4a7f_row2_col1" class="data row2 col1" >-0.019000</td>
+      <td id="T_b4a7f_row2_col2" class="data row2 col2" >[-0.0213, -0.0168]</td>
+    </tr>
+    <tr>
+      <td id="T_b4a7f_row3_col0" class="data row3 col0" >C1 × C2a</td>
+      <td id="T_b4a7f_row3_col1" class="data row3 col1" >0.010700</td>
+      <td id="T_b4a7f_row3_col2" class="data row3 col2" >[0.0081, 0.0135]</td>
+    </tr>
+    <tr>
+      <td id="T_b4a7f_row4_col0" class="data row4 col0" >C1 × C2b</td>
+      <td id="T_b4a7f_row4_col1" class="data row4 col1" >-0.002800</td>
+      <td id="T_b4a7f_row4_col2" class="data row4 col2" >[-0.0034, -0.0022]</td>
+    </tr>
+    <tr>
+      <td id="T_b4a7f_row5_col0" class="data row5 col0" >C2a × C2b</td>
+      <td id="T_b4a7f_row5_col1" class="data row5 col1" >0.020000</td>
+      <td id="T_b4a7f_row5_col2" class="data row5 col2" >[0.0176, 0.0223]</td>
+    </tr>
+    <tr>
+      <td id="T_b4a7f_row6_col0" class="data row6 col0" >C1 × C2a × C2b</td>
+      <td id="T_b4a7f_row6_col1" class="data row6 col1" >0.003300</td>
+      <td id="T_b4a7f_row6_col2" class="data row6 col2" >[0.0027, 0.0040]</td>
+    </tr>
+  </tbody>
+</table>
+</div><div class="output text_html"><style type="text/css">
+</style>
+<table id="T_9cb85">
+  <thead>
+    <tr>
+      <th id="T_9cb85_level0_col0" class="col_heading level0 col0" >Celda</th>
+      <th id="T_9cb85_level0_col1" class="col_heading level0 col1" >d (122 grupos)</th>
+      <th id="T_9cb85_level0_col2" class="col_heading level0 col2" >p máx. Holm</th>
+      <th id="T_9cb85_level0_col3" class="col_heading level0 col3" >d (tercil chico)</th>
+      <th id="T_9cb85_level0_col4" class="col_heading level0 col4" >p máx. Holm </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_9cb85_row0_col0" class="data row0 col0" >dbnet</td>
+      <td id="T_9cb85_row0_col1" class="data row0 col1" >0.021300</td>
+      <td id="T_9cb85_row0_col2" class="data row0 col2" >2.47e-05</td>
+      <td id="T_9cb85_row0_col3" class="data row0 col3" >0.007000</td>
+      <td id="T_9cb85_row0_col4" class="data row0 col4" >0.732</td>
+    </tr>
+    <tr>
+      <td id="T_9cb85_row1_col0" class="data row1 col0" >c1_rfijo</td>
+      <td id="T_9cb85_row1_col1" class="data row1 col1" >-0.010900</td>
+      <td id="T_9cb85_row1_col2" class="data row1 col2" >0.0256</td>
+      <td id="T_9cb85_row1_col3" class="data row1 col3" >-0.035600</td>
+      <td id="T_9cb85_row1_col4" class="data row1 col4" >2.49e-05</td>
+    </tr>
+    <tr>
+      <td id="T_9cb85_row2_col0" class="data row2 col0" >c2_redondo</td>
+      <td id="T_9cb85_row2_col1" class="data row2 col1" >0.015900</td>
+      <td id="T_9cb85_row2_col2" class="data row2 col2" >0.00173</td>
+      <td id="T_9cb85_row2_col3" class="data row2 col3" >0.010600</td>
+      <td id="T_9cb85_row2_col4" class="data row2 col4" >0.442</td>
+    </tr>
+    <tr>
+      <td id="T_9cb85_row3_col0" class="data row3 col0" >inglete_rfijo</td>
+      <td id="T_9cb85_row3_col1" class="data row3 col1" >-0.011600</td>
+      <td id="T_9cb85_row3_col2" class="data row3 col2" >0.0748</td>
+      <td id="T_9cb85_row3_col3" class="data row3 col3" >-0.036100</td>
+      <td id="T_9cb85_row3_col4" class="data row3 col4" >0.003</td>
+    </tr>
+    <tr>
+      <td id="T_9cb85_row4_col0" class="data row4 col0" >at_redondo</td>
+      <td id="T_9cb85_row4_col1" class="data row4 col1" >-0.001500</td>
+      <td id="T_9cb85_row4_col2" class="data row4 col2" >0.0748</td>
+      <td id="T_9cb85_row4_col3" class="data row4 col3" >-0.000600</td>
+      <td id="T_9cb85_row4_col4" class="data row4 col4" >0.732</td>
+    </tr>
+    <tr>
+      <td id="T_9cb85_row5_col0" class="data row5 col0" >c1_inglete_rfijo</td>
+      <td id="T_9cb85_row5_col1" class="data row5 col1" >-0.056000</td>
+      <td id="T_9cb85_row5_col2" class="data row5 col2" >1.72e-15</td>
+      <td id="T_9cb85_row5_col3" class="data row5 col3" >-0.095500</td>
+      <td id="T_9cb85_row5_col4" class="data row5 col4" >1.32e-09</td>
+    </tr>
+    <tr>
+      <td id="T_9cb85_row6_col0" class="data row6 col0" >c2</td>
+      <td id="T_9cb85_row6_col1" class="data row6 col1" >0.016400</td>
+      <td id="T_9cb85_row6_col2" class="data row6 col2" >0.00138</td>
+      <td id="T_9cb85_row6_col3" class="data row6 col3" >0.008000</td>
+      <td id="T_9cb85_row6_col4" class="data row6 col4" >0.732</td>
+    </tr>
+  </tbody>
+</table>
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C2 completa − OKR: 0.0310 [0.0210, 0.0410] en los 122 grupos; 0.0750 [0.0583, 0.0907] en el tercil chico
+</pre></div>
+</div>
+</div>
+</div>
+<p>El efecto principal de una pieza es la media de las cuatro celdas que la incluyen menos la media de las cuatro que no.
+La segunda tabla compara cada celda con el modelo completo (d = celda − completo), con Holm sobre las siete.</p>
+<p>Las predicciones declaradas en <a class="reference internal" href="08_ablacion.html#sec-ablacion"><span class="std std-ref">Ablación</span></a> se cumplen o fallan así:</p>
+<ul class="simple">
+<li><p><em>Casi toda la ganancia del tercil chico viene de C1</em>: <strong>falla</strong>. C1 resta 0,028 de Dice en promedio y su intervalo
+no toca el cero.</p></li>
+<li><p><em>La ventaja desaparece al quitar C1 y no aparece con C1 sin C2a</em>: <strong>falla en su primera parte</strong>, porque no hay
+ventaja que desaparezca: la celda sin C1 (base con C2) supera al modelo completo.</p></li>
+<li><p><em>El HD95 del tercil chico baja</em>: <strong>falla</strong>. La diferencia es −0,49 px con un IC 95 % de −4,96 a 5,17 px y p de
+0,43 a 0,85: no hay cambio detectable en el borde de los rótulos pequeños.</p></li>
+</ul>
+<p>La pieza que sí funciona es la expansión consistente C2a (+0,022). C2 completa supera a OKR, la expansión estándar de
+DBNet, por 0,031 en el conjunto y por 0,075 en el tercil chico, con intervalos lejos del cero. El inglete C2b resta
+(−0,019). Las interacciones son pequeñas frente a los efectos principales, salvo C2a × C2b (+0,020), que indica que el
+inglete solo deja de restar cuando la expansión es consistente.</p>
+</section>
+<section id="metricas-secundarias">
+<h2>Métricas secundarias<a class="headerlink" href="#metricas-secundarias" title="Permalink to this heading">#</a></h2>
+<p>Las secundarias preregistradas (§7) se calculan con <code class="docutils literal notranslate"><span class="pre">test_final/secundarias_original.py</span></code>, con el mismo bootstrap.</p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>UNet-AT v1 − base</p></th>
+<th class="head"><p>122 grupos</p></th>
+<th class="head"><p>Tercil chico</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>IoU</p></td>
+<td><p>−0,026 [−0,035; −0,018]</p></td>
+<td><p>−0,008 [−0,021; 0,005]</p></td>
+</tr>
+<tr class="row-odd"><td><p>HD95 (px, menor es mejor)</p></td>
+<td><p>+1,21 [−0,90; 3,50]</p></td>
+<td><p>−0,49 [−4,96; 5,17]</p></td>
+</tr>
+</tbody>
+</table>
+<p>En Dice, los terciles 2 y 3 caen con UNet-AT (0,795 y 0,818 frente a 0,821 y 0,849 de la base). La brecha «tercil
+chico − resto» se achica (−0,014 frente a −0,035), pero no porque mejore el tercil chico: lo que baja es el resto. Lo
+único que apunta en la dirección del diseño es descriptivo: UNet-AT pierde menos regiones en el tercil chico (8,2 %
+frente a 9,5 % de la base), sin que eso alcance a mover el Dice. El Dice por región por intervalos de área no se puede
+calcular con los CSV por imagen, que guardan cuántas regiones hay y cuántas se pierden, no el Dice de cada una.</p>
+</section>
+<section id="version-exploratoria-t4">
+<h2>Versión exploratoria t4<a class="headerlink" href="#version-exploratoria-t4" title="Permalink to this heading">#</a></h2>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="s1">&#39;t4_menos_v1&#39;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t4: validación </span><span class="si">{</span><span class="n">t</span><span class="p">[</span><span class="s1">&#39;val_t4&#39;</span><span class="p">][</span><span class="s1">&#39;media&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> ± </span><span class="si">{</span><span class="n">t</span><span class="p">[</span><span class="s1">&#39;val_t4&#39;</span><span class="p">][</span><span class="s1">&#39;de&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> (10 semillas)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t4 − v1 en test: </span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">; IC 95 % [</span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">e</span><span class="p">[</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">amb</span><span class="p">,</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">&#39;todos&#39;</span><span class="p">,</span> <span class="s1">&#39;122 grupos&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;tercil_chico&#39;</span><span class="p">,</span> <span class="s1">&#39;tercil chico&#39;</span><span class="p">)):</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="s1">&#39;t4_menos_base&#39;</span><span class="p">][</span><span class="n">amb</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t4 − base_t4 (</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">; IC 95 % [</span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">]; &quot;</span>
+          <span class="sa">f</span><span class="s2">&quot;p Wilcoxon </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;p_wilcoxon&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, bootstrap </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;p_bootstrap&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, t </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;p_t&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>t4: validación 0.8087 ± 0.0059 (10 semillas)
+t4 − v1 en test: 0.0223; IC 95 % [0.0124, 0.0333]
+t4 − base_t4 (122 grupos): -0.0072; IC 95 % [-0.0131, -0.0020]; p Wilcoxon 0.013, bootstrap 0.005, t 0.012
+t4 − base_t4 (tercil chico): -0.0027; IC 95 % [-0.0173, 0.0089]; p Wilcoxon 0.504, bootstrap 0.733, t 0.688
+</pre></div>
+</div>
+</div>
+</div>
+<p>t4 conserva la arquitectura y el brazo <code class="docutils literal notranslate"><span class="pre">dbnet_at</span></code>, con hasta 50 épocas y reducción de la tasa de aprendizaje en meseta.
+Se eligió con la semilla 11 en validación entre cuatro configuraciones y se declaró antes de abrir test, así que es
+exploratoria. Mejora a v1 en 0,022, pero la receta más larga mejora también a la base: su control con la misma receta
+(<code class="docutils literal notranslate"><span class="pre">base_t4</span></code>, brazo <code class="docutils literal notranslate"><span class="pre">dbnet</span></code>, declarado a la vez que t4) llega a 0,8315. Frente a ese control, t4 queda 0,007 por debajo
+en los 122 grupos, con el intervalo entero bajo cero, y sin diferencia en el tercil chico. La conclusión de v1 no
+depende de la receta: con más entrenamiento, DBNet-AT sigue sin superar a su base. La v3, en familia aparte, se
+informa en la sección siguiente.</p>
+</section>
+<section id="enmienda-v3">
+<h2>Enmienda v3<a class="headerlink" href="#enmienda-v3" title="Permalink to this heading">#</a></h2>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="s1">&#39;v3&#39;</span> <span class="ow">in</span> <span class="n">t</span><span class="p">:</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="s1">&#39;v3&#39;</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">amb</span><span class="p">,</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">&#39;todos&#39;</span><span class="p">,</span> <span class="s1">&#39;122 grupos&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;tercil_chico&#39;</span><span class="p">,</span> <span class="s1">&#39;tercil chico&#39;</span><span class="p">)):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="s1">&#39;principal&#39;</span><span class="p">][</span><span class="n">amb</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;v3 − base_v3 (</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">; IC 95 % [</span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">]; &quot;</span>
+              <span class="sa">f</span><span class="s2">&quot;p máx. Holm </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;p_max_holm&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">; a favor: </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;a_favor&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">&#39;c1_mascara_menos_base&#39;</span><span class="p">,</span> <span class="s1">&#39;C1 (máscara v3 − base_v3)&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;c2_en_inferencia&#39;</span><span class="p">,</span> <span class="s1">&#39;C2 (v3 − máscara v3)&#39;</span><span class="p">)):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;todos&#39;</span><span class="p">][</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> en 122 grupos; </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;tercil_chico&#39;</span><span class="p">][</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> en el tercil chico &quot;</span>
+              <span class="sa">f</span><span class="s2">&quot;[</span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;tercil_chico&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;tercil_chico&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;v3 − v1: </span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="s1">&#39;contra_v1&#39;</span><span class="p">][</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="s1">&#39;contra_v1&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="s1">&#39;contra_v1&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s1">&#39;rivales&#39;</span> <span class="ow">in</span> <span class="n">t</span><span class="p">:</span>
+        <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span><span class="s1">&#39;Rival&#39;</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s1">&#39;nombre&#39;</span><span class="p">],</span> <span class="s1">&#39;d (v3 − rival)&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;v3&#39;</span><span class="p">][</span><span class="s1">&#39;media_d&#39;</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span>
+                               <span class="s1">&#39;IC 95 %&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;[</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;v3&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;v3&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">,</span>
+                               <span class="s1">&#39;p máx. Holm 10&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;v3&#39;</span><span class="p">][</span><span class="s1">&#39;p_max_holm&#39;</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span>
+                               <span class="s1">&#39;p máx. Holm 20&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;v3&#39;</span><span class="p">][</span><span class="s1">&#39;p_max_holm20&#39;</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span>
+                               <span class="s1">&#39;δ de Cliff&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;v3&#39;</span><span class="p">][</span><span class="s1">&#39;cliff&#39;</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;Supera&#39;</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s1">&#39;v3&#39;</span><span class="p">][</span><span class="s1">&#39;supera&#39;</span><span class="p">]}</span>
+                              <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s1">&#39;rivales&#39;</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="o">-</span><span class="n">r</span><span class="p">[</span><span class="s1">&#39;dice&#39;</span><span class="p">])])</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;index&#39;</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;La v3 y su control se evalúan en test cuando estén completas las 10 semillas de cada brazo (protocolo_v3.md).&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>v3 − base_v3 (122 grupos): -0.0061; IC 95 % [-0.0108, -0.0014]; p máx. Holm 0.0122; a favor: False
+v3 − base_v3 (tercil chico): -0.0158; IC 95 % [-0.0245, -0.0066]; p máx. Holm 0.00374; a favor: False
+C1 (máscara v3 − base_v3): -0.0005 en 122 grupos; -0.0024 en el tercil chico [-0.0111, 0.0057]
+C2 (v3 − máscara v3): -0.0056 en 122 grupos; -0.0134 en el tercil chico [-0.0205, -0.0067]
+v3 − v1: 0.0847 [0.0691, 0.1011]
+</pre></div>
+</div>
+<div class="output text_html"><style type="text/css">
+</style>
+<table id="T_5d3ad">
+  <thead>
+    <tr>
+      <th id="T_5d3ad_level0_col0" class="col_heading level0 col0" >Rival</th>
+      <th id="T_5d3ad_level0_col1" class="col_heading level0 col1" >d (v3 − rival)</th>
+      <th id="T_5d3ad_level0_col2" class="col_heading level0 col2" >IC 95 %</th>
+      <th id="T_5d3ad_level0_col3" class="col_heading level0 col3" >p máx. Holm 10</th>
+      <th id="T_5d3ad_level0_col4" class="col_heading level0 col4" >p máx. Holm 20</th>
+      <th id="T_5d3ad_level0_col5" class="col_heading level0 col5" >δ de Cliff</th>
+      <th id="T_5d3ad_level0_col6" class="col_heading level0 col6" >Supera</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_5d3ad_row0_col0" class="data row0 col0" >U-Net compacta</td>
+      <td id="T_5d3ad_row0_col1" class="data row0 col1" >0.009500</td>
+      <td id="T_5d3ad_row0_col2" class="data row0 col2" >[0.0020, 0.0177]</td>
+      <td id="T_5d3ad_row0_col3" class="data row0 col3" >0.246600</td>
+      <td id="T_5d3ad_row0_col4" class="data row0 col4" >0.493200</td>
+      <td id="T_5d3ad_row0_col5" class="data row0 col5" >-0.015000</td>
+      <td id="T_5d3ad_row0_col6" class="data row0 col6" >False</td>
+    </tr>
+    <tr>
+      <td id="T_5d3ad_row1_col0" class="data row1 col0" >SegNet compacta</td>
+      <td id="T_5d3ad_row1_col1" class="data row1 col1" >0.013900</td>
+      <td id="T_5d3ad_row1_col2" class="data row1 col2" >[0.0066, 0.0215]</td>
+      <td id="T_5d3ad_row1_col3" class="data row1 col3" >0.001000</td>
+      <td id="T_5d3ad_row1_col4" class="data row1 col4" >0.002600</td>
+      <td id="T_5d3ad_row1_col5" class="data row1 col5" >0.064000</td>
+      <td id="T_5d3ad_row1_col6" class="data row1 col6" >False</td>
+    </tr>
+    <tr>
+      <td id="T_5d3ad_row2_col0" class="data row2 col0" >FCN compacta</td>
+      <td id="T_5d3ad_row2_col1" class="data row2 col1" >0.024100</td>
+      <td id="T_5d3ad_row2_col2" class="data row2 col2" >[0.0150, 0.0343]</td>
+      <td id="T_5d3ad_row2_col3" class="data row2 col3" >0.000000</td>
+      <td id="T_5d3ad_row2_col4" class="data row2 col4" >0.000000</td>
+      <td id="T_5d3ad_row2_col5" class="data row2 col5" >0.125000</td>
+      <td id="T_5d3ad_row2_col6" class="data row2 col6" >False</td>
+    </tr>
+    <tr>
+      <td id="T_5d3ad_row3_col0" class="data row3 col0" >TransUNet</td>
+      <td id="T_5d3ad_row3_col1" class="data row3 col1" >0.024300</td>
+      <td id="T_5d3ad_row3_col2" class="data row3 col2" >[0.0091, 0.0400]</td>
+      <td id="T_5d3ad_row3_col3" class="data row3 col3" >0.005900</td>
+      <td id="T_5d3ad_row3_col4" class="data row3 col4" >0.020600</td>
+      <td id="T_5d3ad_row3_col5" class="data row3 col5" >0.086000</td>
+      <td id="T_5d3ad_row3_col6" class="data row3 col6" >False</td>
+    </tr>
+    <tr>
+      <td id="T_5d3ad_row4_col0" class="data row4 col0" >VM-UNet</td>
+      <td id="T_5d3ad_row4_col1" class="data row4 col1" >0.053600</td>
+      <td id="T_5d3ad_row4_col2" class="data row4 col2" >[0.0352, 0.0729]</td>
+      <td id="T_5d3ad_row4_col3" class="data row4 col3" >0.000000</td>
+      <td id="T_5d3ad_row4_col4" class="data row4 col4" >0.000000</td>
+      <td id="T_5d3ad_row4_col5" class="data row4 col5" >0.244000</td>
+      <td id="T_5d3ad_row4_col6" class="data row4 col6" >True</td>
+    </tr>
+    <tr>
+      <td id="T_5d3ad_row5_col0" class="data row5 col0" >U-Net++ R18</td>
+      <td id="T_5d3ad_row5_col1" class="data row5 col1" >0.070700</td>
+      <td id="T_5d3ad_row5_col2" class="data row5 col2" >[0.0422, 0.1005]</td>
+      <td id="T_5d3ad_row5_col3" class="data row5 col3" >0.000000</td>
+      <td id="T_5d3ad_row5_col4" class="data row5 col4" >0.000100</td>
+      <td id="T_5d3ad_row5_col5" class="data row5 col5" >0.167000</td>
+      <td id="T_5d3ad_row5_col6" class="data row5 col6" >True</td>
+    </tr>
+    <tr>
+      <td id="T_5d3ad_row6_col0" class="data row6 col0" >DeepLabv3+ R18</td>
+      <td id="T_5d3ad_row6_col1" class="data row6 col1" >0.073700</td>
+      <td id="T_5d3ad_row6_col2" class="data row6 col2" >[0.0487, 0.1004]</td>
+      <td id="T_5d3ad_row6_col3" class="data row6 col3" >0.000000</td>
+      <td id="T_5d3ad_row6_col4" class="data row6 col4" >0.000000</td>
+      <td id="T_5d3ad_row6_col5" class="data row6 col5" >0.246000</td>
+      <td id="T_5d3ad_row6_col6" class="data row6 col6" >True</td>
+    </tr>
+    <tr>
+      <td id="T_5d3ad_row7_col0" class="data row7 col0" >SegFormer-B0</td>
+      <td id="T_5d3ad_row7_col1" class="data row7 col1" >0.077200</td>
+      <td id="T_5d3ad_row7_col2" class="data row7 col2" >[0.0538, 0.1017]</td>
+      <td id="T_5d3ad_row7_col3" class="data row7 col3" >0.000000</td>
+      <td id="T_5d3ad_row7_col4" class="data row7 col4" >0.000000</td>
+      <td id="T_5d3ad_row7_col5" class="data row7 col5" >0.354000</td>
+      <td id="T_5d3ad_row7_col6" class="data row7 col6" >True</td>
+    </tr>
+    <tr>
+      <td id="T_5d3ad_row8_col0" class="data row8 col0" >PIDNet-S</td>
+      <td id="T_5d3ad_row8_col1" class="data row8 col1" >0.085700</td>
+      <td id="T_5d3ad_row8_col2" class="data row8 col2" >[0.0575, 0.1155]</td>
+      <td id="T_5d3ad_row8_col3" class="data row8 col3" >0.000000</td>
+      <td id="T_5d3ad_row8_col4" class="data row8 col4" >0.000000</td>
+      <td id="T_5d3ad_row8_col5" class="data row8 col5" >0.303000</td>
+      <td id="T_5d3ad_row8_col6" class="data row8 col6" >True</td>
+    </tr>
+    <tr>
+      <td id="T_5d3ad_row9_col0" class="data row9 col0" >SegNeXt-T</td>
+      <td id="T_5d3ad_row9_col1" class="data row9 col1" >0.104200</td>
+      <td id="T_5d3ad_row9_col2" class="data row9 col2" >[0.0793, 0.1302]</td>
+      <td id="T_5d3ad_row9_col3" class="data row9 col3" >0.000000</td>
+      <td id="T_5d3ad_row9_col4" class="data row9 col4" >0.000000</td>
+      <td id="T_5d3ad_row9_col5" class="data row9 col5" >0.389000</td>
+      <td id="T_5d3ad_row9_col6" class="data row9 col6" >True</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p>La v3 se declaró en <code class="docutils literal notranslate"><span class="pre">experiments/protocolo_v3.md</span></code> antes de abrir test: la red de la U-Net a0593 con cabeza de máscara,
+C1 como pérdida auxiliar y una salida que une la máscara con los componentes chicos de C2. Su control es la misma red
+sin C1. El contraste principal es v3 − base_v3 en los 122 grupos y en el tercil chico, con Holm sobre los dos; se
+declara a favor si el p más alto es menor que 0,05, la diferencia es de al menos 0,02 y el IC 95 % queda por encima de
+cero. Es exploratoria y no reemplaza a v1.</p>
+<p>El resultado es desfavorable para la idea. v3 queda por debajo de su control en los 122 grupos (−0,006) y más en el
+tercil chico (−0,016), con los intervalos enteros bajo cero. C1 en la máscara no cambia nada medible, y la unión con
+los componentes chicos de C2 resta, sobre todo en los rótulos pequeños, que eran su objetivo. Frente a los rivales,
+en su propia familia (Holm 10; la conclusión es la misma con Holm sobre 20, juntando v1 y v3), v3 supera a seis de
+diez; frente a FCN, SegNet y TransUNet la diferencia es significativa pero el δ de Cliff no llega a 0,147, y frente a
+la U-Net compacta no hay diferencia. Como el control rinde igual o mejor, esa ventaja viene de la red a0593 y no de
+C1 ni de C2.</p>
+</section>
+<section id="localizacion-por-objeto-exploratorio">
+<h2>Localización por objeto (exploratorio)<a class="headerlink" href="#localizacion-por-objeto-exploratorio" title="Permalink to this heading">#</a></h2>
+<p>El Dice premia el traslape de píxeles; un sistema que después recorta y lee el rótulo necesita, más bien, encontrar
+cada rótulo y entregar un recorte que lo contenga. Este análisis mide eso. Se declaró en
+<code class="docutils literal notranslate"><span class="pre">test_final/declaracion_localizacion.md</span></code> y se commiteó antes de calcular nada; es posterior a ver test en Dice, así
+que es exploratorio y no cambia ningún veredicto.</p>
+<ul class="simple">
+<li><p><strong>Objeto:</strong> cada componente conexo de la etiqueta. Un candidato acierta si su IoU de máscara con un objeto es al
+menos 0,25 (emparejamiento uno a uno, húngaro).</p></li>
+<li><p><strong>P1, RLR&#64;90:</strong> fracción de objetos de los que algún recorte del modelo (caja del candidato ampliada en un margen
+m, de no más de la mitad de la imagen) contiene al menos el 90 % del área. <strong>P2:</strong> recall por objeto.</p></li>
+<li><p><strong>Precisión y FP por imagen</strong> acompañan a P1 y P2: un modelo solo tiene <em>ventaja operacional</em> si gana en P1 o P2
+sin perder precisión ni sumar falsos positivos.</p></li>
+<li><p>Lo único que se eligió fue el margen m*, en validación y con la semilla 11 de cada modelo.</p></li>
+</ul>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">L</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s1">&#39;../data/localizacion_test.json&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;m* = </span><span class="si">{</span><span class="n">L</span><span class="p">[</span><span class="s1">&#39;m_estrella&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (RLR@90 media en validación por margen: &quot;</span>
+      <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">L</span><span class="p">[</span><span class="s1">&#39;rlr90_val_media_por_m&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="o">+</span> <span class="s2">&quot;)&quot;</span><span class="p">)</span>
+<span class="n">D</span> <span class="o">=</span> <span class="n">L</span><span class="p">[</span><span class="s1">&#39;descriptivo&#39;</span><span class="p">][</span><span class="s1">&#39;todos&#39;</span><span class="p">]</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span><span class="s1">&#39;Modelo&#39;</span><span class="p">:</span> <span class="n">L</span><span class="p">[</span><span class="s1">&#39;nombres&#39;</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="s1">&#39;P1 RLR@90&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">&#39;P1_rlr90&#39;</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span>
+                       <span class="s1">&#39;P2 recall&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">&#39;P2_recall_m025&#39;</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">&#39;Precisión&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">&#39;precision_m025&#39;</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span>
+                       <span class="s1">&#39;FP por imagen&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">&#39;fp_por_imagen&#39;</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="s1">&#39;F2&#39;</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">&#39;F2_m025&#39;</span><span class="p">],</span> <span class="mi">3</span><span class="p">)}</span>
+                      <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="s1">&#39;P1_rlr90&#39;</span><span class="p">])])</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;index&#39;</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">z</span><span class="p">,</span> <span class="n">nz</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">&#39;todos&#39;</span><span class="p">,</span> <span class="s1">&#39;122 grupos&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;tercil_chico&#39;</span><span class="p">,</span> <span class="s1">&#39;tercil chico&#39;</span><span class="p">)):</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">L</span><span class="p">[</span><span class="s1">&#39;contrastes&#39;</span><span class="p">][</span><span class="n">z</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">fam</span><span class="p">,</span> <span class="n">foco</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">&#39;v1_vs_rivales&#39;</span><span class="p">,</span> <span class="s1">&#39;v1&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;v3_vs_rivales&#39;</span><span class="p">,</span> <span class="s1">&#39;v3&#39;</span><span class="p">)):</span>
+        <span class="n">gana</span> <span class="o">=</span> <span class="p">[</span><span class="n">L</span><span class="p">[</span><span class="s1">&#39;nombres&#39;</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span><span class="p">[</span><span class="n">fam</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s1">&#39;ventaja_operacional&#39;</span><span class="p">]]</span>
+        <span class="n">pierde</span> <span class="o">=</span> <span class="p">[</span><span class="n">L</span><span class="p">[</span><span class="s1">&#39;nombres&#39;</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span><span class="p">[</span><span class="n">fam</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s1">&#39;rival_con_ventaja&#39;</span><span class="p">]]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">nz</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">foco</span><span class="si">}</span><span class="s2"> con ventaja operacional sobre </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">gana</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;ninguno&#39;</span><span class="si">}</span><span class="s2">; &quot;</span>
+              <span class="sa">f</span><span class="s2">&quot;rivales con ventaja sobre </span><span class="si">{</span><span class="n">foco</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pierde</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;ninguno&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;v1_menos_base&#39;</span><span class="p">,</span> <span class="s1">&#39;v3_menos_base_v3&#39;</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">C</span><span class="p">[</span><span class="n">n</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">: d P1 </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;P1_rlr90&#39;</span><span class="p">][</span><span class="s1">&#39;media_d&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;P1_rlr90&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;P1_rlr90&#39;</span><span class="p">][</span><span class="s1">&#39;ic95&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2">]; &quot;</span>
+              <span class="sa">f</span><span class="s2">&quot;ventaja: </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="s1">&#39;ventaja_operacional&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>m* = 0.3 (RLR@90 media en validación por margen: 0.0: 0.830, 0.1: 0.895, 0.2: 0.922, 0.3: 0.937)
+</pre></div>
+</div>
+<div class="output text_html"><style type="text/css">
+</style>
+<table id="T_25ecf">
+  <thead>
+    <tr>
+      <th id="T_25ecf_level0_col0" class="col_heading level0 col0" >Modelo</th>
+      <th id="T_25ecf_level0_col1" class="col_heading level0 col1" >P1 RLR@90</th>
+      <th id="T_25ecf_level0_col2" class="col_heading level0 col2" >P2 recall</th>
+      <th id="T_25ecf_level0_col3" class="col_heading level0 col3" >Precisión</th>
+      <th id="T_25ecf_level0_col4" class="col_heading level0 col4" >FP por imagen</th>
+      <th id="T_25ecf_level0_col5" class="col_heading level0 col5" >F2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_25ecf_row0_col0" class="data row0 col0" >v3</td>
+      <td id="T_25ecf_row0_col1" class="data row0 col1" >0.978000</td>
+      <td id="T_25ecf_row0_col2" class="data row0 col2" >0.985000</td>
+      <td id="T_25ecf_row0_col3" class="data row0 col3" >0.830000</td>
+      <td id="T_25ecf_row0_col4" class="data row0 col4" >0.670000</td>
+      <td id="T_25ecf_row0_col5" class="data row0 col5" >0.927000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row1_col0" class="data row1 col0" >v3 máscara</td>
+      <td id="T_25ecf_row1_col1" class="data row1 col1" >0.976000</td>
+      <td id="T_25ecf_row1_col2" class="data row1 col2" >0.983000</td>
+      <td id="T_25ecf_row1_col3" class="data row1 col3" >0.827000</td>
+      <td id="T_25ecf_row1_col4" class="data row1 col4" >0.680000</td>
+      <td id="T_25ecf_row1_col5" class="data row1 col5" >0.925000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row2_col0" class="data row2 col0" >base_v3</td>
+      <td id="T_25ecf_row2_col1" class="data row2 col1" >0.975000</td>
+      <td id="T_25ecf_row2_col2" class="data row2 col2" >0.981000</td>
+      <td id="T_25ecf_row2_col3" class="data row2 col3" >0.831000</td>
+      <td id="T_25ecf_row2_col4" class="data row2 col4" >0.690000</td>
+      <td id="T_25ecf_row2_col5" class="data row2 col5" >0.923000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row3_col0" class="data row3 col0" >U-Net compacta</td>
+      <td id="T_25ecf_row3_col1" class="data row3 col1" >0.975000</td>
+      <td id="T_25ecf_row3_col2" class="data row3 col2" >0.979000</td>
+      <td id="T_25ecf_row3_col3" class="data row3 col3" >0.804000</td>
+      <td id="T_25ecf_row3_col4" class="data row3 col4" >0.950000</td>
+      <td id="T_25ecf_row3_col5" class="data row3 col5" >0.907000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row4_col0" class="data row4 col0" >FCN compacta</td>
+      <td id="T_25ecf_row4_col1" class="data row4 col1" >0.971000</td>
+      <td id="T_25ecf_row4_col2" class="data row4 col2" >0.977000</td>
+      <td id="T_25ecf_row4_col3" class="data row4 col3" >0.778000</td>
+      <td id="T_25ecf_row4_col4" class="data row4 col4" >0.950000</td>
+      <td id="T_25ecf_row4_col5" class="data row4 col5" >0.901000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row5_col0" class="data row5 col0" >SegNet compacta</td>
+      <td id="T_25ecf_row5_col1" class="data row5 col1" >0.969000</td>
+      <td id="T_25ecf_row5_col2" class="data row5 col2" >0.975000</td>
+      <td id="T_25ecf_row5_col3" class="data row5 col3" >0.808000</td>
+      <td id="T_25ecf_row5_col4" class="data row5 col4" >0.870000</td>
+      <td id="T_25ecf_row5_col5" class="data row5 col5" >0.909000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row6_col0" class="data row6 col0" >TransUNet</td>
+      <td id="T_25ecf_row6_col1" class="data row6 col1" >0.957000</td>
+      <td id="T_25ecf_row6_col2" class="data row6 col2" >0.958000</td>
+      <td id="T_25ecf_row6_col3" class="data row6 col3" >0.853000</td>
+      <td id="T_25ecf_row6_col4" class="data row6 col4" >0.470000</td>
+      <td id="T_25ecf_row6_col5" class="data row6 col5" >0.920000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row7_col0" class="data row7 col0" >VM-UNet</td>
+      <td id="T_25ecf_row7_col1" class="data row7 col1" >0.950000</td>
+      <td id="T_25ecf_row7_col2" class="data row7 col2" >0.939000</td>
+      <td id="T_25ecf_row7_col3" class="data row7 col3" >0.726000</td>
+      <td id="T_25ecf_row7_col4" class="data row7 col4" >1.690000</td>
+      <td id="T_25ecf_row7_col5" class="data row7 col5" >0.840000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row8_col0" class="data row8 col0" >base_t4</td>
+      <td id="T_25ecf_row8_col1" class="data row8 col1" >0.944000</td>
+      <td id="T_25ecf_row8_col2" class="data row8 col2" >0.955000</td>
+      <td id="T_25ecf_row8_col3" class="data row8 col3" >0.933000</td>
+      <td id="T_25ecf_row8_col4" class="data row8 col4" >0.160000</td>
+      <td id="T_25ecf_row8_col5" class="data row8 col5" >0.945000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row9_col0" class="data row9 col0" >Base DBNet (v1)</td>
+      <td id="T_25ecf_row9_col1" class="data row9 col1" >0.939000</td>
+      <td id="T_25ecf_row9_col2" class="data row9 col2" >0.949000</td>
+      <td id="T_25ecf_row9_col3" class="data row9 col3" >0.938000</td>
+      <td id="T_25ecf_row9_col4" class="data row9 col4" >0.140000</td>
+      <td id="T_25ecf_row9_col5" class="data row9 col5" >0.941000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row10_col0" class="data row10 col0" >t4</td>
+      <td id="T_25ecf_row10_col1" class="data row10 col1" >0.936000</td>
+      <td id="T_25ecf_row10_col2" class="data row10 col2" >0.955000</td>
+      <td id="T_25ecf_row10_col3" class="data row10 col3" >0.928000</td>
+      <td id="T_25ecf_row10_col4" class="data row10 col4" >0.170000</td>
+      <td id="T_25ecf_row10_col5" class="data row10 col5" >0.944000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row11_col0" class="data row11 col0" >SegNeXt-T</td>
+      <td id="T_25ecf_row11_col1" class="data row11 col1" >0.926000</td>
+      <td id="T_25ecf_row11_col2" class="data row11 col2" >0.897000</td>
+      <td id="T_25ecf_row11_col3" class="data row11 col3" >0.776000</td>
+      <td id="T_25ecf_row11_col4" class="data row11 col4" >0.720000</td>
+      <td id="T_25ecf_row11_col5" class="data row11 col5" >0.851000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row12_col0" class="data row12 col0" >UNet-AT v1</td>
+      <td id="T_25ecf_row12_col1" class="data row12 col1" >0.924000</td>
+      <td id="T_25ecf_row12_col2" class="data row12 col2" >0.936000</td>
+      <td id="T_25ecf_row12_col3" class="data row12 col3" >0.933000</td>
+      <td id="T_25ecf_row12_col4" class="data row12 col4" >0.140000</td>
+      <td id="T_25ecf_row12_col5" class="data row12 col5" >0.929000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row13_col0" class="data row13 col0" >SegFormer-B0</td>
+      <td id="T_25ecf_row13_col1" class="data row13 col1" >0.908000</td>
+      <td id="T_25ecf_row13_col2" class="data row13 col2" >0.912000</td>
+      <td id="T_25ecf_row13_col3" class="data row13 col3" >0.763000</td>
+      <td id="T_25ecf_row13_col4" class="data row13 col4" >0.870000</td>
+      <td id="T_25ecf_row13_col5" class="data row13 col5" >0.854000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row14_col0" class="data row14 col0" >U-Net++ R18</td>
+      <td id="T_25ecf_row14_col1" class="data row14 col1" >0.903000</td>
+      <td id="T_25ecf_row14_col2" class="data row14 col2" >0.891000</td>
+      <td id="T_25ecf_row14_col3" class="data row14 col3" >0.848000</td>
+      <td id="T_25ecf_row14_col4" class="data row14 col4" >0.390000</td>
+      <td id="T_25ecf_row14_col5" class="data row14 col5" >0.871000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row15_col0" class="data row15 col0" >DeepLabv3+ R18</td>
+      <td id="T_25ecf_row15_col1" class="data row15 col1" >0.902000</td>
+      <td id="T_25ecf_row15_col2" class="data row15 col2" >0.897000</td>
+      <td id="T_25ecf_row15_col3" class="data row15 col3" >0.841000</td>
+      <td id="T_25ecf_row15_col4" class="data row15 col4" >0.430000</td>
+      <td id="T_25ecf_row15_col5" class="data row15 col5" >0.871000</td>
+    </tr>
+    <tr>
+      <td id="T_25ecf_row16_col0" class="data row16 col0" >PIDNet-S</td>
+      <td id="T_25ecf_row16_col1" class="data row16 col1" >0.898000</td>
+      <td id="T_25ecf_row16_col2" class="data row16 col2" >0.889000</td>
+      <td id="T_25ecf_row16_col3" class="data row16 col3" >0.856000</td>
+      <td id="T_25ecf_row16_col4" class="data row16 col4" >0.360000</td>
+      <td id="T_25ecf_row16_col5" class="data row16 col5" >0.874000</td>
+    </tr>
+  </tbody>
+</table>
+</div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>122 grupos: v1 con ventaja operacional sobre DeepLabv3+ R18, U-Net++ R18, PIDNet-S, SegNeXt-T; rivales con ventaja sobre v1: ninguno
+122 grupos: v3 con ventaja operacional sobre SegNeXt-T, SegFormer-B0, VM-UNet; rivales con ventaja sobre v3: ninguno
+  v1_menos_base: d P1 -0.015 [-0.031, -0.000]; ventaja: False
+  v3_menos_base_v3: d P1 +0.002 [-0.003, +0.007]; ventaja: False
+tercil chico: v1 con ventaja operacional sobre ninguno; rivales con ventaja sobre v1: ninguno
+tercil chico: v3 con ventaja operacional sobre ninguno; rivales con ventaja sobre v3: ninguno
+  v1_menos_base: d P1 -0.000 [-0.019, +0.018]; ventaja: False
+  v3_menos_base_v3: d P1 +0.000 [-0.012, +0.013]; ventaja: False
+</pre></div>
+</div>
+</div>
+</div>
+<p>La lectura cambia de forma, no de fondo. Las redes de la familia DBNet (v1, su base, t4 y base_t4) son las más
+conservadoras: la mayor precisión y los menos falsos positivos (unos 0,15 por imagen), a cambio de menos recall que las
+compactas, que encuentran más rótulos (RLR&#64;90 cercana a 0,97) con casi un falso positivo por imagen. Con la regla
+declarada, v1 tiene ventaja operacional sobre cuatro rivales en los 122 grupos (DeepLabv3+, U-Net++, PIDNet-S y
+SegNeXt-T: más recall, más precisión y menos falsos positivos), ninguna en el tercil chico, y ningún rival la tiene
+sobre ella, porque los que encuentran más rótulos lo pagan en falsos positivos. Pero v1 no se distingue de su base,
+así que ese perfil viene de la representación de DBNet y no de C1 ni de C2. La v3 tiene ventaja sobre SegNeXt-T,
+SegFormer-B0 y VM-UNet, y tampoco se distingue de su control. Ninguna pieza propuesta mejora la localización.</p>
+</section>
+<section id="lectura">
+<h2>Lectura<a class="headerlink" href="#lectura" title="Permalink to this heading">#</a></h2>
+<p>La idea completa no mejora a la base en los rótulos pequeños, que era su objetivo, y cuesta algo de Dice en el
+conjunto. La ablación localiza la causa: la cabeza auxiliar C1 perjudica, mientras que la expansión consistente C2
+aporta y lo hace sobre todo en los rótulos pequeños. Para el trabajo futuro, C2 es la pieza que vale conservar.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+                <footer class="bd-footer-article">
+                  
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="18_avance_colab.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">Resultados recibidos de Colab</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="19_archivo_autoria.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Archivo, autoría y anexos</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div></div>
+  
+</div>
+
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#como-se-evaluo">Cómo se evaluó</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hipotesis-refutada">Hipótesis: refutada</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ablacion-23">Ablación 2³</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metricas-secundarias">Métricas secundarias</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-exploratoria-t4">Versión exploratoria t4</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enmienda-v3">Enmienda v3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#localizacion-por-objeto-exploratorio">Localización por objeto (exploratorio)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectura">Lectura</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Autores: por completar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
