@@ -1,9 +1,10 @@
 (sec-robustez)=
 # Robustez, eficiencia y calidad (Cuadro 5)
 
-Estudios declarados en `experiments/protocolo.md`, §10, y su estado.
+Estudios declarados en `experiments/protocolo.md`, §10, y su estado al cierre. Los no realizados se declaran en
+{ref}`sec-limitaciones`; ninguno se sustituyó por una medición sobre test.
 
-```{list-table} Cuadro 5: estudios de robustez y su estado
+```{list-table} Cuadro 5: estudios de robustez y su estado al cierre
 :header-rows: 1
 :name: tab-cuadro5
 
@@ -12,43 +13,45 @@ Estudios declarados en `experiments/protocolo.md`, §10, y su estado.
   - Estado
   - Fuente de los resultados
 * - Estabilidad por semilla
-  - Cajas, IC, coeficiente de variación y Kruskal-Wallis entre semillas
-  - Parcial: DE entre semillas de los rivales en `data/tabla_maestra.csv`
-  - Pendiente: script sobre el Dice por imagen de las 10 semillas
+  - Dispersión entre semillas e intervalos de confianza
+  - Parcial: DE e IC por semilla del original, su base y los rivales; sin Kruskal-Wallis entre semillas
+  - `data/avance_colab.json`, `data/tabla_maestra.csv`, {ref}`sec-avance-colab`
 * - Perturbaciones
   - Ruido, desenfoque, brillo y oclusión en 3 niveles, por inferencia
-  - Pendiente
-  - Pendiente: requiere checkpoints
+  - No realizado
+  - —
 * - Eficiencia y Pareto
   - Parámetros, FLOPs, latencia en CPU y GPU, memoria pico, horas de entrenamiento
-  - Rivales medidos en el E2 (tabla maestra); original pendiente
-  - `data/tabla_maestra.csv`
+  - Parcial: rivales medidos en el E2; del original, parámetros (17 más que la U-Net compacta), tamaño ONNX (0,48 MB)
+    y latencia en CPU (mediana 0,64 s por imagen con el posproceso C2); sin FLOPs ni memoria pico
+  - `data/tabla_maestra.csv`, {ref}`sec-exportacion`
 * - Calibración
   - ECE, Brier, pendiente e intercepto, antes y después de temperature scaling
-  - Pendiente en todas las filas (columna `calibracion_ece`)
-  - Pendiente: no se midió en el E2
+  - No realizado (tampoco en el E2)
+  - —
 * - Sensibilidad a $g_0$
   - $g_0\in\{2, 8\}$ px, 3 semillas, en validación, exploratorio
-  - Pendiente
-  - Pendiente
+  - No realizado
+  - —
 * - Curva de aprendizaje
   - Original y su base, 25 % y 50 % de los grupos, 3 semillas
-  - Pendiente
-  - Pendiente
+  - No realizado
+  - —
 * - Cambio de distribución
   - Sin conjunto externo
-  - No se hace (declarado)
+  - No se hace (declarado en el protocolo)
   - `experiments/estandar.md`
 * - Análisis de errores
   - Por área de la región y número de rótulos
-  - Parcial: `data/dice_por_area.csv`, `data/limitacion_area.csv` (E2)
-  - Pendiente para el original
+  - Hecho por área: tercil de rótulos pequeños en test para el original, v3 y los rivales; sin desglose por número de
+    rótulos
+  - {ref}`sec-test-original`, `data/dice_por_area.csv`
 * - Interpretabilidad
   - Grad-CAM y prueba de borrado, original frente al mejor rival
-  - Pendiente
-  - Pendiente
+  - No realizado
+  - —
 ```
 
-El original no entrega probabilidad por píxel de la región completa ($P$ es del núcleo): se reportará la calibración
-de $P$ frente al núcleo y se declara la limitación. La energía solo se estima (horas por potencia máxima del
+El original no entrega probabilidad por píxel de la región completa ($P$ es del núcleo), de modo que una calibración
+comparable con los rivales no es directa; no se midió. La energía solo se estima (horas por potencia máxima del
 acelerador; {ref}`sec-reproducibilidad`).

@@ -1,11 +1,8 @@
 # Estándar del Entregable 3
 
-> **Estado de auditoría local (27/11/2026).** El texto siguiente documenta el plan recuperado, no
-> acredita su cumplimiento. El tag declarado no se ha verificado localmente; falta la evaluación GPU
-> del original. La discrepancia geométrica quedó resuelta fijando OpenCV 4.11 (21 comparaciones).
-> La equivalencia directa con el archivo antiguo de E2 permanece sin verificar. El 4,0 indicado abajo
-> es un tope condicionado a R1 y R2 según el enunciado, no una nota garantizada. La potencia y la familia
-> completa deben revisarse antes de una campaña confirmatoria. Véase `../../AUDITORIA_CIERRE_E3.txt`.
+> **Estado de auditoría (30/11/2026).** Congelamiento verificado contra `e3-protocolo-v2` (`verificar_congelamiento.py`, en CI).
+> Resultado frente a este estándar: se cumplen el punto 1 (sin revisión formal independiente) y la adecuación del 5; no se cumplen
+> 2, 3, 4 ni 6. Potencia: con la tabla de validación de `potencia_e3.json`, 9 de 10 contrastes necesitan más de 10 semillas (7 con la de test).
 
 > **Trazabilidad.** Escrito el 2026-11-23, antes de entrenar el modelo original y antes de las semillas 6 a 10 de los
 > rivales. Fuente: enunciado del E3 (p. 3, 21-27, 42 y 47) y `entregable_3/plan.md` (decisiones del 2026-11-23). Se

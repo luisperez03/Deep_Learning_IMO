@@ -87,8 +87,8 @@ Las predicciones declaradas en {ref}`sec-ablacion` se cumplen o fallan así:
 - *El HD95 del tercil chico baja*: **falla**. La diferencia es −0,49 px con un IC 95 % de −4,96 a 5,17 px y p de
   0,43 a 0,85: no hay cambio detectable en el borde de los rótulos pequeños.
 
-La pieza que sí funciona es la expansión consistente C2a (+0,022). C2 completa supera a OKR, la expansión estándar de
-DBNet, por 0,031 en el conjunto y por 0,075 en el tercil chico, con intervalos lejos del cero. El inglete C2b resta
+La pieza que sí funciona es la expansión consistente C2a (+0,022). C2 completa supera a la dilatación de OKR (Ma et al., 2023, el trabajo más cercano; {ref}`sec-novedad`) sobre los mismos núcleos
+por 0,031 en el conjunto y por 0,075 en el tercil chico, con intervalos lejos del cero. El inglete C2b resta
 (−0,019). Las interacciones son pequeñas frente a los efectos principales, salvo C2a × C2b (+0,020), que indica que el
 inglete solo deja de restar cuando la expansión es consistente.
 

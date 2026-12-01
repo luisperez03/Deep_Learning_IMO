@@ -1,7 +1,7 @@
 # Ficha del modelo: UNet-AT
 
-> **Trazabilidad.** Ficha revisada el 2026-11-27; configuración original recuperada del 2026-11-23. Fuentes: `experiments/protocolo.md`, `experiments/estandar.md`,
-> `MODELO_ORIGINAL_ESTADO.md` y `data/DATA_STATEMENT.md`. Se recibieron diez semillas por brazo: Dice medio de validación 0,7862 para UNet-AT y 0,8077 para la base. La evaluación final de test está pendiente.
+> **Trazabilidad.** Ficha revisada el 2026-11-30; configuración original recuperada del 2026-11-23. Fuentes: `experiments/protocolo.md`, `experiments/estandar.md`,
+> `MODELO_ORIGINAL_ESTADO.md` y `data/DATA_STATEMENT.md`. Diez semillas por brazo: Dice medio de validación 0,7862 para UNet-AT y 0,8077 para la base; test evaluado una sola vez: 0,8020 frente a 0,8232 (hipótesis refutada).
 
 ## Detalles del modelo
 
@@ -39,13 +39,13 @@ por grupos de similitud perceptual (semilla 20261106); 234 imágenes excluidas. 
 
 - **Primaria:** Dice por grupo en test (media por grupo y luego sobre 10 semillas).
 - **Secundarias:** IoU y HD95 por grupo; Dice por tercil de área; brecha entre el tercil chico y el resto.
-- **Cifras del original:** diez semillas por brazo verificadas en `data/avance_colab.json`. Mejor Dice de validación: UNet-AT 0,7862 ± 0,0192 y base 0,8077 ± 0,0109. Pareado por semilla, UNet-AT − base = −0,0215 (IC 95 % bootstrap de −0,036 a −0,010; Wilcoxon exacto p = 0,002; la base gana en las 10 semillas). Son resultados de validación con selección de época: en validación el mecanismo no mejora a su base. El test, que decide H1a y H1b, no se ha evaluado; la tabla de test de los rivales sigue siendo histórica.
-- **Adecuación:** debe superar a la máscara vacía y a la mayoritaria (pendiente de medir).
+- **Cifras del original:** diez semillas por brazo verificadas en `data/avance_colab.json`. Mejor Dice de validación: UNet-AT 0,7862 ± 0,0192 y base 0,8077 ± 0,0109. Pareado por semilla, UNet-AT − base = −0,0215 (IC 95 % bootstrap de −0,036 a −0,010; Wilcoxon exacto p = 0,002; la base gana en las 10 semillas). Son resultados de validación con selección de época: en validación el mecanismo no mejora a su base. En la evaluación única de test, UNet-AT obtiene 0,8020 frente a 0,8232 de la base: H1a y H1b quedan refutadas y no supera a ninguno de los diez rivales, también evaluados una vez (cap. de test del libro).
+- **Adecuación:** la máscara vacía, que es también la mayoritaria (el fondo cubre en promedio el 96 % de cada imagen), tiene Dice 0 en las 218 imágenes de test, porque ninguna máscara está vacía; UNet-AT (0,8020) las supera. Comprobación sin modelos: `experiments/adecuacion_trivial.py`.
 
 ## Limitaciones
 
 - Un solo conjunto de datos; sin conjuntos adicionales ni cambio de distribución.
-- La potencia recuperada corresponde a una referencia anterior: debe revisarse para la campaña actual. Diez semillas no garantizan el nivel exigido.
+- Potencia: con diez semillas no se alcanza 0,90 en la mayoría de los contrastes contra los rivales (`experiments/potencia_e3.json`: 9 de 10 con la varianza de validación, 7 de 10 con la de test).
 - Objetos pequeños: diferencias puntuales en las diez redes; los intervalos de la brecha entre tercil grande y pequeño excluyen cero en cinco redes.
 - El teorema de inversión exacta vale para polígonos convexos con supuestos S1 y S2; en píxeles, la inversa es única
   solo hasta ±1 px.
@@ -66,4 +66,4 @@ el libro (capítulo de lista de verificación de reproducibilidad). Reproducció
 
 ## Integración local al 27 de noviembre
 
-FCN y U-Net a0498 admiten inferencia ONNX; SegNet conserva un respaldo TorchScript verificado. El comparador de test utiliza predicciones precalculadas de nueve redes sobre 218 imágenes, con arquitectura, semilla e integridad registradas. El original se incorpora con la semilla 11 seleccionada por validación y posproceso C2 completo; VM-UNet sigue pendiente. Esta exploración implica exposición al test y no sustituye la evaluación final del original. La ficha accesible desde el tablero está en `assets/ficha_modelo.html`. Despliegue público: <https://hazmat13-e3.onrender.com>, con prueba de humo de 10 de 10 (anexo B del libro).
+FCN y U-Net a0498 admiten inferencia ONNX; SegNet conserva un respaldo TorchScript verificado. El comparador de test utiliza predicciones precalculadas de nueve redes sobre 218 imágenes, con arquitectura, semilla e integridad registradas. El original se incorpora con la semilla 11 (mediana inferior de validación) y posproceso C2 completo, también en la predicción en vivo (ONNX). VM-UNet no está en el comparador. El comparador es inspección visual posterior a la evaluación única y no se usó para seleccionar nada. La ficha accesible desde el tablero está en `assets/ficha_modelo.html`. Despliegue público: <https://hazmat13-e3.onrender.com>, con prueba de humo de 10 de 10 (anexo B del libro).

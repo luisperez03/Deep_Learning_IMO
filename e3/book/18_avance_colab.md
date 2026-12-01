@@ -12,6 +12,12 @@ kernelspec:
 (sec-avance-colab)=
 # Resultados recibidos de Colab
 
+```{admonition} Anexo de historial
+:class: note
+Este capítulo registra la integración durante la campaña. Las cifras finales y su lectura están en {ref}`sec-test-original`, {ref}`sec-discusion` y {ref}`sec-conclusiones`.
+```
+
+
 La campaña está completa: 120 corridas verificadas, doce modelos con diez semillas cada uno (los dos brazos del
 original y los diez rivales). El inventario `inventario_campana.csv` de la carpeta de la campaña registra, para cada
 corrida, su carpeta y su estado; se verificaron configuración, identidad, huella del mejor checkpoint, número de épocas
@@ -85,13 +91,13 @@ permite compararlos directamente. Las curvas terminan según el límite de époc
 parada temprana de cada corrida. Las horas de la tabla suman los tiempos por época
 registrados, incluyendo validación; no equivalen a unidades facturadas por Colab.
 
-## Incorporación al tablero y cierre pendiente
+## Incorporación al tablero
 
 El tablero lee `data/avance_colab.json`, generado por `experiments/integrar_avance_colab.py`.
 El artefacto representativo del original se selecciona por la mediana inferior de validación
 entre las diez semillas (semilla 11). La demostración aplica el posproceso C2 completo;
 la salida de probabilidad del núcleo por sí sola no es la máscara final del rótulo.
 
-La evaluación única en test del original está hecha ({ref}`sec-test-original`). Falta la de los cien checkpoints
-de los rivales, que se corre en Colab con `experiments/evaluar_test_campana.py`. La inspección visual de test se
+La evaluación única en test del original y de los cien checkpoints de los rivales está hecha
+({ref}`sec-test-original`). La inspección visual de test se
 mantiene separada del cierre estadístico.

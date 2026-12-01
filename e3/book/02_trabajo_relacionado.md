@@ -25,8 +25,5 @@ HAZMAT-13 {cite:p}`sharifi2021hazmat` es el conjunto de rótulos de materiales p
 Wilcoxon {cite:p}`wilcoxon1945`, Holm {cite:p}`holm1979`, δ de Cliff {cite:p}`cliff1993` y la comparación de varios
 clasificadores {cite:p}`demsar2006` fundamentan las pruebas del protocolo.
 
-```{admonition} Pendiente
-:class: warning
-Falta la revisión de novedad con verificación externa ({ref}`sec-novedad`); hasta cerrarla, este capítulo no
-afirma ausencia de trabajo previo sobre el mecanismo.
-```
+Los trabajos más cercanos al mecanismo (OKR, ADNet y Jiang et al.) y la declaración de novedad, con el alcance de
+la búsqueda que la sostiene, están en {ref}`sec-novedad`.

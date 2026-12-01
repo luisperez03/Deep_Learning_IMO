@@ -73,9 +73,8 @@ Código: `src/geometria_at.py`, `src/original_model.py`, `training/entrenar_orig
 (sec-teorema)=
 ## Teorema de inversión exacta
 
-Texto fuente: `entregable_3/diseno.md`, §3.5. Se conserva el argumento recuperado para revisión.
-La comprobación numérica de la implementación no valida todos sus pasos formales; la revisión
-independiente de esta demostración permanece pendiente. Su alcance continuo tampoco se extiende
+Texto fuente: `entregable_3/diseno.md`, §3.5. La comprobación numérica de la implementación no valida todos sus pasos
+formales, y la demostración no tuvo revisión independiente ({ref}`sec-limitaciones`). Su alcance continuo tampoco se extiende
 automáticamente al posproceso discreto ni a núcleos predichos con error.
 
 **Notación.** $K=\bigcap_i\{x:\ n_i\!\cdot\! x\le b_i\}$ es un polígono convexo con normales exteriores unitarias
@@ -132,15 +131,15 @@ por rectángulo aun con la $r'$ correcta.
 no convexas o con perspectiva, y los errores de la red (que el teorema no corrige). Por eso es motivación, no
 garantía.
 
-```{admonition} Pendiente
-:class: warning
+```{admonition} Verificación numérica
+:class: note
 Verificación local con pytest (27/11/2026): 11 pruebas aprobadas y una omitida con OpenCV 4.11.0.
 La discrepancia inicial del rombo de 10 px se reprodujo variando solo OpenCV: la versión 4.10
 rasteriza algunas posiciones subpíxel de forma distinta y produce Dice 0,9730335; 4.11 produce
 0,9822501, consistente con el 0,9823 histórico. Las 21 comparaciones ampliadas pasan con 4.11.
 No se cambió la tolerancia ni el archivo de geometría. La versión queda fijada en el entrenamiento
 y registrada en su identidad para impedir mezclar checkpoints entre estos entornos.
-La equivalencia directa con `entregable_2/codigo/etiquetas.py` sigue omitida porque falta ese archivo.
+La equivalencia directa con `entregable_2/codigo/etiquetas.py` no se pudo comprobar: ese archivo no se recuperó.
 Las pruebas numéricas no sustituyen una demostración formal ni la evaluación de un modelo entrenado completo.
 ```
 
@@ -156,8 +155,6 @@ $a_c\approx(\sqrt a+2m)^2$:
 
 Medido en CPU (`MODELO_ORIGINAL_ESTADO.md`): unos 0,3 s por imagen de validación con C2.
 
-```{admonition} Pendiente
-:class: warning
-Medición de tiempo y memoria al variar la resolución (128, 256, 512) y el número de regiones (`diseno.md` §3.6);
-saldrá de un script de `experiments/` aún no escrito.
-```
+El escalamiento de tiempo y memoria con la resolución (128, 256, 512) y con el número de regiones, previsto en
+`diseno.md` §3.6, no se midió; la complejidad anterior es analítica. La latencia medida del modelo exportado está en
+{ref}`sec-exportacion` y se declara la carencia en {ref}`sec-limitaciones`.

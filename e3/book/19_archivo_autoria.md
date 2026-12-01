@@ -3,27 +3,21 @@
 
 ## Archivo versionado del repositorio
 
-El código, el protocolo, el libro y las tablas de este entregable se archivan como la *release* `v1.0.0-e3` del
-repositorio [luisperez03/Deep_Learning_IMO](https://github.com/luisperez03/Deep_Learning_IMO), con licencia MIT
-(`e3/LICENSE`) y metadatos de cita en `e3/CITATION.cff` y `.zenodo.json`. Zenodo asigna el identificador persistente
-al publicar la *release*.
-
-```{admonition} Identificador persistente
-:class: important
-DOI: **pendiente de asignación por Zenodo** al publicar la *release* `v1.0.0-e3`. Cuando exista, se escribe aquí y
-en `e3/CITATION.cff`.
-```
+El código, el protocolo, el libro y las tablas de este entregable están en el repositorio
+[luisperez03/Deep_Learning_IMO](https://github.com/luisperez03/Deep_Learning_IMO), con licencia MIT (`e3/LICENSE`) y
+metadatos de cita en `e3/CITATION.cff`. No se asignó un identificador persistente (DOI): la versión de referencia es
+el commit que acompaña la entrega.
 
 Cita recomendada: Carbonó Domínguez, D. y Pérez, L. (2026). *Deep_Learning_IMO, Entregable 3: UNet-AT y benchmark de
-segmentación de rótulos de mercancías peligrosas (HAZMAT-13)* (versión 1.0.0-e3) [software]. Zenodo.
+segmentación de rótulos de mercancías peligrosas (HAZMAT-13)* (versión 1.0.0-e3) [software]. GitHub.
 
 Componentes publicados aparte:
 
 | Componente | Dirección | Contenido |
 |---|---|---|
 | Dashboard | <https://hazmat13-e3.onrender.com> | Aplicación Dash en Render, plan gratuito |
-| Repositorio del dashboard | <https://github.com/ddcarbono/hazmat13-e3> | Código, tablas, artefactos ONNX de FCN y U-Net a0498, Dockerfile, CI y prueba de humo |
-| Libro HTML | `docs/e3/` de este repositorio | Versión compilada de este libro |
+| Repositorio del dashboard | <https://github.com/ddcarbono/hazmat13-e3> | Código, tablas, artefactos ONNX de FCN, U-Net a0498 y el original, Dockerfile, CI y prueba de humo |
+| Libro HTML | <https://luisperez03.github.io/Deep_Learning_IMO/e3/> (`docs/e3/` de este repositorio) | Versión compilada de este libro |
 
 Desviación declarada respecto del protocolo (§11): el protocolo preveía servir los artefactos ONNX desde un almacén
 privado. Se publicaron en el repositorio del dashboard porque son pesos propios entrenados desde cero, sin
@@ -50,6 +44,7 @@ revisaron el conjunto y responden por él en la sustentación.
 | Búsqueda de la receta t4 (`hpo_extendido`) y sus 10 corridas | Revisión | Principal |
 | Enmienda v3 y controles con la misma receta (base_t4, base_v3) | Principal | Revisión |
 | Evaluación única en test, análisis y métricas secundarias | Principal | Revisión |
+| Localización por objeto (exploratoria) | Ejecución y análisis | Propuesta y definiciones |
 
 **Uso de herramientas, incluidas las de inteligencia artificial.** Se usaron asistentes de IA para escribir y revisar
 código, redactar borradores y verificar consistencia: Claude Code (Anthropic) y asistentes de OpenAI (ChatGPT y
@@ -58,19 +53,6 @@ de una respuesta del asistente; las cifras se recalculan con `experiments/reprod
 decisiones de diseño, el protocolo y la interpretación son de los autores. Otras herramientas: PyTorch, ONNX Runtime,
 Dash, Jupyter Book, Google Colab (GPU NVIDIA L4 y T4), GitHub Actions y Render.
 
-```{list-table} Firmas
-:header-rows: 1
-
-* - Integrante
-  - Firma
-  - Fecha
-* - Daniel Carbonó Domínguez
-  - &nbsp;
-  - &nbsp;
-* - Luis Pérez
-  - &nbsp;
-  - &nbsp;
-```
 
 (sec-anexo-reproduccion)=
 ## Anexo A. Reproducción independiente

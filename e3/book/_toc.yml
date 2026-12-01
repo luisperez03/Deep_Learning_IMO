@@ -1,24 +1,31 @@
 format: jb-book
 root: intro
-chapters:
-  - file: 01_introduccion
-  - file: 02_trabajo_relacionado
-  - file: 03_metodo
-  - file: 04_diseno_experimental
-  - file: 05_trazabilidad_e2
-  - file: 06_novedad
-  - file: 07_resultados
-  - file: 08_ablacion
-  - file: 09_robustez
-  - file: 10_exportacion_dashboard
-  - file: 11_discusion
-  - file: 12_limitaciones
-  - file: 13_conclusiones
-  - file: 14_reproducibilidad
-  - file: 15_ficha_modelo
-  - file: 16_compactas_integradas
-  - file: 17_estado_cierre
-  - file: 18_avance_colab
-  - file: 20_test_original
-  - file: 19_archivo_autoria
-  - file: referencias
+parts:
+  - caption: Informe
+    chapters:
+      - file: 01_introduccion
+      - file: 02_trabajo_relacionado
+      - file: 03_metodo
+      - file: 04_diseno_experimental
+      - file: 05_trazabilidad_e2
+      - file: 06_novedad
+      - file: 07_resultados
+      - file: 20_test_original
+      - file: 08_ablacion
+      - file: 09_robustez
+      - file: 10_exportacion_dashboard
+      - file: 11_discusion
+      - file: 12_limitaciones
+      - file: 13_conclusiones
+  - caption: Reproducibilidad y archivo
+    chapters:
+      - file: 14_reproducibilidad
+      - file: 15_ficha_modelo
+      - file: 19_archivo_autoria
+  - caption: Anexo de historial de la campaña
+    chapters:
+      - file: 16_compactas_integradas
+      - file: 18_avance_colab
+  - caption: Referencias
+    chapters:
+      - file: referencias

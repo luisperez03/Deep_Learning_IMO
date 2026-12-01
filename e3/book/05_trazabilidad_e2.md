@@ -14,8 +14,12 @@ Al 27 de noviembre no se ha recibido retroalimentación docente del E2. Por tant
 | Reanudación de entrenamiento | Prueba reducida en CPU con pausa y continuación | Verifica el mecanismo técnico, no determinismo general entre dispositivos |
 | Inspección de test | Comparador aleatorio con arquitectura, semilla y hashes | Se registra la exposición al test como exploración visual |
 
-## Pendientes que requieren evidencia adicional
+## Lo que quedó sin evidencia
 
-La auditoría final debe reconciliar particiones, semillas, configuraciones y política de entrenamiento con el paquete de la campaña. El tag de congelamiento no está verificado localmente. La tabla antes/después del desempeño corregido se elaborará desde resultados auditados; no se infiere una mejora por recuperar pesos o habilitar una aplicación.
+Las particiones, semillas y configuraciones de la campaña se reconciliaron con el paquete verificado: 120 de 120
+corridas con su checkpoint y SHA-256 ({ref}`sec-avance-colab`). El congelamiento del protocolo se comprueba con
+`experiments/verificar_congelamiento.py`, que el CI ejecuta en cada cambio. No se presenta una tabla antes y después
+del desempeño corregido: recuperar pesos o habilitar una aplicación no implica una mejora.
 
-La equivalencia con el archivo histórico `etiquetas.py` permanece sin ejecutar porque ese archivo no se recuperó. Este faltante de procedencia se conserva separado de la discrepancia numérica de OpenCV ya resuelta.
+La equivalencia con el archivo histórico `etiquetas.py` no se pudo ejecutar porque ese archivo no se recuperó. Este
+faltante de procedencia se declara aparte de la discrepancia numérica de OpenCV, ya resuelta.
