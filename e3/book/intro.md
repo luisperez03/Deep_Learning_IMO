@@ -1,5 +1,8 @@
 # Resumen: UNet-AT y benchmark de rótulos HAZMAT
 
+**Autores:** Daniel Carbonó Domínguez y Luis Pérez. **Curso:** Deep Learning, Maestría en Estadística Aplicada,
+Universidad del Norte. **Profesor:** Lihki Rubio.
+
 **Estado al 30 de noviembre de 2026: cierre.** La campaña de entrenamiento está completa (120 de 120 corridas
 verificadas en validación) y el test se evaluó una sola vez para el original, la enmienda v3 y los diez rivales. Las
 cifras históricas del benchmark proceden de `data/tabla_maestra.csv`.
