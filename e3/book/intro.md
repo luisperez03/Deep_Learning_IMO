@@ -1,6 +1,6 @@
 # Resumen: UNet-AT y benchmark de rótulos HAZMAT
 
-**Autores:** Daniel Carbonó Domínguez y Luis Pérez. **Curso:** Deep Learning, Maestría en Estadística Aplicada,
+**Autores:** Daniel Carbonó y Luis Pérez. **Curso:** Deep Learning, Maestría en Estadística Aplicada,
 Universidad del Norte. **Profesor:** Lihki Rubio.
 
 **Estado al 30 de noviembre de 2026: cierre.** La campaña de entrenamiento está completa (120 de 120 corridas
