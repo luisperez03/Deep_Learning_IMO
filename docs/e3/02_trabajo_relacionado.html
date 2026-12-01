@@ -151,7 +151,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -159,19 +160,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -359,11 +368,8 @@ aproximada diferenciable. UNet-AT toma esa representación como fuente transferi
 <h2>Estadística de la comparación<a class="headerlink" href="#estadistica-de-la-comparacion" title="Permalink to this heading">#</a></h2>
 <p>Wilcoxon <span id="id6">[<a class="reference internal" href="referencias.html#id8" title="Frank Wilcoxon. Individual comparisons by ranking methods. Biometrics Bulletin, 1(6):80–83, 1945. doi:10.2307/3001968.">Wilcoxon, 1945</a>]</span>, Holm <span id="id7">[<a class="reference internal" href="referencias.html#id7" title="Sture Holm. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2):65–70, 1979.">Holm, 1979</a>]</span>, δ de Cliff <span id="id8">[<a class="reference internal" href="referencias.html#id9" title="Norman Cliff. Dominance statistics: ordinal analyses to answer ordinal questions. Psychological Bulletin, 114(3):494–509, 1993. doi:10.1037/0033-2909.114.3.494.">Cliff, 1993</a>]</span> y la comparación de varios
 clasificadores <span id="id9">[<a class="reference internal" href="referencias.html#id10" title="Janez Demšar. Statistical comparisons of classifiers over multiple data sets. Journal of Machine Learning Research, 7:1–30, 2006.">Demšar, 2006</a>]</span> fundamentan las pruebas del protocolo.</p>
-<div class="warning admonition">
-<p class="admonition-title">Pendiente</p>
-<p>Falta la revisión de novedad con verificación externa (<a class="reference internal" href="06_novedad.html#sec-novedad"><span class="std std-ref">Revisión de novedad</span></a>); hasta cerrarla, este capítulo no
-afirma ausencia de trabajo previo sobre el mecanismo.</p>
-</div>
+<p>Los trabajos más cercanos al mecanismo (OKR, ADNet y Jiang et al.) y la declaración de novedad, con el alcance de
+la búsqueda que la sostiene, están en <a class="reference internal" href="06_novedad.html#sec-novedad"><span class="std std-ref">Revisión de novedad</span></a>.</p>
 </section>
 </section>
 

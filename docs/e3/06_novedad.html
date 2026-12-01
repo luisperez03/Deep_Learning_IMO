@@ -151,7 +151,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -159,19 +160,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -320,7 +329,8 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cadenas-de-busqueda-y-matriz">Cadenas de búsqueda y matriz</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#declaracion-y-verificacion-por-un-tercero">Declaración y verificación por un tercero</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trabajos-mas-cercanos">Trabajos más cercanos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#declaracion-de-novedad">Declaración de novedad</a></li>
 </ul>
             </nav>
         </div>
@@ -551,20 +561,39 @@ inglés y español. El texto de cada cadena, la lógica por fuente y el código 
 </div></div></div>
 </div>
 </section>
-<section id="declaracion-y-verificacion-por-un-tercero">
-<h2>Declaración y verificación por un tercero<a class="headerlink" href="#declaracion-y-verificacion-por-un-tercero" title="Permalink to this heading">#</a></h2>
-<div class="warning admonition">
-<p class="admonition-title">Pendiente</p>
+<section id="trabajos-mas-cercanos">
+<h2>Trabajos más cercanos<a class="headerlink" href="#trabajos-mas-cercanos" title="Permalink to this heading">#</a></h2>
+<p>La lectura de texto completo (<code class="docutils literal notranslate"><span class="pre">experiments/novedad/lectura_okr.md</span></code> y <code class="docutils literal notranslate"><span class="pre">experiments/novedad/declaracion.md</span></code>) deja tres
+antecedentes que acotan lo que puede reclamarse:</p>
 <ul class="simple">
-<li><p><strong>Declaración de novedad:</strong> redactar con lo que arrojen el cribado (<code class="docutils literal notranslate"><span class="pre">cribar.py</span></code>) y el rastreo de citas
-(<code class="docutils literal notranslate"><span class="pre">snowball.py</span></code>); hoy no hay conclusión escrita.</p></li>
-<li><p><strong>Bases de suscripción:</strong> Scopus, Web of Science e IEEE Xplore (sintaxis en <code class="docutils literal notranslate"><span class="pre">pendiente_bases_suscripcion.md</span></code>, si
-existe en la carpeta <code class="docutils literal notranslate"><span class="pre">novedad/</span></code>).</p></li>
-<li><p><strong>Verificación por un tercero:</strong> un compañero ajeno al diseño repite al menos dos cadenas; guía en
-<code class="docutils literal notranslate"><span class="pre">experiments/novedad/guia_verificador.md</span></code>. Se reportará qué cadenas repitió, qué encontró de más o de menos y el
-acuerdo con la matriz.</p></li>
+<li><p><strong>OKR</strong> (Ma et al., ICASSP 2023, doi 10.1109/ICASSP49357.2023.10094734) ya erosiona el núcleo según el grosor de la
+instancia y calcula la dilatación desde la geometría del núcleo para invertir esa erosión, con una fórmula cerrada
+exacta para rectángulos. La idea de erosionar según el grosor no es nueva.</p></li>
+<li><p><strong>ADNet</strong> (IEEE TMM 2023) ya hace que la expansión dependa de la instancia y deshaga el encogimiento, con una cabeza
+que regresa el factor por píxel.</p></li>
+<li><p><strong>Jiang et al.</strong> (IEEE Access 2020) ya expanden en inglete, con una distancia por instancia que predice una cabeza.</p></li>
 </ul>
-</div>
+<p>Lo que no apareció en la búsqueda es la combinación que define a UNet-AT: la inversa resuelta como punto fijo de la
+propia regla de encogimiento, sin cabeza ni parámetros aprendidos, con la demostración de inversión exacta en polígonos
+convexos (<a class="reference internal" href="03_metodo.html#sec-teorema"><span class="std std-ref">Teorema de inversión exacta</span></a>), sobre una regla de encogimiento atenuada diseñada para cumplir la condición de
+invertibilidad, y su aplicación a rótulos de mercancías peligrosas. La diferencia con OKR es de mecanismo, no solo de
+aplicación, y se midió: en test, la expansión C2 completa se comparó con la dilatación de OKR sobre los mismos
+checkpoints (<a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>).</p>
+</section>
+<section id="declaracion-de-novedad">
+<h2>Declaración de novedad<a class="headerlink" href="#declaracion-de-novedad" title="Permalink to this heading">#</a></h2>
+<blockquote>
+<div><p>Al mejor de nuestro conocimiento y según la búsqueda descrita, no se encontraron estudios que apliquen el modelo
+propuesto (encogimiento del núcleo atenuado por el radio inscrito y expansión consistente en inferencia, resuelta como
+punto fijo con expansión en inglete, sobre la representación de binarización diferenciable) a la segmentación de
+rótulos de mercancías peligrosas en fotografías.</p>
+</div></blockquote>
+<p><strong>Alcance de la búsqueda.</strong> Cubre fuentes abiertas (OpenAlex, arXiv, Semantic Scholar, OpenReview, GitHub y Hugging
+Face Hub), el rastreo de citas y la lectura de texto completo de OKR por acceso institucional. No se ejecutaron las
+cadenas en Scopus, Web of Science e IEEE Xplore (sintaxis preparada en
+<code class="docutils literal notranslate"><span class="pre">experiments/novedad/pendiente_bases_suscripcion.md</span></code>) ni la verificación por un tercero ajeno al diseño
+(<code class="docutils literal notranslate"><span class="pre">experiments/novedad/guia_verificador.md</span></code>). Ambas carencias se declaran en <a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a>; la declaración
+vale solo para la búsqueda descrita.</p>
 </section>
 </section>
 
@@ -636,7 +665,8 @@ acuerdo con la matriz.</p></li>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cadenas-de-busqueda-y-matriz">Cadenas de búsqueda y matriz</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#declaracion-y-verificacion-por-un-tercero">Declaración y verificación por un tercero</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trabajos-mas-cercanos">Trabajos más cercanos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#declaracion-de-novedad">Declaración de novedad</a></li>
 </ul>
   </nav></div>
 

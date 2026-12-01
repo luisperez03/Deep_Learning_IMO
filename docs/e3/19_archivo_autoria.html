@@ -65,8 +65,8 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = '19_archivo_autoria';</script>
     <link rel="index" title="Índice" href="genindex.html" />
     <link rel="search" title="Búsqueda" href="search.html" />
-    <link rel="next" title="Referencias" href="referencias.html" />
-    <link rel="prev" title="Test del original: evaluación única" href="20_test_original.html" />
+    <link rel="next" title="Compactas seleccionadas e inferencia" href="16_compactas_integradas.html" />
+    <link rel="prev" title="Ficha del modelo" href="15_ficha_modelo.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="es"/>
   </head>
@@ -151,7 +151,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -159,19 +160,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -338,17 +347,12 @@ document.write(`
 <span id="sec-archivo-autoria"></span><h1>Archivo, autoría y anexos<a class="headerlink" href="#archivo-autoria-y-anexos" title="Permalink to this heading">#</a></h1>
 <section id="archivo-versionado-del-repositorio">
 <h2>Archivo versionado del repositorio<a class="headerlink" href="#archivo-versionado-del-repositorio" title="Permalink to this heading">#</a></h2>
-<p>El código, el protocolo, el libro y las tablas de este entregable se archivan como la <em>release</em> <code class="docutils literal notranslate"><span class="pre">v1.0.0-e3</span></code> del
-repositorio <a class="reference external" href="https://github.com/luisperez03/Deep_Learning_IMO">luisperez03/Deep_Learning_IMO</a>, con licencia MIT
-(<code class="docutils literal notranslate"><span class="pre">e3/LICENSE</span></code>) y metadatos de cita en <code class="docutils literal notranslate"><span class="pre">e3/CITATION.cff</span></code> y <code class="docutils literal notranslate"><span class="pre">.zenodo.json</span></code>. Zenodo asigna el identificador persistente
-al publicar la <em>release</em>.</p>
-<div class="important admonition">
-<p class="admonition-title">Identificador persistente</p>
-<p>DOI: <strong>pendiente de asignación por Zenodo</strong> al publicar la <em>release</em> <code class="docutils literal notranslate"><span class="pre">v1.0.0-e3</span></code>. Cuando exista, se escribe aquí y
-en <code class="docutils literal notranslate"><span class="pre">e3/CITATION.cff</span></code>.</p>
-</div>
+<p>El código, el protocolo, el libro y las tablas de este entregable están en el repositorio
+<a class="reference external" href="https://github.com/luisperez03/Deep_Learning_IMO">luisperez03/Deep_Learning_IMO</a>, con licencia MIT (<code class="docutils literal notranslate"><span class="pre">e3/LICENSE</span></code>) y
+metadatos de cita en <code class="docutils literal notranslate"><span class="pre">e3/CITATION.cff</span></code>. No se asignó un identificador persistente (DOI): la versión de referencia es
+el commit que acompaña la entrega.</p>
 <p>Cita recomendada: Carbonó Domínguez, D. y Pérez, L. (2026). <em>Deep_Learning_IMO, Entregable 3: UNet-AT y benchmark de
-segmentación de rótulos de mercancías peligrosas (HAZMAT-13)</em> (versión 1.0.0-e3) [software]. Zenodo.</p>
+segmentación de rótulos de mercancías peligrosas (HAZMAT-13)</em> (versión 1.0.0-e3) [software]. GitHub.</p>
 <p>Componentes publicados aparte:</p>
 <table class="table">
 <thead>
@@ -364,10 +368,10 @@ segmentación de rótulos de mercancías peligrosas (HAZMAT-13)</em> (versión 1
 </tr>
 <tr class="row-odd"><td><p>Repositorio del dashboard</p></td>
 <td><p><a class="github reference external" href="https://github.com/ddcarbono/hazmat13-e3">ddcarbono/hazmat13-e3</a></p></td>
-<td><p>Código, tablas, artefactos ONNX de FCN y U-Net a0498, Dockerfile, CI y prueba de humo</p></td>
+<td><p>Código, tablas, artefactos ONNX de FCN, U-Net a0498 y el original, Dockerfile, CI y prueba de humo</p></td>
 </tr>
 <tr class="row-even"><td><p>Libro HTML</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">docs/e3/</span></code> de este repositorio</p></td>
+<td><p><a class="reference external" href="https://luisperez03.github.io/Deep_Learning_IMO/e3/">https://luisperez03.github.io/Deep_Learning_IMO/e3/</a> (<code class="docutils literal notranslate"><span class="pre">docs/e3/</span></code> de este repositorio)</p></td>
 <td><p>Versión compilada de este libro</p></td>
 </tr>
 </tbody>
@@ -441,6 +445,10 @@ revisaron el conjunto y responden por él en la sustentación.</p>
 <td><p>Principal</p></td>
 <td><p>Revisión</p></td>
 </tr>
+<tr class="row-odd"><td><p>Localización por objeto (exploratoria)</p></td>
+<td><p>Ejecución y análisis</p></td>
+<td><p>Propuesta y definiciones</p></td>
+</tr>
 </tbody>
 </table>
 <p><strong>Uso de herramientas, incluidas las de inteligencia artificial.</strong> Se usaron asistentes de IA para escribir y revisar
@@ -449,25 +457,6 @@ Codex). Cada resultado que se reporta sale de un archivo versionado y ejecutable
 de una respuesta del asistente; las cifras se recalculan con <code class="docutils literal notranslate"><span class="pre">experiments/reproduccion_independiente.py</span></code>. Las
 decisiones de diseño, el protocolo y la interpretación son de los autores. Otras herramientas: PyTorch, ONNX Runtime,
 Dash, Jupyter Book, Google Colab (GPU NVIDIA L4 y T4), GitHub Actions y Render.</p>
-<table class="table" id="id1">
-<caption><span class="caption-number">Tabla 4 </span><span class="caption-text">Firmas</span><a class="headerlink" href="#id1" title="Enlace permanente a esta tabla">#</a></caption>
-<thead>
-<tr class="row-odd"><th class="head"><p>Integrante</p></th>
-<th class="head"><p>Firma</p></th>
-<th class="head"><p>Fecha</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Daniel Carbonó Domínguez</p></td>
-<td><p> </p></td>
-<td><p> </p></td>
-</tr>
-<tr class="row-odd"><td><p>Luis Pérez</p></td>
-<td><p> </p></td>
-<td><p> </p></td>
-</tr>
-</tbody>
-</table>
 </section>
 <section id="anexo-a-reproduccion-independiente">
 <span id="sec-anexo-reproduccion"></span><h2>Anexo A. Reproducción independiente<a class="headerlink" href="#anexo-a-reproduccion-independiente" title="Permalink to this heading">#</a></h2>
@@ -595,20 +584,20 @@ gratuito de Render, la primera visita tras un periodo sin uso tarda de 30 a 60 s
     <div class="footer-article-item"><!-- Previous / next buttons -->
 <div class="prev-next-area">
     <a class="left-prev"
-       href="20_test_original.html"
+       href="15_ficha_modelo.html"
        title="página anterior">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">anterior</p>
-        <p class="prev-next-title">Test del original: evaluación única</p>
+        <p class="prev-next-title">Ficha del modelo</p>
       </div>
     </a>
     <a class="right-next"
-       href="referencias.html"
+       href="16_compactas_integradas.html"
        title="siguiente página">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">siguiente</p>
-        <p class="prev-next-title">Referencias</p>
+        <p class="prev-next-title">Compactas seleccionadas e inferencia</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

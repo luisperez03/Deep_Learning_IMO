@@ -153,7 +153,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Método: UNet-AT</a></li>
@@ -161,19 +162,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -413,9 +422,8 @@ d = \rho\big(M(K', d)\big)
 </section>
 <section id="teorema-de-inversion-exacta">
 <span id="sec-teorema"></span><h2>Teorema de inversión exacta<a class="headerlink" href="#teorema-de-inversion-exacta" title="Permalink to this heading">#</a></h2>
-<p>Texto fuente: <code class="docutils literal notranslate"><span class="pre">entregable_3/diseno.md</span></code>, §3.5. Se conserva el argumento recuperado para revisión.
-La comprobación numérica de la implementación no valida todos sus pasos formales; la revisión
-independiente de esta demostración permanece pendiente. Su alcance continuo tampoco se extiende
+<p>Texto fuente: <code class="docutils literal notranslate"><span class="pre">entregable_3/diseno.md</span></code>, §3.5. La comprobación numérica de la implementación no valida todos sus pasos
+formales, y la demostración no tuvo revisión independiente (<a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a>). Su alcance continuo tampoco se extiende
 automáticamente al posproceso discreto ni a núcleos predichos con error.</p>
 <p><strong>Notación.</strong> <span class="math notranslate nohighlight">\(K=\bigcap_i\{x:\ n_i\!\cdot\! x\le b_i\}\)</span> es un polígono convexo con normales exteriores unitarias
 <span class="math notranslate nohighlight">\(n_i\)</span> y ángulos interiores <span class="math notranslate nohighlight">\(\theta_i\)</span>; <span class="math notranslate nohighlight">\(K_{-D}=\{x\in K:\ \operatorname{dist}(x,\partial K)\ge D\}\)</span>; el desplazamiento
@@ -460,15 +468,15 @@ por rectángulo aun con la <span class="math notranslate nohighlight">\(r'\)</sp
 <p><strong>Qué violan los datos.</strong> La discretización en píxeles (la inversa deja de ser única en ±1 px), las regiones reales
 no convexas o con perspectiva, y los errores de la red (que el teorema no corrige). Por eso es motivación, no
 garantía.</p>
-<div class="warning admonition">
-<p class="admonition-title">Pendiente</p>
+<div class="note admonition">
+<p class="admonition-title">Verificación numérica</p>
 <p>Verificación local con pytest (27/11/2026): 11 pruebas aprobadas y una omitida con OpenCV 4.11.0.
 La discrepancia inicial del rombo de 10 px se reprodujo variando solo OpenCV: la versión 4.10
 rasteriza algunas posiciones subpíxel de forma distinta y produce Dice 0,9730335; 4.11 produce
 0,9822501, consistente con el 0,9823 histórico. Las 21 comparaciones ampliadas pasan con 4.11.
 No se cambió la tolerancia ni el archivo de geometría. La versión queda fijada en el entrenamiento
 y registrada en su identidad para impedir mezclar checkpoints entre estos entornos.
-La equivalencia directa con <code class="docutils literal notranslate"><span class="pre">entregable_2/codigo/etiquetas.py</span></code> sigue omitida porque falta ese archivo.
+La equivalencia directa con <code class="docutils literal notranslate"><span class="pre">entregable_2/codigo/etiquetas.py</span></code> no se pudo comprobar: ese archivo no se recuperó.
 Las pruebas numéricas no sustituyen una demostración formal ni la evaluación de un modelo entrenado completo.</p>
 </div>
 </section>
@@ -483,11 +491,9 @@ Las pruebas numéricas no sustituyen una demostración formal ni la evaluación 
 <span class="math notranslate nohighlight">\(O(v+a_c)\)</span> con <span class="math notranslate nohighlight">\(v\)</span> vértices; total <span class="math notranslate nohighlight">\(O(32\,n\,a_c)\)</span> contra <span class="math notranslate nohighlight">\(O(n\,a)\)</span> del posproceso de DBNet.</p></li>
 </ul>
 <p>Medido en CPU (<code class="docutils literal notranslate"><span class="pre">MODELO_ORIGINAL_ESTADO.md</span></code>): unos 0,3 s por imagen de validación con C2.</p>
-<div class="warning admonition">
-<p class="admonition-title">Pendiente</p>
-<p>Medición de tiempo y memoria al variar la resolución (128, 256, 512) y el número de regiones (<code class="docutils literal notranslate"><span class="pre">diseno.md</span></code> §3.6);
-saldrá de un script de <code class="docutils literal notranslate"><span class="pre">experiments/</span></code> aún no escrito.</p>
-</div>
+<p>El escalamiento de tiempo y memoria con la resolución (128, 256, 512) y con el número de regiones, previsto en
+<code class="docutils literal notranslate"><span class="pre">diseno.md</span></code> §3.6, no se midió; la complejidad anterior es analítica. La latencia medida del modelo exportado está en
+<a class="reference internal" href="10_exportacion_dashboard.html#sec-exportacion"><span class="std std-ref">Exportación y tablero de comparación</span></a> y se declara la carencia en <a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a>.</p>
 </section>
 </section>
 

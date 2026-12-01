@@ -65,8 +65,8 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = '18_avance_colab';</script>
     <link rel="index" title="Índice" href="genindex.html" />
     <link rel="search" title="Búsqueda" href="search.html" />
-    <link rel="next" title="Test del original: evaluación única" href="20_test_original.html" />
-    <link rel="prev" title="Integración y cierre del entregable" href="17_estado_cierre.html" />
+    <link rel="next" title="Referencias" href="referencias.html" />
+    <link rel="prev" title="Compactas seleccionadas e inferencia" href="16_compactas_integradas.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="es"/>
   </head>
@@ -151,7 +151,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -159,19 +160,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -322,7 +331,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resultados-de-validacion">Resultados de validación</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-de-los-dos-brazos">Comparación de los dos brazos</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#curvas-de-entrenamiento-y-validacion">Curvas de entrenamiento y validación</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#incorporacion-al-tablero-y-cierre-pendiente">Incorporación al tablero y cierre pendiente</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#incorporacion-al-tablero">Incorporación al tablero</a></li>
 </ul>
             </nav>
         </div>
@@ -336,6 +345,10 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="resultados-recibidos-de-colab">
 <span id="sec-avance-colab"></span><h1>Resultados recibidos de Colab<a class="headerlink" href="#resultados-recibidos-de-colab" title="Permalink to this heading">#</a></h1>
+<div class="note admonition">
+<p class="admonition-title">Anexo de historial</p>
+<p>Este capítulo registra la integración durante la campaña. Las cifras finales y su lectura están en <a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>, <a class="reference internal" href="11_discusion.html#sec-discusion"><span class="std std-ref">Discusión</span></a> y <a class="reference internal" href="13_conclusiones.html#sec-conclusiones"><span class="std std-ref">Conclusiones</span></a>.</p>
+</div>
 <p>La campaña está completa: 120 corridas verificadas, doce modelos con diez semillas cada uno (los dos brazos del
 original y los diez rivales). El inventario <code class="docutils literal notranslate"><span class="pre">inventario_campana.csv</span></code> de la carpeta de la campaña registra, para cada
 corrida, su carpeta y su estado; se verificaron configuración, identidad, huella del mejor checkpoint, número de épocas
@@ -397,18 +410,102 @@ las del benchmark y las 89 a 107 se entrenaron en el E3 con la misma receta. Los
   <tbody>
     <tr>
       <th>0</th>
-      <td>segformer_b0</td>
-      <td>9</td>
+      <td>deeplabv3plus</td>
       <td>10</td>
-      <td>0.8090</td>
-      <td>0.0143</td>
-      <td>0.7851</td>
-      <td>0.8251</td>
-      <td>3.8553</td>
-      <td>parcial</td>
+      <td>10</td>
+      <td>0.8128</td>
+      <td>0.0249</td>
+      <td>0.7617</td>
+      <td>0.8396</td>
+      <td>NaN</td>
+      <td>completo</td>
     </tr>
     <tr>
       <th>1</th>
+      <td>fcn_a0498</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0.8420</td>
+      <td>0.0142</td>
+      <td>0.8120</td>
+      <td>0.8588</td>
+      <td>2.1894</td>
+      <td>completo</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>pidnet_s</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0.8039</td>
+      <td>0.0194</td>
+      <td>0.7564</td>
+      <td>0.8254</td>
+      <td>2.4974</td>
+      <td>completo</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>segformer_b0</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0.8085</td>
+      <td>0.0135</td>
+      <td>0.7851</td>
+      <td>0.8251</td>
+      <td>4.2718</td>
+      <td>completo</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>segnet_a0498</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0.8566</td>
+      <td>0.0127</td>
+      <td>0.8299</td>
+      <td>0.8692</td>
+      <td>3.1204</td>
+      <td>completo</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>segnext_t</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0.7594</td>
+      <td>0.0142</td>
+      <td>0.7323</td>
+      <td>0.7806</td>
+      <td>NaN</td>
+      <td>completo</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>transunet_2d</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0.8510</td>
+      <td>0.0091</td>
+      <td>0.8373</td>
+      <td>0.8656</td>
+      <td>5.7945</td>
+      <td>completo</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>unet_a0498</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0.8649</td>
+      <td>0.0133</td>
+      <td>0.8376</td>
+      <td>0.8836</td>
+      <td>3.7718</td>
+      <td>completo</td>
+    </tr>
+    <tr>
+      <th>8</th>
       <td>unetat_dbnet</td>
       <td>10</td>
       <td>10</td>
@@ -420,7 +517,7 @@ las del benchmark y las 89 a 107 se entrenaron en el E3 con la misma receta. Los
       <td>completo</td>
     </tr>
     <tr>
-      <th>2</th>
+      <th>9</th>
       <td>unetat_dbnet_at</td>
       <td>10</td>
       <td>10</td>
@@ -429,6 +526,30 @@ las del benchmark y las 89 a 107 se entrenaron en el E3 con la misma receta. Los
       <td>0.7457</td>
       <td>0.8104</td>
       <td>4.5226</td>
+      <td>completo</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>unetplusplus</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0.8156</td>
+      <td>0.0176</td>
+      <td>0.7887</td>
+      <td>0.8459</td>
+      <td>NaN</td>
+      <td>completo</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>vmunet</td>
+      <td>10</td>
+      <td>10</td>
+      <td>0.8177</td>
+      <td>0.0394</td>
+      <td>0.7265</td>
+      <td>0.8559</td>
+      <td>1.5748</td>
       <td>completo</td>
     </tr>
   </tbody>
@@ -502,7 +623,7 @@ ver validación y se declaró antes de abrir test; alcanza 0,8087 de media en va
 </div>
 </details>
 <div class="cell_output docutils container">
-<img alt="_images/9b0d8f8fb94361f5e2970448ec02a834eee185d5b02a0b62224c6e060c705933.png" src="_images/9b0d8f8fb94361f5e2970448ec02a834eee185d5b02a0b62224c6e060c705933.png" />
+<img alt="_images/7ec92ad6cc2463d59e7a8fbcbe37d0949c2df4f7eb214ddcce4c8fd8fd260958.png" src="_images/7ec92ad6cc2463d59e7a8fbcbe37d0949c2df4f7eb214ddcce4c8fd8fd260958.png" />
 </div>
 </div>
 <p>Las pérdidas del original y de SegFormer tienen definiciones distintas; su escala no
@@ -510,14 +631,14 @@ permite compararlos directamente. Las curvas terminan según el límite de époc
 parada temprana de cada corrida. Las horas de la tabla suman los tiempos por época
 registrados, incluyendo validación; no equivalen a unidades facturadas por Colab.</p>
 </section>
-<section id="incorporacion-al-tablero-y-cierre-pendiente">
-<h2>Incorporación al tablero y cierre pendiente<a class="headerlink" href="#incorporacion-al-tablero-y-cierre-pendiente" title="Permalink to this heading">#</a></h2>
+<section id="incorporacion-al-tablero">
+<h2>Incorporación al tablero<a class="headerlink" href="#incorporacion-al-tablero" title="Permalink to this heading">#</a></h2>
 <p>El tablero lee <code class="docutils literal notranslate"><span class="pre">data/avance_colab.json</span></code>, generado por <code class="docutils literal notranslate"><span class="pre">experiments/integrar_avance_colab.py</span></code>.
 El artefacto representativo del original se selecciona por la mediana inferior de validación
 entre las diez semillas (semilla 11). La demostración aplica el posproceso C2 completo;
 la salida de probabilidad del núcleo por sí sola no es la máscara final del rótulo.</p>
-<p>La evaluación única en test del original está hecha (<a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>). Falta la de los cien checkpoints
-de los rivales, que se corre en Colab con <code class="docutils literal notranslate"><span class="pre">experiments/evaluar_test_campana.py</span></code>. La inspección visual de test se
+<p>La evaluación única en test del original y de los cien checkpoints de los rivales está hecha
+(<a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>). La inspección visual de test se
 mantiene separada del cierre estadístico.</p>
 </section>
 </section>
@@ -554,20 +675,20 @@ mantiene separada del cierre estadístico.</p>
     <div class="footer-article-item"><!-- Previous / next buttons -->
 <div class="prev-next-area">
     <a class="left-prev"
-       href="17_estado_cierre.html"
+       href="16_compactas_integradas.html"
        title="página anterior">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">anterior</p>
-        <p class="prev-next-title">Integración y cierre del entregable</p>
+        <p class="prev-next-title">Compactas seleccionadas e inferencia</p>
       </div>
     </a>
     <a class="right-next"
-       href="20_test_original.html"
+       href="referencias.html"
        title="siguiente página">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">siguiente</p>
-        <p class="prev-next-title">Test del original: evaluación única</p>
+        <p class="prev-next-title">Referencias</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -592,7 +713,7 @@ mantiene separada del cierre estadístico.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resultados-de-validacion">Resultados de validación</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-de-los-dos-brazos">Comparación de los dos brazos</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#curvas-de-entrenamiento-y-validacion">Curvas de entrenamiento y validación</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#incorporacion-al-tablero-y-cierre-pendiente">Incorporación al tablero y cierre pendiente</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#incorporacion-al-tablero">Incorporación al tablero</a></li>
 </ul>
   </nav></div>
 

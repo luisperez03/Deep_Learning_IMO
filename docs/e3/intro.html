@@ -150,7 +150,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -158,19 +159,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -322,21 +331,26 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="resumen-unet-at-y-benchmark-de-rotulos-hazmat">
 <h1>Resumen: UNet-AT y benchmark de rótulos HAZMAT<a class="headerlink" href="#resumen-unet-at-y-benchmark-de-rotulos-hazmat" title="Permalink to this heading">#</a></h1>
-<div class="note admonition">
-<p class="admonition-title">Actualización: paquete de Colab recibido</p>
-<p>Se integraron 20 corridas del original y 9 de SegFormer, verificadas contra sus checkpoints.
-Las tablas, curvas y la lectura de estos resultados están en <a class="reference internal" href="18_avance_colab.html#sec-avance-colab"><span class="std std-ref">Resultados recibidos de Colab</span></a>.
-Las menciones a evaluación pendiente se refieren al cierre final, no a la ausencia de entrenamiento.</p>
-</div>
-<p><strong>Estado al 27 de noviembre de 2026.</strong> Informe en integración. Las cifras históricas proceden de <code class="docutils literal notranslate"><span class="pre">data/tabla_maestra.csv</span></code>. Se recuperaron las compactas seleccionadas, se verificaron dos exportaciones ONNX y un respaldo TorchScript, y se añadió una comparación visual de test al tablero. Las veinte corridas principales del original ya se integraron; su evaluación final y las ablaciones siguen pendientes. No se ha recibido retroalimentación docente sobre E2.</p>
+<p><strong>Estado al 30 de noviembre de 2026: cierre.</strong> La campaña de entrenamiento está completa (120 de 120 corridas
+verificadas en validación) y el test se evaluó una sola vez para el original, la enmienda v3 y los diez rivales. Las
+cifras históricas del benchmark proceden de <code class="docutils literal notranslate"><span class="pre">data/tabla_maestra.csv</span></code>.</p>
 <p><strong>Problema.</strong> Segmentación binaria de rótulos de mercancías peligrosas en fotografías (HAZMAT-13
 <span id="id1">[<a class="reference internal" href="referencias.html#id6" title="Amir Sharifi, Ahmadreza Zibaei, and Mahdi Rezaei. A deep learning based hazardous materials (HAZMAT) sign detection robot with restricted computational resources. Machine Learning with Applications, 6:100104, 2021. doi:10.1016/j.mlwa.2021.100104.">Sharifi <em>et al.</em>, 2021</a>]</span>), con un benchmark de diez redes entrenadas desde cero y un modelo original, UNet-AT.</p>
 <p><strong>Método.</strong> UNet-AT transfiere a esta tarea la representación de núcleo encogido y binarización diferenciable de
 DBNet <span id="id2">[<a class="reference internal" href="referencias.html#id2" title="Minghui Liao, Zhaoyi Wan, Cong Yao, Kai Chen, and Xiang Bai. Real-time scene text detection with differentiable binarization. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 34, 11474–11481. 2020. doi:10.1609/aaai.v34i07.6812.">Liao <em>et al.</em>, 2020</a>]</span> sobre la U-Net compacta del benchmark, con dos reglas propias: encogimiento atenuado por
-grosor (C1) y expansión consistente en inferencia (C2). El argumento de inversión en polígonos convexos se presenta con sus supuestos en <a class="reference internal" href="03_metodo.html#sec-teorema"><span class="std std-ref">Teorema de inversión exacta</span></a>; su revisión formal y la revisión de novedad permanecen pendientes.</p>
-<p><strong>Resultados disponibles.</strong> Diez semillas por brazo del original: Dice medio de validación 0,7862 para UNet-AT y 0,8077 para la base. SegFormer corregido tiene nueve semillas y media provisional 0,8090. Las curvas y la dispersión están en <a class="reference internal" href="18_avance_colab.html#sec-avance-colab"><span class="std std-ref">Resultados recibidos de Colab</span></a>. La evaluación final, la ablación y la robustez siguen abiertas. El benchmark histórico de test se conserva por separado (<a class="reference internal" href="07_resultados.html#sec-resultados"><span class="std std-ref">Resultados</span></a>).</p>
-<p><strong>Alcance y límites.</strong> No hay evaluación integrada en tres conjuntos adicionales. La potencia recuperada usa una referencia anterior y debe revisarse con las configuraciones seleccionadas y evidencia del original. Diez semillas no garantizan potencia de 0,90. La evidencia actual no acredita R3 (<a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a>).</p>
+grosor (C1) y expansión consistente en inferencia (C2). El argumento de inversión en polígonos convexos se presenta con sus supuestos en <a class="reference internal" href="03_metodo.html#sec-teorema"><span class="std std-ref">Teorema de inversión exacta</span></a>; no tuvo revisión formal independiente, y la revisión de novedad se limitó a bases abiertas (<a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a>).</p>
+<p><strong>Resultados.</strong> En la evaluación única de test, UNet-AT obtiene un Dice por grupo de 0,8020 frente a 0,8232 de su
+base: la hipótesis preregistrada queda refutada y UNet-AT no supera a ninguno de los diez rivales (cinco son
+significativamente mejores). La ablación muestra que la expansión consistente C2 aporta (+0,022) y que la cabeza
+auxiliar C1 resta (−0,028). La enmienda v3, exploratoria, alcanza 0,8867 y supera a seis de los diez rivales, pero no a
+su control sin C1 (0,8928). Un análisis exploratorio de localización por objeto muestra que la familia DBNet comete
+muchos menos falsos positivos que los rivales; ese perfil viene de la representación DBNet, no de C1 ni C2
+(<a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>, <a class="reference internal" href="11_discusion.html#sec-discusion"><span class="std std-ref">Discusión</span></a>).</p>
+<p><strong>Alcance y límites.</strong> No hay evaluación en tres conjuntos adicionales, diez semillas no alcanzan la potencia de 0,90
+en la mayoría de los contrastes y el original no supera a los rivales: los requisitos 2, 3, 4 y 6 del estándar del
+E3 no se cumplen. Las limitaciones completas están en <a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a>.</p>
 <div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
@@ -345,19 +359,33 @@ grosor (C1) y expansión consistente en inferencia (C2). El argumento de inversi
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 </div>

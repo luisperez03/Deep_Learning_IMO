@@ -153,7 +153,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -161,19 +162,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -325,9 +334,10 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="robustez-eficiencia-y-calidad-cuadro-5">
 <span id="sec-robustez"></span><h1>Robustez, eficiencia y calidad (Cuadro 5)<a class="headerlink" href="#robustez-eficiencia-y-calidad-cuadro-5" title="Permalink to this heading">#</a></h1>
-<p>Estudios declarados en <code class="docutils literal notranslate"><span class="pre">experiments/protocolo.md</span></code>, §10, y su estado.</p>
+<p>Estudios declarados en <code class="docutils literal notranslate"><span class="pre">experiments/protocolo.md</span></code>, §10, y su estado al cierre. Los no realizados se declaran en
+<a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a>; ninguno se sustituyó por una medición sobre test.</p>
 <table class="table" id="tab-cuadro5">
-<caption><span class="caption-number">Tabla 2 </span><span class="caption-text">Cuadro 5: estudios de robustez y su estado</span><a class="headerlink" href="#tab-cuadro5" title="Enlace permanente a esta tabla">#</a></caption>
+<caption><span class="caption-number">Tabla 2 </span><span class="caption-text">Cuadro 5: estudios de robustez y su estado al cierre</span><a class="headerlink" href="#tab-cuadro5" title="Enlace permanente a esta tabla">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Estudio</p></th>
 <th class="head"><p>Qué se hace</p></th>
@@ -337,54 +347,56 @@ document.write(`
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Estabilidad por semilla</p></td>
-<td><p>Cajas, IC, coeficiente de variación y Kruskal-Wallis entre semillas</p></td>
-<td><p>Parcial: DE entre semillas de los rivales en <code class="docutils literal notranslate"><span class="pre">data/tabla_maestra.csv</span></code></p></td>
-<td><p>Pendiente: script sobre el Dice por imagen de las 10 semillas</p></td>
+<td><p>Dispersión entre semillas e intervalos de confianza</p></td>
+<td><p>Parcial: DE e IC por semilla del original, su base y los rivales; sin Kruskal-Wallis entre semillas</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/avance_colab.json</span></code>, <code class="docutils literal notranslate"><span class="pre">data/tabla_maestra.csv</span></code>, <a class="reference internal" href="18_avance_colab.html#sec-avance-colab"><span class="std std-ref">Resultados recibidos de Colab</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Perturbaciones</p></td>
 <td><p>Ruido, desenfoque, brillo y oclusión en 3 niveles, por inferencia</p></td>
-<td><p>Pendiente</p></td>
-<td><p>Pendiente: requiere checkpoints</p></td>
+<td><p>No realizado</p></td>
+<td><p>—</p></td>
 </tr>
 <tr class="row-even"><td><p>Eficiencia y Pareto</p></td>
 <td><p>Parámetros, FLOPs, latencia en CPU y GPU, memoria pico, horas de entrenamiento</p></td>
-<td><p>Rivales medidos en el E2 (tabla maestra); original pendiente</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">data/tabla_maestra.csv</span></code></p></td>
+<td><p>Parcial: rivales medidos en el E2; del original, parámetros (17 más que la U-Net compacta), tamaño ONNX (0,48 MB)
+y latencia en CPU (mediana 0,64 s por imagen con el posproceso C2); sin FLOPs ni memoria pico</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/tabla_maestra.csv</span></code>, <a class="reference internal" href="10_exportacion_dashboard.html#sec-exportacion"><span class="std std-ref">Exportación y tablero de comparación</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Calibración</p></td>
 <td><p>ECE, Brier, pendiente e intercepto, antes y después de temperature scaling</p></td>
-<td><p>Pendiente en todas las filas (columna <code class="docutils literal notranslate"><span class="pre">calibracion_ece</span></code>)</p></td>
-<td><p>Pendiente: no se midió en el E2</p></td>
+<td><p>No realizado (tampoco en el E2)</p></td>
+<td><p>—</p></td>
 </tr>
 <tr class="row-even"><td><p>Sensibilidad a <span class="math notranslate nohighlight">\(g_0\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(g_0\in\{2, 8\}\)</span> px, 3 semillas, en validación, exploratorio</p></td>
-<td><p>Pendiente</p></td>
-<td><p>Pendiente</p></td>
+<td><p>No realizado</p></td>
+<td><p>—</p></td>
 </tr>
 <tr class="row-odd"><td><p>Curva de aprendizaje</p></td>
 <td><p>Original y su base, 25 % y 50 % de los grupos, 3 semillas</p></td>
-<td><p>Pendiente</p></td>
-<td><p>Pendiente</p></td>
+<td><p>No realizado</p></td>
+<td><p>—</p></td>
 </tr>
 <tr class="row-even"><td><p>Cambio de distribución</p></td>
 <td><p>Sin conjunto externo</p></td>
-<td><p>No se hace (declarado)</p></td>
+<td><p>No se hace (declarado en el protocolo)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">experiments/estandar.md</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Análisis de errores</p></td>
 <td><p>Por área de la región y número de rótulos</p></td>
-<td><p>Parcial: <code class="docutils literal notranslate"><span class="pre">data/dice_por_area.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">data/limitacion_area.csv</span></code> (E2)</p></td>
-<td><p>Pendiente para el original</p></td>
+<td><p>Hecho por área: tercil de rótulos pequeños en test para el original, v3 y los rivales; sin desglose por número de
+rótulos</p></td>
+<td><p><a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>, <code class="docutils literal notranslate"><span class="pre">data/dice_por_area.csv</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Interpretabilidad</p></td>
 <td><p>Grad-CAM y prueba de borrado, original frente al mejor rival</p></td>
-<td><p>Pendiente</p></td>
-<td><p>Pendiente</p></td>
+<td><p>No realizado</p></td>
+<td><p>—</p></td>
 </tr>
 </tbody>
 </table>
-<p>El original no entrega probabilidad por píxel de la región completa (<span class="math notranslate nohighlight">\(P\)</span> es del núcleo): se reportará la calibración
-de <span class="math notranslate nohighlight">\(P\)</span> frente al núcleo y se declara la limitación. La energía solo se estima (horas por potencia máxima del
+<p>El original no entrega probabilidad por píxel de la región completa (<span class="math notranslate nohighlight">\(P\)</span> es del núcleo), de modo que una calibración
+comparable con los rivales no es directa; no se midió. La energía solo se estima (horas por potencia máxima del
 acelerador; <a class="reference internal" href="14_reproducibilidad.html#sec-reproducibilidad"><span class="std std-ref">Lista de verificación de reproducibilidad</span></a>).</p>
 </section>
 

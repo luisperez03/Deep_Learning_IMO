@@ -12,7 +12,7 @@ kernelspec:
 (sec-resultados)=
 # Resultados
 
-```{admonition} Actualización del 30 de noviembre: campaña completa y test
+```{admonition} Síntesis
 :class: note
 La campaña quedó completa: 120 de 120 corridas verificadas en validación ({ref}`sec-avance-colab`). El original se
 evaluó una sola vez en test: la hipótesis queda refutada y la ablación muestra que C2 aporta y C1 resta
@@ -42,7 +42,7 @@ tabla.columns = ["Modelo", "Dice test", "DE entre semillas", "IC95 inf", "IC95 s
                  "Parámetros", "GFLOPs", "Estado"]
 display(tabla.style.format({"Dice test": "{:.4f}", "DE entre semillas": "{:.4f}", "IC95 inf": "{:.4f}",
                             "IC95 sup": "{:.4f}", "IoU test": "{:.4f}", "Parámetros": "{:,.0f}",
-                            "GFLOPs": "{:.2f}"}, na_rep="pendiente").hide(axis="index"))
+                            "GFLOPs": "{:.2f}"}, na_rep="no medido").hide(axis="index"))
 ```
 
 ```{code-cell} python3

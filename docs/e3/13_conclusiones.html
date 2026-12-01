@@ -9,7 +9,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
-    <title>Conclusiones del estado verificado &#8212; Entregable 3: UNet-AT y benchmark de segmentación de rótulos HAZMAT</title>
+    <title>Conclusiones &#8212; Entregable 3: UNet-AT y benchmark de segmentación de rótulos HAZMAT</title>
   
   
   
@@ -151,7 +151,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -159,19 +160,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -307,7 +316,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Conclusiones del estado verificado</h1>
+    <h1>Conclusiones</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -321,16 +330,10 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article" role="main">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="conclusiones-del-estado-verificado">
-<span id="sec-conclusiones"></span><h1>Conclusiones del estado verificado<a class="headerlink" href="#conclusiones-del-estado-verificado" title="Permalink to this heading">#</a></h1>
-<div class="note admonition">
-<p class="admonition-title">Actualización del 30 de noviembre: campaña completa y test del original</p>
-<p>La campaña quedó completa: 120 de 120 corridas verificadas en validación (<a class="reference internal" href="18_avance_colab.html#sec-avance-colab"><span class="std std-ref">Resultados recibidos de Colab</span></a>). El original se
-evaluó una sola vez en test: la hipótesis queda refutada y la ablación muestra que C2 aporta y C1 resta
-(<a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>). Contra los diez rivales, también evaluados una sola vez en test, UNet-AT no supera a ninguno y cinco son significativamente mejores.</p>
-</div>
+  <section class="tex2jax_ignore mathjax_ignore" id="conclusiones">
+<span id="sec-conclusiones"></span><h1>Conclusiones<a class="headerlink" href="#conclusiones" title="Permalink to this heading">#</a></h1>
 <p>El benchmark E2 proporciona una referencia reproducible de diez redes. El mayor Dice puntual corresponde a una arquitectura considerablemente más grande que la FCN histórica. Esto justifica estudiar conjuntamente segmentación, dispersión, tamaño y costo de inferencia, sin confundir orden de medias con superioridad.</p>
-<p>Se recuperaron y verificaron quince checkpoints de las compactas a0498. FCN y U-Net superaron la comprobación ONNX en validación; SegNet conserva un respaldo TorchScript verificado. El tablero local compara diez redes sobre los 218 casos de test y distingue resultados históricos, artefactos seleccionados y predicciones pendientes.</p>
+<p>Se recuperaron y verificaron quince checkpoints de las compactas a0498. FCN y U-Net superaron la comprobación ONNX en validación; SegNet conserva un respaldo TorchScript verificado. El tablero publicado compara diez redes sobre los 218 casos de test, distingue resultados históricos de artefactos seleccionados y ejecuta en vivo FCN, U-Net y el original.</p>
 <p>La discrepancia geométrica se reprodujo y se explicó por la versión de rasterización de OpenCV, sin relajar la tolerancia. Esto resuelve un problema de reproducibilidad de la implementación; no prueba eficacia del mecanismo ni novedad.</p>
 <p>Las diez semillas de UNet-AT arrojan Dice medio de validación 0,7862, frente a 0,8077 de la base, y en la evaluación única de test 0,8020 frente a 0,8232. La hipótesis preregistrada queda refutada: no mejora el tercil de rótulos pequeños ni se sostiene la no inferioridad en el conjunto. La ablación muestra que la expansión consistente C2 aporta, sobre todo en rótulos pequeños, y que la cabeza auxiliar C1 resta. Contra los diez rivales no supera a ninguno: cinco son significativamente mejores y frente a los otros cinco no hay diferencia que cumpla el criterio. La enmienda v3, exploratoria, supera a seis de los diez rivales, pero no a su control sin C1: su ventaja viene de la red base, no de las piezas propuestas. Tampoco están acreditados los tres conjuntos adicionales, la potencia requerida ni la revisión independiente de novedad y demostración. El libro no declara superioridad del original ni cumplimiento completo del E3 a partir de pruebas técnicas.</p>
 <p>En síntesis, UNet-AT no superó a su arquitectura base ni a los rivales en el Dice por grupo, la métrica

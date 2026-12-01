@@ -151,7 +151,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -159,19 +160,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -320,7 +329,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#correcciones-tecnicas-verificadas">Correcciones técnicas verificadas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pendientes-que-requieren-evidencia-adicional">Pendientes que requieren evidencia adicional</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lo-que-quedo-sin-evidencia">Lo que quedó sin evidencia</a></li>
 </ul>
             </nav>
         </div>
@@ -372,10 +381,14 @@ document.write(`
 </tbody>
 </table>
 </section>
-<section id="pendientes-que-requieren-evidencia-adicional">
-<h2>Pendientes que requieren evidencia adicional<a class="headerlink" href="#pendientes-que-requieren-evidencia-adicional" title="Permalink to this heading">#</a></h2>
-<p>La auditoría final debe reconciliar particiones, semillas, configuraciones y política de entrenamiento con el paquete de la campaña. El tag de congelamiento no está verificado localmente. La tabla antes/después del desempeño corregido se elaborará desde resultados auditados; no se infiere una mejora por recuperar pesos o habilitar una aplicación.</p>
-<p>La equivalencia con el archivo histórico <code class="docutils literal notranslate"><span class="pre">etiquetas.py</span></code> permanece sin ejecutar porque ese archivo no se recuperó. Este faltante de procedencia se conserva separado de la discrepancia numérica de OpenCV ya resuelta.</p>
+<section id="lo-que-quedo-sin-evidencia">
+<h2>Lo que quedó sin evidencia<a class="headerlink" href="#lo-que-quedo-sin-evidencia" title="Permalink to this heading">#</a></h2>
+<p>Las particiones, semillas y configuraciones de la campaña se reconciliaron con el paquete verificado: 120 de 120
+corridas con su checkpoint y SHA-256 (<a class="reference internal" href="18_avance_colab.html#sec-avance-colab"><span class="std std-ref">Resultados recibidos de Colab</span></a>). El congelamiento del protocolo se comprueba con
+<code class="docutils literal notranslate"><span class="pre">experiments/verificar_congelamiento.py</span></code>, que el CI ejecuta en cada cambio. No se presenta una tabla antes y después
+del desempeño corregido: recuperar pesos o habilitar una aplicación no implica una mejora.</p>
+<p>La equivalencia con el archivo histórico <code class="docutils literal notranslate"><span class="pre">etiquetas.py</span></code> no se pudo ejecutar porque ese archivo no se recuperó. Este
+faltante de procedencia se declara aparte de la discrepancia numérica de OpenCV, ya resuelta.</p>
 </section>
 </section>
 
@@ -447,7 +460,7 @@ document.write(`
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#correcciones-tecnicas-verificadas">Correcciones técnicas verificadas</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pendientes-que-requieren-evidencia-adicional">Pendientes que requieren evidencia adicional</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lo-que-quedo-sin-evidencia">Lo que quedó sin evidencia</a></li>
 </ul>
   </nav></div>
 

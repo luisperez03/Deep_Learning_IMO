@@ -151,7 +151,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -159,19 +160,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -336,27 +345,22 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="exportacion-y-tablero-de-comparacion">
 <span id="sec-exportacion"></span><h1>Exportación y tablero de comparación<a class="headerlink" href="#exportacion-y-tablero-de-comparacion" title="Permalink to this heading">#</a></h1>
-<div class="note admonition">
-<p class="admonition-title">Actualización: paquete de Colab recibido</p>
-<p>Se integraron 20 corridas del original y 9 de SegFormer, verificadas contra sus checkpoints.
-Las tablas, curvas y la lectura de estos resultados están en <a class="reference internal" href="18_avance_colab.html#sec-avance-colab"><span class="std std-ref">Resultados recibidos de Colab</span></a>.
-Las menciones a evaluación pendiente se refieren al cierre final, no a la ausencia de entrenamiento.</p>
-</div>
 <section id="inferencia-verificada">
 <h2>Inferencia verificada<a class="headerlink" href="#inferencia-verificada" title="Permalink to this heading">#</a></h2>
 <p>FCN y U-Net a0498 ejecutan inferencia local con ONNX Runtime. La comparación contra PyTorch cubrió las 218 imágenes de validación, con tolerancia absoluta de probabilidad de 1e-4 y coincidencia de máscaras. La aplicación verifica la huella del artefacto antes de utilizarlo. Los detalles y las semillas seleccionadas figuran en <a class="reference internal" href="16_compactas_integradas.html#sec-compactas-integradas"><span class="std std-ref">Compactas seleccionadas e inferencia</span></a>.</p>
 <p>SegNet no superó la tolerancia de probabilidades en ONNX: el error máximo fue 0,0212132. Su respaldo TorchScript produjo error cero en validación. Por ello no se habilita SegNet en la carga de fotografías de la aplicación ONNX; sí se muestran sus predicciones precalculadas con PyTorch en la comparación de test.</p>
+<p>El original (UNet-AT v1, semilla 11, la mediana inferior de validación) también se exportó a ONNX con la misma prueba de ida y vuelta en las 218 imágenes de validación: error máximo de probabilidad 1,2e-6, máscaras finales 100 % iguales y Dice de validación 0,7913 frente a 0,7914 registrado. La máscara la produce el posproceso congelado C2 (<code class="docutils literal notranslate"><span class="pre">src/geometria_at.py</span></code>, con su SHA-256 verificado al cargar). El artefacto pesa 0,48 MB y la mediana de latencia en CPU es de 0,64 s por imagen. Script: <code class="docutils literal notranslate"><span class="pre">scripts/exportar_original_onnx.py</span></code> del repositorio del tablero.</p>
 </section>
 <section id="una-misma-imagen-para-todas-las-redes">
 <h2>Una misma imagen para todas las redes<a class="headerlink" href="#una-misma-imagen-para-todas-las-redes" title="Permalink to this heading">#</a></h2>
 <p>En la página Modelos, <strong>Elegir imagen aleatoria de test</strong> selecciona entre los 218 casos registrados. Se muestran la fotografía, la máscara real en verde y las predicciones en naranja. TransUNet ocupa la columna izquierda como referente por el mayor Dice medio de validación del E2; las demás redes aparecen a su lado. No se declara un ganador de la campaña E3.</p>
-<p>Las predicciones precalculadas cubren diez redes: TransUNet, FCN, U-Net, SegNet, DeepLabV3+, U-Net++, PIDNet-S, SegNeXt-T, SegFormer-B0 y UNet-AT. FCN, U-Net y SegNet usan a0498; las otras seis corresponden a checkpoints históricos. UNet-AT usa la semilla 11 con C2 completo; VM-UNet permanece pendiente en esta modalidad. Cada tarjeta identifica arquitectura y semilla; Dice e IoU son métricas de esa imagen a 256 × 256, excluyendo el relleno.</p>
-<p>Cada manifiesto registra las huellas de pesos, imágenes, máscaras reales y predicciones. Un archivo ausente o que falla la comprobación no se sustituye por otra red. Esta inspección constituye exposición al test y se declara como exploración visual; no se utiliza para ajustar recetas ni escoger semillas.</p>
+<p>Las predicciones precalculadas cubren diez redes: TransUNet, FCN, U-Net, SegNet, DeepLabV3+, U-Net++, PIDNet-S, SegNeXt-T, SegFormer-B0 y UNet-AT. FCN, U-Net y SegNet usan a0498; las otras seis corresponden a checkpoints históricos. UNet-AT usa la semilla 11 con C2 completo; VM-UNet no se incluyó en esta modalidad. Cada tarjeta identifica arquitectura y semilla; Dice e IoU son métricas de esa imagen a 256 × 256, excluyendo el relleno.</p>
+<p>Cada manifiesto registra las huellas de pesos, imágenes, máscaras reales y predicciones. Un archivo ausente o que falla la comprobación no se sustituye por otra red. El comparador muestra imágenes de test: es inspección visual posterior a la evaluación única y no se utilizó para ajustar recetas ni escoger semillas.</p>
 </section>
 <section id="arquitectura-y-ejecucion-local">
 <h2>Arquitectura y ejecución local<a class="headerlink" href="#arquitectura-y-ejecucion-local" title="Permalink to this heading">#</a></h2>
-<p>Dash organiza páginas de contexto, EDA y modelos. Los resultados históricos se leen de las mismas tablas que utiliza este libro. La comparación visual lee máscaras precalculadas y no carga diez modelos en memoria. La carga de una fotografía propia usa los artefactos ONNX habilitados de FCN o U-Net.</p>
-<p>En el equipo de trabajo, <code class="docutils literal notranslate"><span class="pre">ABRIR_DASHBOARD.cmd</span></code> conecta el paquete local y sirve el tablero en <code class="docutils literal notranslate"><span class="pre">http://[::1]:8051/modelos</span></code>. Se verificaron respuestas HTTP 200 de página, layout, callbacks y estilos. El servidor debe permanecer activo. Las 29 pruebas de aplicación, consistencia, inferencia y comparador aprobaron antes de esta revisión editorial. Esta comprobación local no acredita un despliegue público.</p>
+<p>Dash organiza páginas de contexto, EDA y modelos. Los resultados históricos se leen de las mismas tablas que utiliza este libro. La comparación visual lee máscaras precalculadas y no carga diez modelos en memoria. La carga de una fotografía propia usa los artefactos ONNX habilitados de FCN, U-Net o el original.</p>
+<p>En el equipo de trabajo, <code class="docutils literal notranslate"><span class="pre">ABRIR_DASHBOARD.cmd</span></code> conecta el paquete local y sirve el tablero en <code class="docutils literal notranslate"><span class="pre">http://[::1]:8051/modelos</span></code>. Se verificaron respuestas HTTP 200 de página, layout, callbacks y estilos. El servidor debe permanecer activo. Las 30 pruebas de aplicación, consistencia, inferencia y comparador aprueban. Esta comprobación local no acredita un despliegue público.</p>
 </section>
 <section id="despliegue-publicado">
 <h2>Despliegue publicado<a class="headerlink" href="#despliegue-publicado" title="Permalink to this heading">#</a></h2>

@@ -1,17 +1,9 @@
 (sec-conclusiones)=
-# Conclusiones del estado verificado
-
-```{admonition} Actualización del 30 de noviembre: campaña completa y test del original
-:class: note
-La campaña quedó completa: 120 de 120 corridas verificadas en validación ({ref}`sec-avance-colab`). El original se
-evaluó una sola vez en test: la hipótesis queda refutada y la ablación muestra que C2 aporta y C1 resta
-({ref}`sec-test-original`). Contra los diez rivales, también evaluados una sola vez en test, UNet-AT no supera a ninguno y cinco son significativamente mejores.
-```
-
+# Conclusiones
 
 El benchmark E2 proporciona una referencia reproducible de diez redes. El mayor Dice puntual corresponde a una arquitectura considerablemente más grande que la FCN histórica. Esto justifica estudiar conjuntamente segmentación, dispersión, tamaño y costo de inferencia, sin confundir orden de medias con superioridad.
 
-Se recuperaron y verificaron quince checkpoints de las compactas a0498. FCN y U-Net superaron la comprobación ONNX en validación; SegNet conserva un respaldo TorchScript verificado. El tablero local compara diez redes sobre los 218 casos de test y distingue resultados históricos, artefactos seleccionados y predicciones pendientes.
+Se recuperaron y verificaron quince checkpoints de las compactas a0498. FCN y U-Net superaron la comprobación ONNX en validación; SegNet conserva un respaldo TorchScript verificado. El tablero publicado compara diez redes sobre los 218 casos de test, distingue resultados históricos de artefactos seleccionados y ejecuta en vivo FCN, U-Net y el original.
 
 La discrepancia geométrica se reprodujo y se explicó por la versión de rasterización de OpenCV, sin relajar la tolerancia. Esto resuelve un problema de reproducibilidad de la implementación; no prueba eficacia del mecanismo ni novedad.
 

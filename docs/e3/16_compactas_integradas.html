@@ -65,8 +65,8 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = '16_compactas_integradas';</script>
     <link rel="index" title="Índice" href="genindex.html" />
     <link rel="search" title="Búsqueda" href="search.html" />
-    <link rel="next" title="Integración y cierre del entregable" href="17_estado_cierre.html" />
-    <link rel="prev" title="Ficha del modelo" href="15_ficha_modelo.html" />
+    <link rel="next" title="Resultados recibidos de Colab" href="18_avance_colab.html" />
+    <link rel="prev" title="Archivo, autoría y anexos" href="19_archivo_autoria.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="es"/>
   </head>
@@ -151,7 +151,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -159,19 +160,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -336,6 +345,10 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="compactas-seleccionadas-e-inferencia">
 <span id="sec-compactas-integradas"></span><h1>Compactas seleccionadas e inferencia<a class="headerlink" href="#compactas-seleccionadas-e-inferencia" title="Permalink to this heading">#</a></h1>
+<div class="note admonition">
+<p class="admonition-title">Anexo de historial</p>
+<p>Este capítulo registra la integración durante la campaña. Las cifras finales y su lectura están en <a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>, <a class="reference internal" href="11_discusion.html#sec-discusion"><span class="std std-ref">Discusión</span></a> y <a class="reference internal" href="13_conclusiones.html#sec-conclusiones"><span class="std std-ref">Conclusiones</span></a>.</p>
+</div>
 <p>FCN, U-Net y SegNet usan la arquitectura <code class="docutils literal notranslate"><span class="pre">a0498</span></code>: anchos (64, 64, 64), dropout
 en el bloque intermedio, según la regla de selección fijada en la búsqueda E2.
 Se recuperaron cinco semillas por familia y se verificaron los 15 checkpoints contra los hashes originales.
@@ -379,26 +392,26 @@ máscaras idénticas y diferencia de Dice cero. Este respaldo requiere PyTorch y
 en el dashboard ONNX ni constituye una prueba de despliegue en Render.
 La probabilidad no está calibrada y no se presenta como una garantía de seguridad portuaria.
 Los resultados históricos de test del E2 permanecen identificados como históricos: no se atribuyen
-a las nuevas arquitecturas a0498. El cierre de diez semillas de todos los rivales y la evaluación ampliada siguen pendientes. Las veinte corridas principales del original ya están integradas en <a class="reference internal" href="18_avance_colab.html#sec-avance-colab"><span class="std std-ref">Resultados recibidos de Colab</span></a>.</p>
+a las nuevas arquitecturas a0498. Las diez semillas de todos los rivales y del original se completaron y se evaluaron una sola vez en test (<a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>); las curvas están en <a class="reference internal" href="18_avance_colab.html#sec-avance-colab"><span class="std std-ref">Resultados recibidos de Colab</span></a>.</p>
 <p>Reproducción: ejecutar el exportador con <code class="docutils literal notranslate"><span class="pre">--compactas</span></code>, <code class="docutils literal notranslate"><span class="pre">--modelos</span> <span class="pre">fcn</span> <span class="pre">unet</span> <span class="pre">segnet</span></code> y las rutas
 del E2, datos y pesos; después ejecutar <code class="docutils literal notranslate"><span class="pre">experiments/integrar_compactas_e3.py</span></code>.
 El cuaderno <code class="docutils literal notranslate"><span class="pre">training/colab/Exportar_ONNX_E3_a0498_v2.ipynb</span></code> incluye la integración para Colab.</p>
 <section id="comparacion-visual-sobre-una-imagen-aleatoria-de-test">
 <h2>Comparación visual sobre una imagen aleatoria de test<a class="headerlink" href="#comparacion-visual-sobre-una-imagen-aleatoria-de-test" title="Permalink to this heading">#</a></h2>
-<p>Por solicitud del usuario, el tablero incorpora una demostración sobre el test existente del E2.
+<p>El tablero incorpora una demostración sobre el test existente del E2.
 El botón selecciona uniformemente una imagen del manifiesto de test; al pedir otra excluye solo
 la imagen inmediatamente anterior. No se filtra por dificultad ni por el desempeño de las redes.
 La fotografía y la máscara real se muestran arriba; la referencia aparece a la izquierda y los
 otros modelos a la derecha. La referencia inicial es TransUNet, líder por media de validación del
-benchmark histórico E2, no un ganador declarado de la campaña E3 aún en ejecución.</p>
+benchmark histórico E2, no un ganador declarado de la campaña E3.</p>
 <p>Las máscaras se precalculan con checkpoints elegidos por validación. Se registra modelo, semilla,
 arquitectura y SHA-256 de pesos, imágenes y máscaras. Los Dice e IoU visibles son por imagen a
 256 × 256, excluyendo el relleno; no son medias de semillas ni pruebas de superioridad.
 Las compactas a0498 se identifican por separado de las demás redes históricas. Un modelo sin
-predicción verificada muestra su estado pendiente, nunca una máscara de otro modelo.</p>
+predicción verificada no se muestra; nunca se sustituye por la máscara de otro modelo.</p>
 <p>Esta demostración supone inspección del test y se registra como exploración visual, no como
 una nueva evaluación confirmatoria. No se usan sus resultados para cambiar recetas o seleccionar
-semillas. El cierre metodológico deberá declarar esta exposición al test y la evaluación ampliada pendiente.</p>
+semillas. La exposición al test queda declarada en <a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a>.</p>
 <p>El paquete de fotografías y máscaras se conecta localmente con <code class="docutils literal notranslate"><span class="pre">E3_TEST_E2</span></code> y <code class="docutils literal notranslate"><span class="pre">E3_TEST_RAIZ</span></code>;
 <code class="docutils literal notranslate"><span class="pre">ABRIR_DASHBOARD.cmd</span></code> configura las rutas de este PC. Las imágenes no se incorporan al repositorio
 ni se publican automáticamente. Las predicciones precalculadas se guardan en <code class="docutils literal notranslate"><span class="pre">artifacts/demo_test/</span></code>.</p>
@@ -563,20 +576,20 @@ describe la demostración, no la campaña estadística del E3.</p>
     <div class="footer-article-item"><!-- Previous / next buttons -->
 <div class="prev-next-area">
     <a class="left-prev"
-       href="15_ficha_modelo.html"
+       href="19_archivo_autoria.html"
        title="página anterior">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">anterior</p>
-        <p class="prev-next-title">Ficha del modelo</p>
+        <p class="prev-next-title">Archivo, autoría y anexos</p>
       </div>
     </a>
     <a class="right-next"
-       href="17_estado_cierre.html"
+       href="18_avance_colab.html"
        title="siguiente página">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">siguiente</p>
-        <p class="prev-next-title">Integración y cierre del entregable</p>
+        <p class="prev-next-title">Resultados recibidos de Colab</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

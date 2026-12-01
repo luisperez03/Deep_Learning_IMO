@@ -67,7 +67,7 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = '07_resultados';</script>
     <link rel="index" title="Índice" href="genindex.html" />
     <link rel="search" title="Búsqueda" href="search.html" />
-    <link rel="next" title="Ablación" href="08_ablacion.html" />
+    <link rel="next" title="Test del original: evaluación única" href="20_test_original.html" />
     <link rel="prev" title="Revisión de novedad" href="06_novedad.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="es"/>
@@ -153,7 +153,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -161,19 +162,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -338,7 +347,7 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="resultados">
 <span id="sec-resultados"></span><h1>Resultados<a class="headerlink" href="#resultados" title="Permalink to this heading">#</a></h1>
 <div class="note admonition">
-<p class="admonition-title">Actualización del 30 de noviembre: campaña completa y test</p>
+<p class="admonition-title">Síntesis</p>
 <p>La campaña quedó completa: 120 de 120 corridas verificadas en validación (<a class="reference internal" href="18_avance_colab.html#sec-avance-colab"><span class="std std-ref">Resultados recibidos de Colab</span></a>). El original se
 evaluó una sola vez en test: la hipótesis queda refutada y la ablación muestra que C2 aporta y C1 resta
 (<a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>). Contra los diez rivales, también evaluados una sola vez en test, UNet-AT no supera a ninguno y cinco son significativamente mejores.</p>
@@ -369,7 +378,7 @@ resultados del E2 y verifica que el Dice recalculado reproduzca el del E2.</p>
                  <span class="s2">&quot;Parámetros&quot;</span><span class="p">,</span> <span class="s2">&quot;GFLOPs&quot;</span><span class="p">,</span> <span class="s2">&quot;Estado&quot;</span><span class="p">]</span>
 <span class="n">display</span><span class="p">(</span><span class="n">tabla</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">format</span><span class="p">({</span><span class="s2">&quot;Dice test&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.4f}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;DE entre semillas&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.4f}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;IC95 inf&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.4f}</span><span class="s2">&quot;</span><span class="p">,</span>
                             <span class="s2">&quot;IC95 sup&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.4f}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;IoU test&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.4f}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;Parámetros&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:,.0f}</span><span class="s2">&quot;</span><span class="p">,</span>
-                            <span class="s2">&quot;GFLOPs&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.2f}</span><span class="s2">&quot;</span><span class="p">},</span> <span class="n">na_rep</span><span class="o">=</span><span class="s2">&quot;pendiente&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">&quot;index&quot;</span><span class="p">))</span>
+                            <span class="s2">&quot;GFLOPs&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.2f}</span><span class="s2">&quot;</span><span class="p">},</span> <span class="n">na_rep</span><span class="o">=</span><span class="s2">&quot;no medido&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">&quot;index&quot;</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -380,152 +389,152 @@ resultados del E2 y verifica que el Dice recalculado reproduzca el del E2.</p>
 </div>
 <div class="output text_html"><style type="text/css">
 </style>
-<table id="T_aef29">
+<table id="T_f9b22">
   <thead>
     <tr>
-      <th id="T_aef29_level0_col0" class="col_heading level0 col0" >Modelo</th>
-      <th id="T_aef29_level0_col1" class="col_heading level0 col1" >Dice test</th>
-      <th id="T_aef29_level0_col2" class="col_heading level0 col2" >DE entre semillas</th>
-      <th id="T_aef29_level0_col3" class="col_heading level0 col3" >IC95 inf</th>
-      <th id="T_aef29_level0_col4" class="col_heading level0 col4" >IC95 sup</th>
-      <th id="T_aef29_level0_col5" class="col_heading level0 col5" >IoU test</th>
-      <th id="T_aef29_level0_col6" class="col_heading level0 col6" >Parámetros</th>
-      <th id="T_aef29_level0_col7" class="col_heading level0 col7" >GFLOPs</th>
-      <th id="T_aef29_level0_col8" class="col_heading level0 col8" >Estado</th>
+      <th id="T_f9b22_level0_col0" class="col_heading level0 col0" >Modelo</th>
+      <th id="T_f9b22_level0_col1" class="col_heading level0 col1" >Dice test</th>
+      <th id="T_f9b22_level0_col2" class="col_heading level0 col2" >DE entre semillas</th>
+      <th id="T_f9b22_level0_col3" class="col_heading level0 col3" >IC95 inf</th>
+      <th id="T_f9b22_level0_col4" class="col_heading level0 col4" >IC95 sup</th>
+      <th id="T_f9b22_level0_col5" class="col_heading level0 col5" >IoU test</th>
+      <th id="T_f9b22_level0_col6" class="col_heading level0 col6" >Parámetros</th>
+      <th id="T_f9b22_level0_col7" class="col_heading level0 col7" >GFLOPs</th>
+      <th id="T_f9b22_level0_col8" class="col_heading level0 col8" >Estado</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td id="T_aef29_row0_col0" class="data row0 col0" >TransUNet</td>
-      <td id="T_aef29_row0_col1" class="data row0 col1" >0.8626</td>
-      <td id="T_aef29_row0_col2" class="data row0 col2" >0.0057</td>
-      <td id="T_aef29_row0_col3" class="data row0 col3" >0.8363</td>
-      <td id="T_aef29_row0_col4" class="data row0 col4" >0.8852</td>
-      <td id="T_aef29_row0_col5" class="data row0 col5" >0.7835</td>
-      <td id="T_aef29_row0_col6" class="data row0 col6" >105,322,001</td>
-      <td id="T_aef29_row0_col7" class="data row0 col7" >76.77</td>
-      <td id="T_aef29_row0_col8" class="data row0 col8" >medido en E2</td>
+      <td id="T_f9b22_row0_col0" class="data row0 col0" >TransUNet</td>
+      <td id="T_f9b22_row0_col1" class="data row0 col1" >0.8626</td>
+      <td id="T_f9b22_row0_col2" class="data row0 col2" >0.0057</td>
+      <td id="T_f9b22_row0_col3" class="data row0 col3" >0.8363</td>
+      <td id="T_f9b22_row0_col4" class="data row0 col4" >0.8852</td>
+      <td id="T_f9b22_row0_col5" class="data row0 col5" >0.7835</td>
+      <td id="T_f9b22_row0_col6" class="data row0 col6" >105,322,001</td>
+      <td id="T_f9b22_row0_col7" class="data row0 col7" >76.77</td>
+      <td id="T_f9b22_row0_col8" class="data row0 col8" >medido en E2</td>
     </tr>
     <tr>
-      <td id="T_aef29_row1_col0" class="data row1 col0" >FCN compacta</td>
-      <td id="T_aef29_row1_col1" class="data row1 col1" >0.8535</td>
-      <td id="T_aef29_row1_col2" class="data row1 col2" >0.0136</td>
-      <td id="T_aef29_row1_col3" class="data row1 col3" >0.8282</td>
-      <td id="T_aef29_row1_col4" class="data row1 col4" >0.8744</td>
-      <td id="T_aef29_row1_col5" class="data row1 col5" >0.7683</td>
-      <td id="T_aef29_row1_col6" class="data row1 col6" >72,145</td>
-      <td id="T_aef29_row1_col7" class="data row1 col7" >1.27</td>
-      <td id="T_aef29_row1_col8" class="data row1 col8" >medido en E2</td>
+      <td id="T_f9b22_row1_col0" class="data row1 col0" >FCN compacta</td>
+      <td id="T_f9b22_row1_col1" class="data row1 col1" >0.8535</td>
+      <td id="T_f9b22_row1_col2" class="data row1 col2" >0.0136</td>
+      <td id="T_f9b22_row1_col3" class="data row1 col3" >0.8282</td>
+      <td id="T_f9b22_row1_col4" class="data row1 col4" >0.8744</td>
+      <td id="T_f9b22_row1_col5" class="data row1 col5" >0.7683</td>
+      <td id="T_f9b22_row1_col6" class="data row1 col6" >72,145</td>
+      <td id="T_f9b22_row1_col7" class="data row1 col7" >1.27</td>
+      <td id="T_f9b22_row1_col8" class="data row1 col8" >medido en E2</td>
     </tr>
     <tr>
-      <td id="T_aef29_row2_col0" class="data row2 col0" >U-Net compacta</td>
-      <td id="T_aef29_row2_col1" class="data row2 col1" >0.8464</td>
-      <td id="T_aef29_row2_col2" class="data row2 col2" >0.0137</td>
-      <td id="T_aef29_row2_col3" class="data row2 col3" >0.8177</td>
-      <td id="T_aef29_row2_col4" class="data row2 col4" >0.8702</td>
-      <td id="T_aef29_row2_col5" class="data row2 col5" >0.7616</td>
-      <td id="T_aef29_row2_col6" class="data row2 col6" >118,273</td>
-      <td id="T_aef29_row2_col7" class="data row2 col7" >3.68</td>
-      <td id="T_aef29_row2_col8" class="data row2 col8" >medido en E2</td>
+      <td id="T_f9b22_row2_col0" class="data row2 col0" >U-Net compacta</td>
+      <td id="T_f9b22_row2_col1" class="data row2 col1" >0.8464</td>
+      <td id="T_f9b22_row2_col2" class="data row2 col2" >0.0137</td>
+      <td id="T_f9b22_row2_col3" class="data row2 col3" >0.8177</td>
+      <td id="T_f9b22_row2_col4" class="data row2 col4" >0.8702</td>
+      <td id="T_f9b22_row2_col5" class="data row2 col5" >0.7616</td>
+      <td id="T_f9b22_row2_col6" class="data row2 col6" >118,273</td>
+      <td id="T_f9b22_row2_col7" class="data row2 col7" >3.68</td>
+      <td id="T_f9b22_row2_col8" class="data row2 col8" >medido en E2</td>
     </tr>
     <tr>
-      <td id="T_aef29_row3_col0" class="data row3 col0" >VM-UNet</td>
-      <td id="T_aef29_row3_col1" class="data row3 col1" >0.8391</td>
-      <td id="T_aef29_row3_col2" class="data row3 col2" >0.0297</td>
-      <td id="T_aef29_row3_col3" class="data row3 col3" >0.8101</td>
-      <td id="T_aef29_row3_col4" class="data row3 col4" >0.8630</td>
-      <td id="T_aef29_row3_col5" class="data row3 col5" >0.7526</td>
-      <td id="T_aef29_row3_col6" class="data row3 col6" >44,273,833</td>
-      <td id="T_aef29_row3_col7" class="data row3 col7" >19.47</td>
-      <td id="T_aef29_row3_col8" class="data row3 col8" >medido en E2</td>
+      <td id="T_f9b22_row3_col0" class="data row3 col0" >VM-UNet</td>
+      <td id="T_f9b22_row3_col1" class="data row3 col1" >0.8391</td>
+      <td id="T_f9b22_row3_col2" class="data row3 col2" >0.0297</td>
+      <td id="T_f9b22_row3_col3" class="data row3 col3" >0.8101</td>
+      <td id="T_f9b22_row3_col4" class="data row3 col4" >0.8630</td>
+      <td id="T_f9b22_row3_col5" class="data row3 col5" >0.7526</td>
+      <td id="T_f9b22_row3_col6" class="data row3 col6" >44,273,833</td>
+      <td id="T_f9b22_row3_col7" class="data row3 col7" >19.47</td>
+      <td id="T_f9b22_row3_col8" class="data row3 col8" >medido en E2</td>
     </tr>
     <tr>
-      <td id="T_aef29_row4_col0" class="data row4 col0" >SegNet compacta</td>
-      <td id="T_aef29_row4_col1" class="data row4 col1" >0.8247</td>
-      <td id="T_aef29_row4_col2" class="data row4 col2" >0.0334</td>
-      <td id="T_aef29_row4_col3" class="data row4 col3" >0.7949</td>
-      <td id="T_aef29_row4_col4" class="data row4 col4" >0.8499</td>
-      <td id="T_aef29_row4_col5" class="data row4 col5" >0.7346</td>
-      <td id="T_aef29_row4_col6" class="data row4 col6" >85,761</td>
-      <td id="T_aef29_row4_col7" class="data row4 col7" >2.11</td>
-      <td id="T_aef29_row4_col8" class="data row4 col8" >medido en E2</td>
+      <td id="T_f9b22_row4_col0" class="data row4 col0" >SegNet compacta</td>
+      <td id="T_f9b22_row4_col1" class="data row4 col1" >0.8247</td>
+      <td id="T_f9b22_row4_col2" class="data row4 col2" >0.0334</td>
+      <td id="T_f9b22_row4_col3" class="data row4 col3" >0.7949</td>
+      <td id="T_f9b22_row4_col4" class="data row4 col4" >0.8499</td>
+      <td id="T_f9b22_row4_col5" class="data row4 col5" >0.7346</td>
+      <td id="T_f9b22_row4_col6" class="data row4 col6" >85,761</td>
+      <td id="T_f9b22_row4_col7" class="data row4 col7" >2.11</td>
+      <td id="T_f9b22_row4_col8" class="data row4 col8" >medido en E2</td>
     </tr>
     <tr>
-      <td id="T_aef29_row5_col0" class="data row5 col0" >DeepLabv3+ R18</td>
-      <td id="T_aef29_row5_col1" class="data row5 col1" >0.8140</td>
-      <td id="T_aef29_row5_col2" class="data row5 col2" >0.0246</td>
-      <td id="T_aef29_row5_col3" class="data row5 col3" >0.7784</td>
-      <td id="T_aef29_row5_col4" class="data row5 col4" >0.8438</td>
-      <td id="T_aef29_row5_col5" class="data row5 col5" >0.7282</td>
-      <td id="T_aef29_row5_col6" class="data row5 col6" >12,329,297</td>
-      <td id="T_aef29_row5_col7" class="data row5 col7" >9.12</td>
-      <td id="T_aef29_row5_col8" class="data row5 col8" >medido en E2</td>
+      <td id="T_f9b22_row5_col0" class="data row5 col0" >DeepLabv3+ R18</td>
+      <td id="T_f9b22_row5_col1" class="data row5 col1" >0.8140</td>
+      <td id="T_f9b22_row5_col2" class="data row5 col2" >0.0246</td>
+      <td id="T_f9b22_row5_col3" class="data row5 col3" >0.7784</td>
+      <td id="T_f9b22_row5_col4" class="data row5 col4" >0.8438</td>
+      <td id="T_f9b22_row5_col5" class="data row5 col5" >0.7282</td>
+      <td id="T_f9b22_row5_col6" class="data row5 col6" >12,329,297</td>
+      <td id="T_f9b22_row5_col7" class="data row5 col7" >9.12</td>
+      <td id="T_f9b22_row5_col8" class="data row5 col8" >medido en E2</td>
     </tr>
     <tr>
-      <td id="T_aef29_row6_col0" class="data row6 col0" >U-Net++ R18</td>
-      <td id="T_aef29_row6_col1" class="data row6 col1" >0.8076</td>
-      <td id="T_aef29_row6_col2" class="data row6 col2" >0.0059</td>
-      <td id="T_aef29_row6_col3" class="data row6 col3" >0.7685</td>
-      <td id="T_aef29_row6_col4" class="data row6 col4" >0.8417</td>
-      <td id="T_aef29_row6_col5" class="data row6 col5" >0.7264</td>
-      <td id="T_aef29_row6_col6" class="data row6 col6" >15,970,449</td>
-      <td id="T_aef29_row6_col7" class="data row6 col7" >31.94</td>
-      <td id="T_aef29_row6_col8" class="data row6 col8" >medido en E2</td>
+      <td id="T_f9b22_row6_col0" class="data row6 col0" >U-Net++ R18</td>
+      <td id="T_f9b22_row6_col1" class="data row6 col1" >0.8076</td>
+      <td id="T_f9b22_row6_col2" class="data row6 col2" >0.0059</td>
+      <td id="T_f9b22_row6_col3" class="data row6 col3" >0.7685</td>
+      <td id="T_f9b22_row6_col4" class="data row6 col4" >0.8417</td>
+      <td id="T_f9b22_row6_col5" class="data row6 col5" >0.7264</td>
+      <td id="T_f9b22_row6_col6" class="data row6 col6" >15,970,449</td>
+      <td id="T_f9b22_row6_col7" class="data row6 col7" >31.94</td>
+      <td id="T_f9b22_row6_col8" class="data row6 col8" >medido en E2</td>
     </tr>
     <tr>
-      <td id="T_aef29_row7_col0" class="data row7 col0" >PIDNet-S</td>
-      <td id="T_aef29_row7_col1" class="data row7 col1" >0.7937</td>
-      <td id="T_aef29_row7_col2" class="data row7 col2" >0.0231</td>
-      <td id="T_aef29_row7_col3" class="data row7 col3" >0.7526</td>
-      <td id="T_aef29_row7_col4" class="data row7 col4" >0.8287</td>
-      <td id="T_aef29_row7_col5" class="data row7 col5" >0.7079</td>
-      <td id="T_aef29_row7_col6" class="data row7 col6" >7,716,291</td>
-      <td id="T_aef29_row7_col7" class="data row7 col7" >3.13</td>
-      <td id="T_aef29_row7_col8" class="data row7 col8" >medido en E2</td>
+      <td id="T_f9b22_row7_col0" class="data row7 col0" >PIDNet-S</td>
+      <td id="T_f9b22_row7_col1" class="data row7 col1" >0.7937</td>
+      <td id="T_f9b22_row7_col2" class="data row7 col2" >0.0231</td>
+      <td id="T_f9b22_row7_col3" class="data row7 col3" >0.7526</td>
+      <td id="T_f9b22_row7_col4" class="data row7 col4" >0.8287</td>
+      <td id="T_f9b22_row7_col5" class="data row7 col5" >0.7079</td>
+      <td id="T_f9b22_row7_col6" class="data row7 col6" >7,716,291</td>
+      <td id="T_f9b22_row7_col7" class="data row7 col7" >3.13</td>
+      <td id="T_f9b22_row7_col8" class="data row7 col8" >medido en E2</td>
     </tr>
     <tr>
-      <td id="T_aef29_row8_col0" class="data row8 col0" >SegNeXt-T</td>
-      <td id="T_aef29_row8_col1" class="data row8 col1" >0.7792</td>
-      <td id="T_aef29_row8_col2" class="data row8 col2" >0.0104</td>
-      <td id="T_aef29_row8_col3" class="data row8 col3" >0.7406</td>
-      <td id="T_aef29_row8_col4" class="data row8 col4" >0.8124</td>
-      <td id="T_aef29_row8_col5" class="data row8 col5" >0.6813</td>
-      <td id="T_aef29_row8_col6" class="data row8 col6" >4,225,121</td>
-      <td id="T_aef29_row8_col7" class="data row8 col7" >3.13</td>
-      <td id="T_aef29_row8_col8" class="data row8 col8" >medido en E2</td>
+      <td id="T_f9b22_row8_col0" class="data row8 col0" >SegNeXt-T</td>
+      <td id="T_f9b22_row8_col1" class="data row8 col1" >0.7792</td>
+      <td id="T_f9b22_row8_col2" class="data row8 col2" >0.0104</td>
+      <td id="T_f9b22_row8_col3" class="data row8 col3" >0.7406</td>
+      <td id="T_f9b22_row8_col4" class="data row8 col4" >0.8124</td>
+      <td id="T_f9b22_row8_col5" class="data row8 col5" >0.6813</td>
+      <td id="T_f9b22_row8_col6" class="data row8 col6" >4,225,121</td>
+      <td id="T_f9b22_row8_col7" class="data row8 col7" >3.13</td>
+      <td id="T_f9b22_row8_col8" class="data row8 col8" >medido en E2</td>
     </tr>
     <tr>
-      <td id="T_aef29_row9_col0" class="data row9 col0" >SegFormer-B0</td>
-      <td id="T_aef29_row9_col1" class="data row9 col1" >0.7053</td>
-      <td id="T_aef29_row9_col2" class="data row9 col2" >0.0104</td>
-      <td id="T_aef29_row9_col3" class="data row9 col3" >0.6613</td>
-      <td id="T_aef29_row9_col4" class="data row9 col4" >0.7439</td>
-      <td id="T_aef29_row9_col5" class="data row9 col5" >0.5945</td>
-      <td id="T_aef29_row9_col6" class="data row9 col6" >3,714,401</td>
-      <td id="T_aef29_row9_col7" class="data row9 col7" >3.49</td>
-      <td id="T_aef29_row9_col8" class="data row9 col8" >medido en E2</td>
+      <td id="T_f9b22_row9_col0" class="data row9 col0" >SegFormer-B0</td>
+      <td id="T_f9b22_row9_col1" class="data row9 col1" >0.7053</td>
+      <td id="T_f9b22_row9_col2" class="data row9 col2" >0.0104</td>
+      <td id="T_f9b22_row9_col3" class="data row9 col3" >0.6613</td>
+      <td id="T_f9b22_row9_col4" class="data row9 col4" >0.7439</td>
+      <td id="T_f9b22_row9_col5" class="data row9 col5" >0.5945</td>
+      <td id="T_f9b22_row9_col6" class="data row9 col6" >3,714,401</td>
+      <td id="T_f9b22_row9_col7" class="data row9 col7" >3.49</td>
+      <td id="T_f9b22_row9_col8" class="data row9 col8" >medido en E2</td>
     </tr>
     <tr>
-      <td id="T_aef29_row10_col0" class="data row10 col0" >Baseline clásico (HGB, 63 hojas)</td>
-      <td id="T_aef29_row10_col1" class="data row10 col1" >0.6447</td>
-      <td id="T_aef29_row10_col2" class="data row10 col2" >0.0022</td>
-      <td id="T_aef29_row10_col3" class="data row10 col3" >0.6047</td>
-      <td id="T_aef29_row10_col4" class="data row10 col4" >0.6824</td>
-      <td id="T_aef29_row10_col5" class="data row10 col5" >pendiente</td>
-      <td id="T_aef29_row10_col6" class="data row10 col6" >pendiente</td>
-      <td id="T_aef29_row10_col7" class="data row10 col7" >pendiente</td>
-      <td id="T_aef29_row10_col8" class="data row10 col8" >referente fuera de la familia</td>
+      <td id="T_f9b22_row10_col0" class="data row10 col0" >Baseline clásico (HGB, 63 hojas)</td>
+      <td id="T_f9b22_row10_col1" class="data row10 col1" >0.6447</td>
+      <td id="T_f9b22_row10_col2" class="data row10 col2" >0.0022</td>
+      <td id="T_f9b22_row10_col3" class="data row10 col3" >0.6047</td>
+      <td id="T_f9b22_row10_col4" class="data row10 col4" >0.6824</td>
+      <td id="T_f9b22_row10_col5" class="data row10 col5" >no medido</td>
+      <td id="T_f9b22_row10_col6" class="data row10 col6" >no medido</td>
+      <td id="T_f9b22_row10_col7" class="data row10 col7" >no medido</td>
+      <td id="T_f9b22_row10_col8" class="data row10 col8" >referente fuera de la familia</td>
     </tr>
     <tr>
-      <td id="T_aef29_row11_col0" class="data row11 col0" >Modelo original</td>
-      <td id="T_aef29_row11_col1" class="data row11 col1" >pendiente</td>
-      <td id="T_aef29_row11_col2" class="data row11 col2" >pendiente</td>
-      <td id="T_aef29_row11_col3" class="data row11 col3" >pendiente</td>
-      <td id="T_aef29_row11_col4" class="data row11 col4" >pendiente</td>
-      <td id="T_aef29_row11_col5" class="data row11 col5" >pendiente</td>
-      <td id="T_aef29_row11_col6" class="data row11 col6" >pendiente</td>
-      <td id="T_aef29_row11_col7" class="data row11 col7" >pendiente</td>
-      <td id="T_aef29_row11_col8" class="data row11 col8" >pendiente</td>
+      <td id="T_f9b22_row11_col0" class="data row11 col0" >Modelo original</td>
+      <td id="T_f9b22_row11_col1" class="data row11 col1" >no medido</td>
+      <td id="T_f9b22_row11_col2" class="data row11 col2" >no medido</td>
+      <td id="T_f9b22_row11_col3" class="data row11 col3" >no medido</td>
+      <td id="T_f9b22_row11_col4" class="data row11 col4" >no medido</td>
+      <td id="T_f9b22_row11_col5" class="data row11 col5" >no medido</td>
+      <td id="T_f9b22_row11_col6" class="data row11 col6" >no medido</td>
+      <td id="T_f9b22_row11_col7" class="data row11 col7" >no medido</td>
+      <td id="T_f9b22_row11_col8" class="data row11 col8" >pendiente</td>
     </tr>
   </tbody>
 </table>
@@ -616,119 +625,119 @@ los p crudos y ajustados, Shapiro-Wilk y la diferencia mínima detectable, está
 </div>
 <div class="output text_html"><style type="text/css">
 </style>
-<table id="T_f0f8b">
+<table id="T_4272b">
   <thead>
     <tr>
-      <th id="T_f0f8b_level0_col0" class="col_heading level0 col0" >Rival</th>
-      <th id="T_f0f8b_level0_col1" class="col_heading level0 col1" >Dice por grupo</th>
-      <th id="T_f0f8b_level0_col2" class="col_heading level0 col2" >Tercil chico</th>
-      <th id="T_f0f8b_level0_col3" class="col_heading level0 col3" >d (v1 − rival)</th>
-      <th id="T_f0f8b_level0_col4" class="col_heading level0 col4" >IC 95 %</th>
-      <th id="T_f0f8b_level0_col5" class="col_heading level0 col5" >p máx. (Holm)</th>
-      <th id="T_f0f8b_level0_col6" class="col_heading level0 col6" >δ de Cliff</th>
-      <th id="T_f0f8b_level0_col7" class="col_heading level0 col7" >Conclusión</th>
+      <th id="T_4272b_level0_col0" class="col_heading level0 col0" >Rival</th>
+      <th id="T_4272b_level0_col1" class="col_heading level0 col1" >Dice por grupo</th>
+      <th id="T_4272b_level0_col2" class="col_heading level0 col2" >Tercil chico</th>
+      <th id="T_4272b_level0_col3" class="col_heading level0 col3" >d (v1 − rival)</th>
+      <th id="T_4272b_level0_col4" class="col_heading level0 col4" >IC 95 %</th>
+      <th id="T_4272b_level0_col5" class="col_heading level0 col5" >p máx. (Holm)</th>
+      <th id="T_4272b_level0_col6" class="col_heading level0 col6" >δ de Cliff</th>
+      <th id="T_4272b_level0_col7" class="col_heading level0 col7" >Conclusión</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td id="T_f0f8b_row0_col0" class="data row0 col0" >U-Net compacta</td>
-      <td id="T_f0f8b_row0_col1" class="data row0 col1" >0.877100</td>
-      <td id="T_f0f8b_row0_col2" class="data row0 col2" >0.862700</td>
-      <td id="T_f0f8b_row0_col3" class="data row0 col3" >-0.075200</td>
-      <td id="T_f0f8b_row0_col4" class="data row0 col4" >[-0.0899, -0.0604]</td>
-      <td id="T_f0f8b_row0_col5" class="data row0 col5" >0.000000</td>
-      <td id="T_f0f8b_row0_col6" class="data row0 col6" >-0.498000</td>
-      <td id="T_f0f8b_row0_col7" class="data row0 col7" >el rival es mejor</td>
+      <td id="T_4272b_row0_col0" class="data row0 col0" >U-Net compacta</td>
+      <td id="T_4272b_row0_col1" class="data row0 col1" >0.877100</td>
+      <td id="T_4272b_row0_col2" class="data row0 col2" >0.862700</td>
+      <td id="T_4272b_row0_col3" class="data row0 col3" >-0.075200</td>
+      <td id="T_4272b_row0_col4" class="data row0 col4" >[-0.0899, -0.0604]</td>
+      <td id="T_4272b_row0_col5" class="data row0 col5" >0.000000</td>
+      <td id="T_4272b_row0_col6" class="data row0 col6" >-0.498000</td>
+      <td id="T_4272b_row0_col7" class="data row0 col7" >el rival es mejor</td>
     </tr>
     <tr>
-      <td id="T_f0f8b_row1_col0" class="data row1 col0" >SegNet compacta</td>
-      <td id="T_f0f8b_row1_col1" class="data row1 col1" >0.872800</td>
-      <td id="T_f0f8b_row1_col2" class="data row1 col2" >0.845600</td>
-      <td id="T_f0f8b_row1_col3" class="data row1 col3" >-0.070800</td>
-      <td id="T_f0f8b_row1_col4" class="data row1 col4" >[-0.0850, -0.0573]</td>
-      <td id="T_f0f8b_row1_col5" class="data row1 col5" >0.000000</td>
-      <td id="T_f0f8b_row1_col6" class="data row1 col6" >-0.430000</td>
-      <td id="T_f0f8b_row1_col7" class="data row1 col7" >el rival es mejor</td>
+      <td id="T_4272b_row1_col0" class="data row1 col0" >SegNet compacta</td>
+      <td id="T_4272b_row1_col1" class="data row1 col1" >0.872800</td>
+      <td id="T_4272b_row1_col2" class="data row1 col2" >0.845600</td>
+      <td id="T_4272b_row1_col3" class="data row1 col3" >-0.070800</td>
+      <td id="T_4272b_row1_col4" class="data row1 col4" >[-0.0850, -0.0573]</td>
+      <td id="T_4272b_row1_col5" class="data row1 col5" >0.000000</td>
+      <td id="T_4272b_row1_col6" class="data row1 col6" >-0.430000</td>
+      <td id="T_4272b_row1_col7" class="data row1 col7" >el rival es mejor</td>
     </tr>
     <tr>
-      <td id="T_f0f8b_row2_col0" class="data row2 col0" >FCN compacta</td>
-      <td id="T_f0f8b_row2_col1" class="data row2 col1" >0.862600</td>
-      <td id="T_f0f8b_row2_col2" class="data row2 col2" >0.842300</td>
-      <td id="T_f0f8b_row2_col3" class="data row2 col3" >-0.060700</td>
-      <td id="T_f0f8b_row2_col4" class="data row2 col4" >[-0.0718, -0.0504]</td>
-      <td id="T_f0f8b_row2_col5" class="data row2 col5" >0.000000</td>
-      <td id="T_f0f8b_row2_col6" class="data row2 col6" >-0.397000</td>
-      <td id="T_f0f8b_row2_col7" class="data row2 col7" >el rival es mejor</td>
+      <td id="T_4272b_row2_col0" class="data row2 col0" >FCN compacta</td>
+      <td id="T_4272b_row2_col1" class="data row2 col1" >0.862600</td>
+      <td id="T_4272b_row2_col2" class="data row2 col2" >0.842300</td>
+      <td id="T_4272b_row2_col3" class="data row2 col3" >-0.060700</td>
+      <td id="T_4272b_row2_col4" class="data row2 col4" >[-0.0718, -0.0504]</td>
+      <td id="T_4272b_row2_col5" class="data row2 col5" >0.000000</td>
+      <td id="T_4272b_row2_col6" class="data row2 col6" >-0.397000</td>
+      <td id="T_4272b_row2_col7" class="data row2 col7" >el rival es mejor</td>
     </tr>
     <tr>
-      <td id="T_f0f8b_row3_col0" class="data row3 col0" >TransUNet</td>
-      <td id="T_f0f8b_row3_col1" class="data row3 col1" >0.862400</td>
-      <td id="T_f0f8b_row3_col2" class="data row3 col2" >0.845400</td>
-      <td id="T_f0f8b_row3_col3" class="data row3 col3" >-0.060500</td>
-      <td id="T_f0f8b_row3_col4" class="data row3 col4" >[-0.0807, -0.0413]</td>
-      <td id="T_f0f8b_row3_col5" class="data row3 col5" >0.000000</td>
-      <td id="T_f0f8b_row3_col6" class="data row3 col6" >-0.436000</td>
-      <td id="T_f0f8b_row3_col7" class="data row3 col7" >el rival es mejor</td>
+      <td id="T_4272b_row3_col0" class="data row3 col0" >TransUNet</td>
+      <td id="T_4272b_row3_col1" class="data row3 col1" >0.862400</td>
+      <td id="T_4272b_row3_col2" class="data row3 col2" >0.845400</td>
+      <td id="T_4272b_row3_col3" class="data row3 col3" >-0.060500</td>
+      <td id="T_4272b_row3_col4" class="data row3 col4" >[-0.0807, -0.0413]</td>
+      <td id="T_4272b_row3_col5" class="data row3 col5" >0.000000</td>
+      <td id="T_4272b_row3_col6" class="data row3 col6" >-0.436000</td>
+      <td id="T_4272b_row3_col7" class="data row3 col7" >el rival es mejor</td>
     </tr>
     <tr>
-      <td id="T_f0f8b_row4_col0" class="data row4 col0" >VM-UNet</td>
-      <td id="T_f0f8b_row4_col1" class="data row4 col1" >0.833100</td>
-      <td id="T_f0f8b_row4_col2" class="data row4 col2" >0.818800</td>
-      <td id="T_f0f8b_row4_col3" class="data row4 col3" >-0.031100</td>
-      <td id="T_f0f8b_row4_col4" class="data row4 col4" >[-0.0460, -0.0165]</td>
-      <td id="T_f0f8b_row4_col5" class="data row4 col5" >0.000400</td>
-      <td id="T_f0f8b_row4_col6" class="data row4 col6" >-0.278000</td>
-      <td id="T_f0f8b_row4_col7" class="data row4 col7" >el rival es mejor</td>
+      <td id="T_4272b_row4_col0" class="data row4 col0" >VM-UNet</td>
+      <td id="T_4272b_row4_col1" class="data row4 col1" >0.833100</td>
+      <td id="T_4272b_row4_col2" class="data row4 col2" >0.818800</td>
+      <td id="T_4272b_row4_col3" class="data row4 col3" >-0.031100</td>
+      <td id="T_4272b_row4_col4" class="data row4 col4" >[-0.0460, -0.0165]</td>
+      <td id="T_4272b_row4_col5" class="data row4 col5" >0.000400</td>
+      <td id="T_4272b_row4_col6" class="data row4 col6" >-0.278000</td>
+      <td id="T_4272b_row4_col7" class="data row4 col7" >el rival es mejor</td>
     </tr>
     <tr>
-      <td id="T_f0f8b_row5_col0" class="data row5 col0" >U-Net++ R18</td>
-      <td id="T_f0f8b_row5_col1" class="data row5 col1" >0.816000</td>
-      <td id="T_f0f8b_row5_col2" class="data row5 col2" >0.818600</td>
-      <td id="T_f0f8b_row5_col3" class="data row5 col3" >-0.014100</td>
-      <td id="T_f0f8b_row5_col4" class="data row5 col4" >[-0.0361, 0.0083]</td>
-      <td id="T_f0f8b_row5_col5" class="data row5 col5" >0.906800</td>
-      <td id="T_f0f8b_row5_col6" class="data row5 col6" >-0.315000</td>
-      <td id="T_f0f8b_row5_col7" class="data row5 col7" >sin diferencia decisiva</td>
+      <td id="T_4272b_row5_col0" class="data row5 col0" >U-Net++ R18</td>
+      <td id="T_4272b_row5_col1" class="data row5 col1" >0.816000</td>
+      <td id="T_4272b_row5_col2" class="data row5 col2" >0.818600</td>
+      <td id="T_4272b_row5_col3" class="data row5 col3" >-0.014100</td>
+      <td id="T_4272b_row5_col4" class="data row5 col4" >[-0.0361, 0.0083]</td>
+      <td id="T_4272b_row5_col5" class="data row5 col5" >0.906800</td>
+      <td id="T_4272b_row5_col6" class="data row5 col6" >-0.315000</td>
+      <td id="T_4272b_row5_col7" class="data row5 col7" >sin diferencia decisiva</td>
     </tr>
     <tr>
-      <td id="T_f0f8b_row6_col0" class="data row6 col0" >DeepLabv3+ R18</td>
-      <td id="T_f0f8b_row6_col1" class="data row6 col1" >0.813000</td>
-      <td id="T_f0f8b_row6_col2" class="data row6 col2" >0.800500</td>
-      <td id="T_f0f8b_row6_col3" class="data row6 col3" >-0.011000</td>
-      <td id="T_f0f8b_row6_col4" class="data row6 col4" >[-0.0304, 0.0087]</td>
-      <td id="T_f0f8b_row6_col5" class="data row6 col5" >0.906800</td>
-      <td id="T_f0f8b_row6_col6" class="data row6 col6" >-0.248000</td>
-      <td id="T_f0f8b_row6_col7" class="data row6 col7" >sin diferencia decisiva</td>
+      <td id="T_4272b_row6_col0" class="data row6 col0" >DeepLabv3+ R18</td>
+      <td id="T_4272b_row6_col1" class="data row6 col1" >0.813000</td>
+      <td id="T_4272b_row6_col2" class="data row6 col2" >0.800500</td>
+      <td id="T_4272b_row6_col3" class="data row6 col3" >-0.011000</td>
+      <td id="T_4272b_row6_col4" class="data row6 col4" >[-0.0304, 0.0087]</td>
+      <td id="T_4272b_row6_col5" class="data row6 col5" >0.906800</td>
+      <td id="T_4272b_row6_col6" class="data row6 col6" >-0.248000</td>
+      <td id="T_4272b_row6_col7" class="data row6 col7" >sin diferencia decisiva</td>
     </tr>
     <tr>
-      <td id="T_f0f8b_row7_col0" class="data row7 col0" >SegFormer-B0</td>
-      <td id="T_f0f8b_row7_col1" class="data row7 col1" >0.809500</td>
-      <td id="T_f0f8b_row7_col2" class="data row7 col2" >0.820500</td>
-      <td id="T_f0f8b_row7_col3" class="data row7 col3" >-0.007600</td>
-      <td id="T_f0f8b_row7_col4" class="data row7 col4" >[-0.0273, 0.0135]</td>
-      <td id="T_f0f8b_row7_col5" class="data row7 col5" >0.954000</td>
-      <td id="T_f0f8b_row7_col6" class="data row7 col6" >-0.170000</td>
-      <td id="T_f0f8b_row7_col7" class="data row7 col7" >sin diferencia decisiva</td>
+      <td id="T_4272b_row7_col0" class="data row7 col0" >SegFormer-B0</td>
+      <td id="T_4272b_row7_col1" class="data row7 col1" >0.809500</td>
+      <td id="T_4272b_row7_col2" class="data row7 col2" >0.820500</td>
+      <td id="T_4272b_row7_col3" class="data row7 col3" >-0.007600</td>
+      <td id="T_4272b_row7_col4" class="data row7 col4" >[-0.0273, 0.0135]</td>
+      <td id="T_4272b_row7_col5" class="data row7 col5" >0.954000</td>
+      <td id="T_4272b_row7_col6" class="data row7 col6" >-0.170000</td>
+      <td id="T_4272b_row7_col7" class="data row7 col7" >sin diferencia decisiva</td>
     </tr>
     <tr>
-      <td id="T_f0f8b_row8_col0" class="data row8 col0" >PIDNet-S</td>
-      <td id="T_f0f8b_row8_col1" class="data row8 col1" >0.801000</td>
-      <td id="T_f0f8b_row8_col2" class="data row8 col2" >0.803700</td>
-      <td id="T_f0f8b_row8_col3" class="data row8 col3" >0.001000</td>
-      <td id="T_f0f8b_row8_col4" class="data row8 col4" >[-0.0208, 0.0235]</td>
-      <td id="T_f0f8b_row8_col5" class="data row8 col5" >0.954000</td>
-      <td id="T_f0f8b_row8_col6" class="data row8 col6" >-0.246000</td>
-      <td id="T_f0f8b_row8_col7" class="data row8 col7" >sin diferencia decisiva</td>
+      <td id="T_4272b_row8_col0" class="data row8 col0" >PIDNet-S</td>
+      <td id="T_4272b_row8_col1" class="data row8 col1" >0.801000</td>
+      <td id="T_4272b_row8_col2" class="data row8 col2" >0.803700</td>
+      <td id="T_4272b_row8_col3" class="data row8 col3" >0.001000</td>
+      <td id="T_4272b_row8_col4" class="data row8 col4" >[-0.0208, 0.0235]</td>
+      <td id="T_4272b_row8_col5" class="data row8 col5" >0.954000</td>
+      <td id="T_4272b_row8_col6" class="data row8 col6" >-0.246000</td>
+      <td id="T_4272b_row8_col7" class="data row8 col7" >sin diferencia decisiva</td>
     </tr>
     <tr>
-      <td id="T_f0f8b_row9_col0" class="data row9 col0" >SegNeXt-T</td>
-      <td id="T_f0f8b_row9_col1" class="data row9 col1" >0.782500</td>
-      <td id="T_f0f8b_row9_col2" class="data row9 col2" >0.759500</td>
-      <td id="T_f0f8b_row9_col3" class="data row9 col3" >0.019500</td>
-      <td id="T_f0f8b_row9_col4" class="data row9 col4" >[-0.0007, 0.0400]</td>
-      <td id="T_f0f8b_row9_col5" class="data row9 col5" >0.635500</td>
-      <td id="T_f0f8b_row9_col6" class="data row9 col6" >-0.123000</td>
-      <td id="T_f0f8b_row9_col7" class="data row9 col7" >sin diferencia decisiva</td>
+      <td id="T_4272b_row9_col0" class="data row9 col0" >SegNeXt-T</td>
+      <td id="T_4272b_row9_col1" class="data row9 col1" >0.782500</td>
+      <td id="T_4272b_row9_col2" class="data row9 col2" >0.759500</td>
+      <td id="T_4272b_row9_col3" class="data row9 col3" >0.019500</td>
+      <td id="T_4272b_row9_col4" class="data row9 col4" >[-0.0007, 0.0400]</td>
+      <td id="T_4272b_row9_col5" class="data row9 col5" >0.635500</td>
+      <td id="T_4272b_row9_col6" class="data row9 col6" >-0.123000</td>
+      <td id="T_4272b_row9_col7" class="data row9 col7" >sin diferencia decisiva</td>
     </tr>
   </tbody>
 </table>
@@ -773,57 +782,57 @@ es al menos 0,02, <span class="math notranslate nohighlight">\(\lvert\delta\rver
 </div>
 <div class="output text_html"><style type="text/css">
 </style>
-<table id="T_2f1f8">
+<table id="T_8cf3c">
   <thead>
     <tr>
-      <th id="T_2f1f8_level0_col0" class="col_heading level0 col0" >Modelo</th>
-      <th id="T_2f1f8_level0_col1" class="col_heading level0 col1" >Rango medio (1 = mejor)</th>
+      <th id="T_8cf3c_level0_col0" class="col_heading level0 col0" >Modelo</th>
+      <th id="T_8cf3c_level0_col1" class="col_heading level0 col1" >Rango medio (1 = mejor)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td id="T_2f1f8_row0_col0" class="data row0 col0" >U-Net compacta</td>
-      <td id="T_2f1f8_row0_col1" class="data row0 col1" >2.700000</td>
+      <td id="T_8cf3c_row0_col0" class="data row0 col0" >U-Net compacta</td>
+      <td id="T_8cf3c_row0_col1" class="data row0 col1" >2.700000</td>
     </tr>
     <tr>
-      <td id="T_2f1f8_row1_col0" class="data row1 col0" >SegNet compacta</td>
-      <td id="T_2f1f8_row1_col1" class="data row1 col1" >3.810000</td>
+      <td id="T_8cf3c_row1_col0" class="data row1 col0" >SegNet compacta</td>
+      <td id="T_8cf3c_row1_col1" class="data row1 col1" >3.810000</td>
     </tr>
     <tr>
-      <td id="T_2f1f8_row2_col0" class="data row2 col0" >TransUNet</td>
-      <td id="T_2f1f8_row2_col1" class="data row2 col1" >4.000000</td>
+      <td id="T_8cf3c_row2_col0" class="data row2 col0" >TransUNet</td>
+      <td id="T_8cf3c_row2_col1" class="data row2 col1" >4.000000</td>
     </tr>
     <tr>
-      <td id="T_2f1f8_row3_col0" class="data row3 col0" >FCN compacta</td>
-      <td id="T_2f1f8_row3_col1" class="data row3 col1" >4.620000</td>
+      <td id="T_8cf3c_row3_col0" class="data row3 col0" >FCN compacta</td>
+      <td id="T_8cf3c_row3_col1" class="data row3 col1" >4.620000</td>
     </tr>
     <tr>
-      <td id="T_2f1f8_row4_col0" class="data row4 col0" >U-Net++ R18</td>
-      <td id="T_2f1f8_row4_col1" class="data row4 col1" >5.540000</td>
+      <td id="T_8cf3c_row4_col0" class="data row4 col0" >U-Net++ R18</td>
+      <td id="T_8cf3c_row4_col1" class="data row4 col1" >5.540000</td>
     </tr>
     <tr>
-      <td id="T_2f1f8_row5_col0" class="data row5 col0" >VM-UNet</td>
-      <td id="T_2f1f8_row5_col1" class="data row5 col1" >6.410000</td>
+      <td id="T_8cf3c_row5_col0" class="data row5 col0" >VM-UNet</td>
+      <td id="T_8cf3c_row5_col1" class="data row5 col1" >6.410000</td>
     </tr>
     <tr>
-      <td id="T_2f1f8_row6_col0" class="data row6 col0" >DeepLabv3+ R18</td>
-      <td id="T_2f1f8_row6_col1" class="data row6 col1" >6.520000</td>
+      <td id="T_8cf3c_row6_col0" class="data row6 col0" >DeepLabv3+ R18</td>
+      <td id="T_8cf3c_row6_col1" class="data row6 col1" >6.520000</td>
     </tr>
     <tr>
-      <td id="T_2f1f8_row7_col0" class="data row7 col0" >PIDNet-S</td>
-      <td id="T_2f1f8_row7_col1" class="data row7 col1" >7.250000</td>
+      <td id="T_8cf3c_row7_col0" class="data row7 col0" >PIDNet-S</td>
+      <td id="T_8cf3c_row7_col1" class="data row7 col1" >7.250000</td>
     </tr>
     <tr>
-      <td id="T_2f1f8_row8_col0" class="data row8 col0" >SegFormer-B0</td>
-      <td id="T_2f1f8_row8_col1" class="data row8 col1" >7.540000</td>
+      <td id="T_8cf3c_row8_col0" class="data row8 col0" >SegFormer-B0</td>
+      <td id="T_8cf3c_row8_col1" class="data row8 col1" >7.540000</td>
     </tr>
     <tr>
-      <td id="T_2f1f8_row9_col0" class="data row9 col0" >SegNeXt-T</td>
-      <td id="T_2f1f8_row9_col1" class="data row9 col1" >8.690000</td>
+      <td id="T_8cf3c_row9_col0" class="data row9 col0" >SegNeXt-T</td>
+      <td id="T_8cf3c_row9_col1" class="data row9 col1" >8.690000</td>
     </tr>
     <tr>
-      <td id="T_2f1f8_row10_col0" class="data row10 col0" >UNet-AT v1</td>
-      <td id="T_2f1f8_row10_col1" class="data row10 col1" >8.910000</td>
+      <td id="T_8cf3c_row10_col0" class="data row10 col0" >UNet-AT v1</td>
+      <td id="T_8cf3c_row10_col1" class="data row10 col1" >8.910000</td>
     </tr>
   </tbody>
 </table>
@@ -876,11 +885,11 @@ Nemenyi. Es una descripción del conjunto y no reemplaza a la familia confirmato
       </div>
     </a>
     <a class="right-next"
-       href="08_ablacion.html"
+       href="20_test_original.html"
        title="siguiente página">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">siguiente</p>
-        <p class="prev-next-title">Ablación</p>
+        <p class="prev-next-title">Test del original: evaluación única</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

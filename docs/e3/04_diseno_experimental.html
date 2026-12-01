@@ -151,7 +151,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -159,19 +160,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -344,13 +353,12 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="diseno-experimental-protocolo-y-potencia">
 <span id="sec-diseno"></span><h1>Diseño experimental: protocolo y potencia<a class="headerlink" href="#diseno-experimental-protocolo-y-potencia" title="Permalink to this heading">#</a></h1>
-<p>El protocolo recuperado se incluye tal como está en <code class="docutils literal notranslate"><span class="pre">experiments/protocolo.md</span></code>. La etiqueta
-<code class="docutils literal notranslate"><span class="pre">e3-protocolo</span></code> no está verificada localmente. Su inclusión conserva el antecedente, no certifica
-que las condiciones de congelamiento se hayan cumplido. La ejecución vigente utiliza la secuencia v4.
-La potencia proviene de <code class="docutils literal notranslate"><span class="pre">experiments/potencia_e3.py</span></code> y <code class="docutils literal notranslate"><span class="pre">experiments/potencia_e3.json</span></code>: usa la U-Net
-histórica como referencia y no estima todavía la potencia del original ni de las compactas a0498.
-Antes del cierre deben reconciliarse recetas, política de entrenamiento final, familia de contrastes
-y unidad de análisis; no se reemplaza esa revisión con el número de corridas completadas.</p>
+<p>El protocolo se incluye tal como se congeló en <code class="docutils literal notranslate"><span class="pre">experiments/protocolo.md</span></code>, con la etiqueta <code class="docutils literal notranslate"><span class="pre">e3-protocolo-v2</span></code>
+(2026-11-24, antes de las corridas); <code class="docutils literal notranslate"><span class="pre">experiments/verificar_congelamiento.py</span></code> comprueba en CI que no cambió. Las
+corridas que se reportan son las de la secuencia v4. La única enmienda posterior es la variante v3, declarada el
+2026-11-29 como exploratoria (<code class="docutils literal notranslate"><span class="pre">experiments/protocolo_v3.md</span></code>). La potencia proviene de <code class="docutils literal notranslate"><span class="pre">experiments/potencia_e3.py</span></code> y
+<code class="docutils literal notranslate"><span class="pre">experiments/potencia_e3.json</span></code>, con la U-Net histórica como referencia: con la varianza de validación, 9 de los 10
+contrastes necesitan más de 10 semillas para una potencia de 0,90 (7 de 10 con la varianza de test).</p>
 <blockquote>
 <div><p><strong>Base:</strong> <code class="docutils literal notranslate"><span class="pre">entregable_3/diseno.md</span></code> (§3 y §5), adaptado al benchmark entregado en el E2 (10 redes desde cero,
 5 semillas) según <code class="docutils literal notranslate"><span class="pre">DECISION_E3_2026-11-21.md</span></code> y las decisiones de <code class="docutils literal notranslate"><span class="pre">plan.md</span></code>. El estándar está en <code class="docutils literal notranslate"><span class="pre">estandar.md</span></code>.</p>

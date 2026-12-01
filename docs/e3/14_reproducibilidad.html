@@ -68,7 +68,7 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="index" title="Índice" href="genindex.html" />
     <link rel="search" title="Búsqueda" href="search.html" />
     <link rel="next" title="Ficha del modelo" href="15_ficha_modelo.html" />
-    <link rel="prev" title="Conclusiones del estado verificado" href="13_conclusiones.html" />
+    <link rel="prev" title="Conclusiones" href="13_conclusiones.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="es"/>
   </head>
@@ -153,7 +153,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -161,19 +162,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -323,7 +332,7 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entorno-de-esta-construccion">Entorno de esta construcción</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-operativo-vigente">Estado operativo vigente</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lista-recuperada-del-plan-inicial">Lista recuperada del plan inicial</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lista-de-verificacion">Lista de verificación</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduccion-independiente">Reproducción independiente</a></li>
 </ul>
             </nav>
@@ -382,11 +391,11 @@ SHA-256 tabla_maestra.csv: bfe3680f820071aad5ed8e461a8619f2007f8005ed0a28d8325a5
 <h2>Estado operativo vigente<a class="headerlink" href="#estado-operativo-vigente" title="Permalink to this heading">#</a></h2>
 <p>La secuencia v4 y el lanzador único conservan checkpoints por época y permiten reanudar. La identidad registra la versión de OpenCV 4.11 y las huellas del código; un cambio de identidad impide reutilizar silenciosamente un checkpoint. La prueba local reducida de entrenamiento y reanudación exacta aprobó en CPU; no acredita por sí sola determinismo entre GPU o plataformas.</p>
 <p>La campaña prevista comprende 120 corridas: 20 del original y 100 de rivales. Las 55 nuevas de rivales completan las compactas y corrigen SegFormer; no basta añadir cinco semillas indiscriminadamente a cada resultado histórico. La auditoría y las predicciones de validación son etapas separadas. Los tiempos finales, aceleradores realmente asignados y resultados deben leerse de sus registros, sin asumir que todas las sesiones usarán L4.</p>
-<p>El libro usa resultados livianos y no entrena modelos al compilar. La demostración de test contiene 2.180 máscaras verificadas de diez redes; su inventario está en <code class="docutils literal notranslate"><span class="pre">data/demo_test_verificacion.json</span></code>. Las fotografías permanecen en el paquete local. La aplicación utiliza <code class="docutils literal notranslate"><span class="pre">http://[::1]:8051/modelos</span></code> en este equipo.</p>
+<p>El libro usa resultados livianos y no entrena modelos al compilar. La demostración de test contiene 2.180 máscaras verificadas de diez redes; su inventario está en <code class="docutils literal notranslate"><span class="pre">data/demo_test_verificacion.json</span></code>. Las 218 fotografías de test viajan con el tablero publicado, con la licencia MIT de HAZMAT-13.</p>
 </section>
-<section id="lista-recuperada-del-plan-inicial">
-<h2>Lista recuperada del plan inicial<a class="headerlink" href="#lista-recuperada-del-plan-inicial" title="Permalink to this heading">#</a></h2>
-<p>La tabla siguiente conserva el plan inicial como antecedente. Sus recetas uniformes, estimaciones de cómputo, hardware previsto y estados pendientes no sustituyen la secuencia v4 ni un registro de ejecución. El congelamiento quedó verificado contra la etiqueta <code class="docutils literal notranslate"><span class="pre">e3-protocolo-v2</span></code>, y la reproducción
+<section id="lista-de-verificacion">
+<h2>Lista de verificación<a class="headerlink" href="#lista-de-verificacion" title="Permalink to this heading">#</a></h2>
+<p>La tabla resume el estado de cada ítem al cierre. Las corridas que se reportan son las de la secuencia v4. El congelamiento quedó verificado contra la etiqueta <code class="docutils literal notranslate"><span class="pre">e3-protocolo-v2</span></code>, y la reproducción
 independiente de las cifras publicadas está en <a class="reference internal" href="19_archivo_autoria.html#sec-anexo-reproduccion"><span class="std std-ref">Anexo A. Reproducción independiente</span></a>.</p>
 <table class="table" id="tab-reproducibilidad">
 <caption><span class="caption-number">Tabla 3 </span><span class="caption-text">Lista de verificación de reproducibilidad</span><a class="headerlink" href="#tab-reproducibilidad" title="Enlace permanente a esta tabla">#</a></caption>
@@ -410,8 +419,8 @@ independiente de las cifras publicadas está en <a class="reference internal" hr
 <td><p><code class="docutils literal notranslate"><span class="pre">experiments/protocolo.md</span></code>, §3</p></td>
 </tr>
 <tr class="row-odd"><td><p>Determinismo</p></td>
-<td><p>Pendiente: indicadores <code class="docutils literal notranslate"><span class="pre">torch.use_deterministic_algorithms</span></code> y de cuDNN usados por el arnés, y prueba de dos corridas con igual semilla</p></td>
-<td><p>Bloque A del plan</p></td>
+<td><p>No verificado: no se registraron los indicadores <code class="docutils literal notranslate"><span class="pre">torch.use_deterministic_algorithms</span></code> y de cuDNN del arnés ni se hizo la prueba de dos corridas con igual semilla. La reproducibilidad se apoya en checkpoints con SHA-256, no en reentrenar</p></td>
+<td><p><a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>Rangos de hiperparámetros</p></td>
 <td><p>Receta fija por red, sin búsqueda en los rivales (Adam, lr 1e-3, lote 2, hasta 30 épocas, paciencia 5); el original recibe lo mismo. Sensibilidad a <span class="math notranslate nohighlight">\(g_0\in\{2, 8\}\)</span> px, exploratoria</p></td>
@@ -434,15 +443,37 @@ independiente de las cifras publicadas está en <a class="reference internal" hr
 <td><p><code class="docutils literal notranslate"><span class="pre">experiments/procedencia.md</span></code>, <code class="docutils literal notranslate"><span class="pre">experiments/verificar_congelamiento.py</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Tiempo de cómputo</p></td>
-<td><p>Medido: 3,28 h de L4 por semilla de los rivales (E2). Estimado: unas 20 h de L4 para el E3 (semillas 6 a 10 de los rivales, dos brazos del original con 10 semillas, búsqueda)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">plan.md</span></code>, sección Cómputo</p></td>
+<td><p>Medido: 3,28 h de L4 por semilla de los rivales (E2) y 28,7 h en las 72 corridas del E3 con tiempo registrado (semillas 6 a 10 de los rivales, compactas a0498 y los dos brazos del original)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/avance_colab_corridas.csv</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Energía estimada</p></td>
-<td><p>Pendiente de cálculo final: energía <span class="math notranslate nohighlight">\(\approx\)</span> horas de GPU <span class="math notranslate nohighlight">\(\times\)</span> potencia máxima declarada del acelerador (L4: 72 W); es una cota superior, no una medición</p></td>
-<td><p>Este capítulo</p></td>
+<td><p>Cota superior de unos 2,1 kWh: 28,7 h de GPU por 72 W, la potencia máxima declarada de la L4. No es una medición y no cubre las corridas de la ablación, t4 y v3, que no tienen tiempo en ese registro</p></td>
+<td><p>Celda siguiente</p></td>
 </tr>
 </tbody>
 </table>
+<div class="cell tag_hide-input docutils container">
+<details class="hide above-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell source</span>
+<span class="expanded">Hide code cell source</span>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cota superior de energía: horas de GPU registradas por la potencia máxima de la L4 (72 W).</span>
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../data/avance_colab_corridas.csv&quot;</span><span class="p">)</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="s2">&quot;segundos&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="mi">3600</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="si">}</span><span class="s2"> corridas con tiempo registrado: </span><span class="si">{</span><span class="n">h</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> h de GPU; cota superior </span><span class="si">{</span><span class="n">h</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">72</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kWh&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>72 corridas con tiempo registrado: 28.7 h de GPU; cota superior 2.07 kWh
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="reproduccion-independiente">
 <h2>Reproducción independiente<a class="headerlink" href="#reproduccion-independiente" title="Permalink to this heading">#</a></h2>
@@ -457,15 +488,11 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 <span class="eqno">(7)<a class="headerlink" href="#equation-eq-discrepancia" title="Enlace permanente a esta ecuación">#</a></span>\[
 \Delta_{\max} = \max_{j,\,c}\ \bigl\lvert x^{\text{ajena}}_{j,c} - x^{\text{publicada}}_{j,c}\bigr\rvert
 \]</div>
-<div class="warning admonition">
-<p class="admonition-title">Pendiente</p>
-<ul class="simple">
-<li><p><strong>Reproducción independiente:</strong> no se ha hecho; la imagen de Docker no se ha construido (Docker no está verificado en
-esta máquina). Falta quién la ejecute, la fecha, el equipo y el <span class="math notranslate nohighlight">\(\Delta_{\max}\)</span> medido con <a class="reference internal" href="#equation-eq-discrepancia">(7)</a>.</p></li>
-<li><p><strong>Reproducción de las semillas 6 a 10 y del original:</strong> requiere GPU; las cifras del benchmark del E2 sí se
-regeneran desde <code class="docutils literal notranslate"><span class="pre">E3_E2_RESULTADOS</span></code> con <code class="docutils literal notranslate"><span class="pre">experiments/generar_tabla_maestra.py</span></code>.</p></li>
-</ul>
-</div>
+<p><strong>Estado.</strong> La reproducción por una persona ajena al diseño con el contenedor no se hizo, de modo que
+<span class="math notranslate nohighlight">\(\Delta_{\max}\)</span> no está medido. Lo que sí está hecho es la regeneración, sin GPU y desde sus fuentes, de las cifras
+publicadas (<a class="reference internal" href="19_archivo_autoria.html#sec-anexo-reproduccion"><span class="std std-ref">Anexo A. Reproducción independiente</span></a>), y la construcción del contenedor del tablero en su CI. Reentrenar las
+semillas 6 a 10 y el original requiere GPU; las cifras del benchmark del E2 se regeneran desde <code class="docutils literal notranslate"><span class="pre">E3_E2_RESULTADOS</span></code> con
+<code class="docutils literal notranslate"><span class="pre">experiments/generar_tabla_maestra.py</span></code>. La carencia se declara en <a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a>.</p>
 </section>
 </section>
 
@@ -506,7 +533,7 @@ regeneran desde <code class="docutils literal notranslate"><span class="pre">E3_
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">anterior</p>
-        <p class="prev-next-title">Conclusiones del estado verificado</p>
+        <p class="prev-next-title">Conclusiones</p>
       </div>
     </a>
     <a class="right-next"
@@ -538,7 +565,7 @@ regeneran desde <code class="docutils literal notranslate"><span class="pre">E3_
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entorno-de-esta-construccion">Entorno de esta construcción</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-operativo-vigente">Estado operativo vigente</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lista-recuperada-del-plan-inicial">Lista recuperada del plan inicial</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lista-de-verificacion">Lista de verificación</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduccion-independiente">Reproducción independiente</a></li>
 </ul>
   </nav></div>

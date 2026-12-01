@@ -12,6 +12,12 @@ kernelspec:
 (sec-compactas-integradas)=
 # Compactas seleccionadas e inferencia
 
+```{admonition} Anexo de historial
+:class: note
+Este capítulo registra la integración durante la campaña. Las cifras finales y su lectura están en {ref}`sec-test-original`, {ref}`sec-discusion` y {ref}`sec-conclusiones`.
+```
+
+
 FCN, U-Net y SegNet usan la arquitectura `a0498`: anchos (64, 64, 64), dropout
 en el bloque intermedio, según la regla de selección fijada en la búsqueda E2.
 Se recuperaron cinco semillas por familia y se verificaron los 15 checkpoints contra los hashes originales.
@@ -54,7 +60,7 @@ máscaras idénticas y diferencia de Dice cero. Este respaldo requiere PyTorch y
 en el dashboard ONNX ni constituye una prueba de despliegue en Render.
 La probabilidad no está calibrada y no se presenta como una garantía de seguridad portuaria.
 Los resultados históricos de test del E2 permanecen identificados como históricos: no se atribuyen
-a las nuevas arquitecturas a0498. El cierre de diez semillas de todos los rivales y la evaluación ampliada siguen pendientes. Las veinte corridas principales del original ya están integradas en {ref}`sec-avance-colab`.
+a las nuevas arquitecturas a0498. Las diez semillas de todos los rivales y del original se completaron y se evaluaron una sola vez en test ({ref}`sec-test-original`); las curvas están en {ref}`sec-avance-colab`.
 
 Reproducción: ejecutar el exportador con `--compactas`, `--modelos fcn unet segnet` y las rutas
 del E2, datos y pesos; después ejecutar `experiments/integrar_compactas_e3.py`.
@@ -62,22 +68,22 @@ El cuaderno `training/colab/Exportar_ONNX_E3_a0498_v2.ipynb` incluye la integrac
 
 ## Comparación visual sobre una imagen aleatoria de test
 
-Por solicitud del usuario, el tablero incorpora una demostración sobre el test existente del E2.
+El tablero incorpora una demostración sobre el test existente del E2.
 El botón selecciona uniformemente una imagen del manifiesto de test; al pedir otra excluye solo
 la imagen inmediatamente anterior. No se filtra por dificultad ni por el desempeño de las redes.
 La fotografía y la máscara real se muestran arriba; la referencia aparece a la izquierda y los
 otros modelos a la derecha. La referencia inicial es TransUNet, líder por media de validación del
-benchmark histórico E2, no un ganador declarado de la campaña E3 aún en ejecución.
+benchmark histórico E2, no un ganador declarado de la campaña E3.
 
 Las máscaras se precalculan con checkpoints elegidos por validación. Se registra modelo, semilla,
 arquitectura y SHA-256 de pesos, imágenes y máscaras. Los Dice e IoU visibles son por imagen a
 256 × 256, excluyendo el relleno; no son medias de semillas ni pruebas de superioridad.
 Las compactas a0498 se identifican por separado de las demás redes históricas. Un modelo sin
-predicción verificada muestra su estado pendiente, nunca una máscara de otro modelo.
+predicción verificada no se muestra; nunca se sustituye por la máscara de otro modelo.
 
 Esta demostración supone inspección del test y se registra como exploración visual, no como
 una nueva evaluación confirmatoria. No se usan sus resultados para cambiar recetas o seleccionar
-semillas. El cierre metodológico deberá declarar esta exposición al test y la evaluación ampliada pendiente.
+semillas. La exposición al test queda declarada en {ref}`sec-limitaciones`.
 
 El paquete de fotografías y máscaras se conecta localmente con `E3_TEST_E2` y `E3_TEST_RAIZ`;
 `ABRIR_DASHBOARD.cmd` configura las rutas de este PC. Las imágenes no se incorporan al repositorio

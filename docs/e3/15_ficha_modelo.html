@@ -65,7 +65,7 @@ const thebe_selector_output = ".output, .cell_output"
     <script>DOCUMENTATION_OPTIONS.pagename = '15_ficha_modelo';</script>
     <link rel="index" title="Índice" href="genindex.html" />
     <link rel="search" title="Búsqueda" href="search.html" />
-    <link rel="next" title="Compactas seleccionadas e inferencia" href="16_compactas_integradas.html" />
+    <link rel="next" title="Archivo, autoría y anexos" href="19_archivo_autoria.html" />
     <link rel="prev" title="Lista de verificación de reproducibilidad" href="14_reproducibilidad.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="es"/>
@@ -151,7 +151,8 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -159,19 +160,27 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Ficha del modelo</a></li>
-<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -343,8 +352,8 @@ document.write(`
 <span id="sec-ficha"></span><h1>Ficha del modelo<a class="headerlink" href="#ficha-del-modelo" title="Permalink to this heading">#</a></h1>
 <p>La ficha del modelo vive en <code class="docutils literal notranslate"><span class="pre">MODEL_CARD.md</span></code> en la raíz de <code class="docutils literal notranslate"><span class="pre">e3/</span></code> y se incluye aquí sin duplicarla.</p>
 <blockquote>
-<div><p><strong>Trazabilidad.</strong> Ficha revisada el 2026-11-27; configuración original recuperada del 2026-11-23. Fuentes: <code class="docutils literal notranslate"><span class="pre">experiments/protocolo.md</span></code>, <code class="docutils literal notranslate"><span class="pre">experiments/estandar.md</span></code>,
-<code class="docutils literal notranslate"><span class="pre">MODELO_ORIGINAL_ESTADO.md</span></code> y <code class="docutils literal notranslate"><span class="pre">data/DATA_STATEMENT.md</span></code>. Se recibieron diez semillas por brazo: Dice medio de validación 0,7862 para UNet-AT y 0,8077 para la base. La evaluación final de test está pendiente.</p>
+<div><p><strong>Trazabilidad.</strong> Ficha revisada el 2026-11-30; configuración original recuperada del 2026-11-23. Fuentes: <code class="docutils literal notranslate"><span class="pre">experiments/protocolo.md</span></code>, <code class="docutils literal notranslate"><span class="pre">experiments/estandar.md</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MODELO_ORIGINAL_ESTADO.md</span></code> y <code class="docutils literal notranslate"><span class="pre">data/DATA_STATEMENT.md</span></code>. Diez semillas por brazo: Dice medio de validación 0,7862 para UNet-AT y 0,8077 para la base; test evaluado una sola vez: 0,8020 frente a 0,8232 (hipótesis refutada).</p>
 </div></blockquote>
 <section id="detalles-del-modelo">
 <h2>Detalles del modelo<a class="headerlink" href="#detalles-del-modelo" title="Permalink to this heading">#</a></h2>
@@ -387,15 +396,15 @@ por grupos de similitud perceptual (semilla 20261106); 234 imágenes excluidas. 
 <ul class="simple">
 <li><p><strong>Primaria:</strong> Dice por grupo en test (media por grupo y luego sobre 10 semillas).</p></li>
 <li><p><strong>Secundarias:</strong> IoU y HD95 por grupo; Dice por tercil de área; brecha entre el tercil chico y el resto.</p></li>
-<li><p><strong>Cifras del original:</strong> diez semillas por brazo verificadas en <code class="docutils literal notranslate"><span class="pre">data/avance_colab.json</span></code>. Mejor Dice de validación: UNet-AT 0,7862 ± 0,0192 y base 0,8077 ± 0,0109. Pareado por semilla, UNet-AT − base = −0,0215 (IC 95 % bootstrap de −0,036 a −0,010; Wilcoxon exacto p = 0,002; la base gana en las 10 semillas). Son resultados de validación con selección de época: en validación el mecanismo no mejora a su base. El test, que decide H1a y H1b, no se ha evaluado; la tabla de test de los rivales sigue siendo histórica.</p></li>
-<li><p><strong>Adecuación:</strong> debe superar a la máscara vacía y a la mayoritaria (pendiente de medir).</p></li>
+<li><p><strong>Cifras del original:</strong> diez semillas por brazo verificadas en <code class="docutils literal notranslate"><span class="pre">data/avance_colab.json</span></code>. Mejor Dice de validación: UNet-AT 0,7862 ± 0,0192 y base 0,8077 ± 0,0109. Pareado por semilla, UNet-AT − base = −0,0215 (IC 95 % bootstrap de −0,036 a −0,010; Wilcoxon exacto p = 0,002; la base gana en las 10 semillas). Son resultados de validación con selección de época: en validación el mecanismo no mejora a su base. En la evaluación única de test, UNet-AT obtiene 0,8020 frente a 0,8232 de la base: H1a y H1b quedan refutadas y no supera a ninguno de los diez rivales, también evaluados una vez (cap. de test del libro).</p></li>
+<li><p><strong>Adecuación:</strong> la máscara vacía, que es también la mayoritaria (el fondo cubre en promedio el 96 % de cada imagen), tiene Dice 0 en las 218 imágenes de test, porque ninguna máscara está vacía; UNet-AT (0,8020) las supera. Comprobación sin modelos: <code class="docutils literal notranslate"><span class="pre">experiments/adecuacion_trivial.py</span></code>.</p></li>
 </ul>
 </section>
 <section id="limitaciones">
 <h2>Limitaciones<a class="headerlink" href="#limitaciones" title="Permalink to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Un solo conjunto de datos; sin conjuntos adicionales ni cambio de distribución.</p></li>
-<li><p>La potencia recuperada corresponde a una referencia anterior: debe revisarse para la campaña actual. Diez semillas no garantizan el nivel exigido.</p></li>
+<li><p>Potencia: con diez semillas no se alcanza 0,90 en la mayoría de los contrastes contra los rivales (<code class="docutils literal notranslate"><span class="pre">experiments/potencia_e3.json</span></code>: 9 de 10 con la varianza de validación, 7 de 10 con la de test).</p></li>
 <li><p>Objetos pequeños: diferencias puntuales en las diez redes; los intervalos de la brecha entre tercil grande y pequeño excluyen cero en cinco redes.</p></li>
 <li><p>El teorema de inversión exacta vale para polígonos convexos con supuestos S1 y S2; en píxeles, la inversa es única
 solo hasta ±1 px.</p></li>
@@ -419,7 +428,7 @@ el libro (capítulo de lista de verificación de reproducibilidad). Reproducció
 </section>
 <section id="integracion-local-al-27-de-noviembre">
 <h2>Integración local al 27 de noviembre<a class="headerlink" href="#integracion-local-al-27-de-noviembre" title="Permalink to this heading">#</a></h2>
-<p>FCN y U-Net a0498 admiten inferencia ONNX; SegNet conserva un respaldo TorchScript verificado. El comparador de test utiliza predicciones precalculadas de nueve redes sobre 218 imágenes, con arquitectura, semilla e integridad registradas. El original se incorpora con la semilla 11 seleccionada por validación y posproceso C2 completo; VM-UNet sigue pendiente. Esta exploración implica exposición al test y no sustituye la evaluación final del original. La ficha accesible desde el tablero está en <code class="docutils literal notranslate"><span class="pre">assets/ficha_modelo.html</span></code>. Despliegue público: <a class="reference external" href="https://hazmat13-e3.onrender.com">https://hazmat13-e3.onrender.com</a>, con prueba de humo de 10 de 10 (anexo B del libro).</p>
+<p>FCN y U-Net a0498 admiten inferencia ONNX; SegNet conserva un respaldo TorchScript verificado. El comparador de test utiliza predicciones precalculadas de nueve redes sobre 218 imágenes, con arquitectura, semilla e integridad registradas. El original se incorpora con la semilla 11 (mediana inferior de validación) y posproceso C2 completo, también en la predicción en vivo (ONNX). VM-UNet no está en el comparador. El comparador es inspección visual posterior a la evaluación única y no se usó para seleccionar nada. La ficha accesible desde el tablero está en <code class="docutils literal notranslate"><span class="pre">assets/ficha_modelo.html</span></code>. Despliegue público: <a class="reference external" href="https://hazmat13-e3.onrender.com">https://hazmat13-e3.onrender.com</a>, con prueba de humo de 10 de 10 (anexo B del libro).</p>
 </section>
 </section>
 
@@ -464,11 +473,11 @@ el libro (capítulo de lista de verificación de reproducibilidad). Reproducció
       </div>
     </a>
     <a class="right-next"
-       href="16_compactas_integradas.html"
+       href="19_archivo_autoria.html"
        title="siguiente página">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">siguiente</p>
-        <p class="prev-next-title">Compactas seleccionadas e inferencia</p>
+        <p class="prev-next-title">Archivo, autoría y anexos</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
