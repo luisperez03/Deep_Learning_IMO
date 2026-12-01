@@ -12,13 +12,12 @@ kernelspec:
 (sec-diseno)=
 # Diseño experimental: protocolo y potencia
 
-El protocolo recuperado se incluye tal como está en `experiments/protocolo.md`. La etiqueta
-`e3-protocolo` no está verificada localmente. Su inclusión conserva el antecedente, no certifica
-que las condiciones de congelamiento se hayan cumplido. La ejecución vigente utiliza la secuencia v4.
-La potencia proviene de `experiments/potencia_e3.py` y `experiments/potencia_e3.json`: usa la U-Net
-histórica como referencia y no estima todavía la potencia del original ni de las compactas a0498.
-Antes del cierre deben reconciliarse recetas, política de entrenamiento final, familia de contrastes
-y unidad de análisis; no se reemplaza esa revisión con el número de corridas completadas.
+El protocolo se incluye tal como se congeló en `experiments/protocolo.md`, con la etiqueta `e3-protocolo-v2`
+(2026-11-24, antes de las corridas); `experiments/verificar_congelamiento.py` comprueba en CI que no cambió. Las
+corridas que se reportan son las de la secuencia v4. La única enmienda posterior es la variante v3, declarada el
+2026-11-29 como exploratoria (`experiments/protocolo_v3.md`). La potencia proviene de `experiments/potencia_e3.py` y
+`experiments/potencia_e3.json`, con la U-Net histórica como referencia: con la varianza de validación, 9 de los 10
+contrastes necesitan más de 10 semillas para una potencia de 0,90 (7 de 10 con la varianza de test).
 
 ```{include} ../experiments/protocolo.md
 :start-line: 10

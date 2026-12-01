@@ -1,12 +1,13 @@
 
+
 <!DOCTYPE html>
 
 
-<html lang="es" data-content_root="./" >
+<html lang="es" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
     <title>Robustez, eficiencia y calidad (Cuadro 5) &#8212; Entregable 3: UNet-AT y benchmark de segmentación de rótulos HAZMAT</title>
   
@@ -14,87 +15,86 @@
   
   <script data-cfasync="false">
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link href="_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
 
-    <script src="_static/documentation_options.js?v=78d55cf8"></script>
-    <script src="_static/doctools.js?v=9a2dae69"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
-    <script>let toggleHintShow = 'Haz clic para mostrar';</script>
-    <script>let toggleHintHide = 'Haz clic para ocultar';</script>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js?v=b8b12719"></script>
-    <script src="_static/translations.js?v=d190bf04"></script>
+    <script src="_static/togglebutton.js"></script>
+    <script src="_static/translations.js"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
     <script>window.MathJax = {"tex": {"tags": "ams"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '09_robustez';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Índice" href="genindex.html" />
     <link rel="search" title="Búsqueda" href="search.html" />
     <link rel="next" title="Exportación y tablero de comparación" href="10_exportacion_dashboard.html" />
     <link rel="prev" title="Ablación" href="08_ablacion.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="es"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="_static/searchtools.js"></script>
-    <script src="_static/language_data.js"></script>
-    <script src="searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
   
   
-  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
 
   
-  <div id="pst-scroll-pixel-helper"></div>
   
-  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
-    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="search.html"
       method="get">
@@ -102,6 +102,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -109,65 +110,16 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
-
-  <div class="pst-async-banner-revealer d-none">
-  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
-</div>
-
-  
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navegación del sitio">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Búsqueda</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
+</form></div>
   </div>
   
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
   
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Búsqueda</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-</div>
-
-    </header>
-  
-
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
       
-      
-      
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -180,9 +132,6 @@
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
         <div class="sidebar-primary-item">
-
-  
-    
   
 
 <a class="navbar-brand logo" href="intro.html">
@@ -191,18 +140,10 @@
   
   
   
-  
     <p class="title logo__title">Entregable 3: UNet-AT y benchmark de segmentación de rótulos HAZMAT</p>
   
 </a></div>
-        <div class="sidebar-primary-item">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Búsqueda</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
-        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
@@ -212,7 +153,8 @@
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -220,16 +162,27 @@
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1"><a class="reference internal" href="12_limitaciones.html">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17_estado_cierre.html">Integración y cierre del entregable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -239,19 +192,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
       
-      <main id="main-content" class="bd-main" role="main">
+      <main id="main-content" class="bd-main">
         
         
 
@@ -260,14 +208,14 @@
           <div class="bd-content">
             <div class="bd-article-container">
               
-              <div class="bd-header-article d-print-none">
+              <div class="bd-header-article">
 <div class="header-article-items header-article__inner">
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</button></div>
+</label></div>
       
     </div>
   
@@ -329,7 +277,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Modo de pantalla completa"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -342,17 +290,23 @@
 </button>
 
 
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
+  </button>
+`);
+</script>
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Tema" data-bs-title="Tema"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Claro"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Oscuro"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="Sistema"></i>
-</button>
-
-
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+`);
+</script>
 
 </div></div>
       
@@ -376,13 +330,14 @@
               
                 
 <div id="searchbox"></div>
-                <article class="bd-article">
+                <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="robustez-eficiencia-y-calidad-cuadro-5">
-<span id="sec-robustez"></span><h1>Robustez, eficiencia y calidad (Cuadro 5)<a class="headerlink" href="#robustez-eficiencia-y-calidad-cuadro-5" title="Link to this heading">#</a></h1>
-<p>Estudios declarados en <code class="docutils literal notranslate"><span class="pre">experiments/protocolo.md</span></code>, §10, y su estado.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="tab-cuadro5">
-<caption><span class="caption-number">Tabla 3 </span><span class="caption-text">Cuadro 5: estudios de robustez y su estado</span><a class="headerlink" href="#tab-cuadro5" title="Link to this table">#</a></caption>
+<span id="sec-robustez"></span><h1>Robustez, eficiencia y calidad (Cuadro 5)<a class="headerlink" href="#robustez-eficiencia-y-calidad-cuadro-5" title="Permalink to this heading">#</a></h1>
+<p>Estudios declarados en <code class="docutils literal notranslate"><span class="pre">experiments/protocolo.md</span></code>, §10, y su estado al cierre. Los no realizados se declaran en
+<a class="reference internal" href="12_limitaciones.html#sec-limitaciones"><span class="std std-ref">Limitaciones</span></a>; ninguno se sustituyó por una medición sobre test.</p>
+<table class="table" id="tab-cuadro5">
+<caption><span class="caption-number">Tabla 2 </span><span class="caption-text">Cuadro 5: estudios de robustez y su estado al cierre</span><a class="headerlink" href="#tab-cuadro5" title="Enlace permanente a esta tabla">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Estudio</p></th>
 <th class="head"><p>Qué se hace</p></th>
@@ -392,55 +347,56 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Estabilidad por semilla</p></td>
-<td><p>Cajas, IC, coeficiente de variación y Kruskal-Wallis entre semillas</p></td>
-<td><p>Parcial: DE entre semillas de los rivales en <code class="docutils literal notranslate"><span class="pre">data/tabla_maestra.csv</span></code></p></td>
-<td><p>Pendiente: script sobre el Dice por imagen de las 10 semillas</p></td>
+<td><p>Dispersión entre semillas e intervalos de confianza</p></td>
+<td><p>Parcial: DE e IC por semilla del original, su base y los rivales; sin Kruskal-Wallis entre semillas</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/avance_colab.json</span></code>, <code class="docutils literal notranslate"><span class="pre">data/tabla_maestra.csv</span></code>, <a class="reference internal" href="18_avance_colab.html#sec-avance-colab"><span class="std std-ref">Resultados recibidos de Colab</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Perturbaciones</p></td>
 <td><p>Ruido, desenfoque, brillo y oclusión en 3 niveles, por inferencia</p></td>
-<td><p>Pendiente</p></td>
-<td><p>Pendiente: requiere checkpoints</p></td>
+<td><p>No realizado</p></td>
+<td><p>—</p></td>
 </tr>
 <tr class="row-even"><td><p>Eficiencia y Pareto</p></td>
 <td><p>Parámetros, FLOPs, latencia en CPU y GPU, memoria pico, horas de entrenamiento</p></td>
-<td><p>Rivales medidos en el E2 (tabla maestra); original pendiente</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">data/tabla_maestra.csv</span></code></p></td>
+<td><p>Parcial: rivales medidos en el E2; del original, parámetros (17 más que la U-Net compacta), tamaño ONNX (0,48 MB)
+y latencia en CPU (mediana 0,64 s por imagen con el posproceso C2); sin FLOPs ni memoria pico</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/tabla_maestra.csv</span></code>, <a class="reference internal" href="10_exportacion_dashboard.html#sec-exportacion"><span class="std std-ref">Exportación y tablero de comparación</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Calibración</p></td>
 <td><p>ECE, Brier, pendiente e intercepto, antes y después de temperature scaling</p></td>
-<td><p>Pendiente en todas las filas (columna <code class="docutils literal notranslate"><span class="pre">calibracion_ece</span></code>)</p></td>
-<td><p>Pendiente: no se midió en el E2</p></td>
+<td><p>No realizado (tampoco en el E2)</p></td>
+<td><p>—</p></td>
 </tr>
 <tr class="row-even"><td><p>Sensibilidad a <span class="math notranslate nohighlight">\(g_0\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(g_0\in\{2, 8\}\)</span> px, 3 semillas, en validación, exploratorio</p></td>
-<td><p>Pendiente</p></td>
-<td><p>Pendiente</p></td>
+<td><p>No realizado</p></td>
+<td><p>—</p></td>
 </tr>
 <tr class="row-odd"><td><p>Curva de aprendizaje</p></td>
 <td><p>Original y su base, 25 % y 50 % de los grupos, 3 semillas</p></td>
-<td><p>Pendiente</p></td>
-<td><p>Pendiente</p></td>
+<td><p>No realizado</p></td>
+<td><p>—</p></td>
 </tr>
 <tr class="row-even"><td><p>Cambio de distribución</p></td>
 <td><p>Sin conjunto externo</p></td>
-<td><p>No se hace (declarado)</p></td>
+<td><p>No se hace (declarado en el protocolo)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">experiments/estandar.md</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Análisis de errores</p></td>
 <td><p>Por área de la región y número de rótulos</p></td>
-<td><p>Parcial: <code class="docutils literal notranslate"><span class="pre">data/dice_por_area.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">data/limitacion_area.csv</span></code> (E2)</p></td>
-<td><p>Pendiente para el original</p></td>
+<td><p>Hecho por área: tercil de rótulos pequeños en test para el original, v3 y los rivales; sin desglose por número de
+rótulos</p></td>
+<td><p><a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>, <code class="docutils literal notranslate"><span class="pre">data/dice_por_area.csv</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Interpretabilidad</p></td>
 <td><p>Grad-CAM y prueba de borrado, original frente al mejor rival</p></td>
-<td><p>Pendiente</p></td>
-<td><p>Pendiente</p></td>
+<td><p>No realizado</p></td>
+<td><p>—</p></td>
 </tr>
 </tbody>
 </table>
-</div>
-<p>El original no entrega probabilidad por píxel de la región completa (<span class="math notranslate nohighlight">\(P\)</span> es del núcleo): se reportará la calibración
-de <span class="math notranslate nohighlight">\(P\)</span> frente al núcleo y se declara la limitación. La energía solo se estima (horas por potencia máxima del
+<p>El original no entrega probabilidad por píxel de la región completa (<span class="math notranslate nohighlight">\(P\)</span> es del núcleo), de modo que una calibración
+comparable con los rivales no es directa; no se midió. La energía solo se estima (horas por potencia máxima del
 acelerador; <a class="reference internal" href="14_reproducibilidad.html#sec-reproducibilidad"><span class="std std-ref">Lista de verificación de reproducibilidad</span></a>).</p>
 </section>
 
@@ -469,10 +425,11 @@ acelerador; <a class="reference internal" href="14_reproducibilidad.html#sec-rep
 
               
               
-              
-              
-                <footer class="prev-next-footer d-print-none">
+                <footer class="bd-footer-article">
                   
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
 <div class="prev-next-area">
     <a class="left-prev"
        href="08_ablacion.html"
@@ -492,7 +449,10 @@ acelerador; <a class="reference internal" href="14_reproducibilidad.html#sec-rep
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
+</div></div>
+  
 </div>
+
                 </footer>
               
             </div>
@@ -508,14 +468,13 @@ acelerador; <a class="reference internal" href="14_reproducibilidad.html#sec-rep
   <div class="footer-item">
     
 <p class="component-author">
-Por Autores: por completar
+Por Daniel Carbonó y Luis Pérez
 </p>
 
   </div>
   
   <div class="footer-item">
     
-
   </div>
   
   <div class="footer-item">
@@ -535,8 +494,8 @@ Por Autores: por completar
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
 
   <footer class="bd-footer">
   </footer>

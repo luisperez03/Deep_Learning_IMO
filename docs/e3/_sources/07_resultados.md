@@ -12,11 +12,11 @@ kernelspec:
 (sec-resultados)=
 # Resultados
 
-```{admonition} Actualización: paquete de Colab recibido
+```{admonition} Síntesis
 :class: note
-Se integraron 20 corridas del original y 9 de SegFormer, verificadas contra sus checkpoints.
-Las tablas, curvas y la lectura de estos resultados están en {ref}`sec-avance-colab`.
-Las menciones a evaluación pendiente se refieren al cierre final, no a la ausencia de entrenamiento.
+La campaña quedó completa: 120 de 120 corridas verificadas en validación ({ref}`sec-avance-colab`). El original se
+evaluó una sola vez en test: la hipótesis queda refutada y la ablación muestra que C2 aporta y C1 resta
+({ref}`sec-test-original`). Contra los diez rivales, también evaluados una sola vez en test, UNet-AT no supera a ninguno y cinco son significativamente mejores.
 ```
 
 
@@ -42,7 +42,7 @@ tabla.columns = ["Modelo", "Dice test", "DE entre semillas", "IC95 inf", "IC95 s
                  "Parámetros", "GFLOPs", "Estado"]
 display(tabla.style.format({"Dice test": "{:.4f}", "DE entre semillas": "{:.4f}", "IC95 inf": "{:.4f}",
                             "IC95 sup": "{:.4f}", "IoU test": "{:.4f}", "Parámetros": "{:,.0f}",
-                            "GFLOPs": "{:.2f}"}, na_rep="pendiente").hide(axis="index"))
+                            "GFLOPs": "{:.2f}"}, na_rep="no medido").hide(axis="index"))
 ```
 
 ```{code-cell} python3
@@ -74,54 +74,47 @@ sus corridas.
 
 ## Modelo original frente a los diez rivales
 
-```{admonition} Pendiente
-:class: warning
-La secuencia vigente es `training/colab/secuencia_v4/`, ejecutable con el lanzador único sin cambiar de máquina. Se preparan 20 corridas del original y 100 de rivales: 45 históricas reutilizables y 55 nuevas. `experiments/auditar_campana.py` comprueba la campaña y `experiments/evaluar_campana.py` prepara la evaluación de validación. El cierre estadístico de test sigue pendiente; no se sustituyen sus resultados por los del E2.
+La familia confirmatoria (protocolo, §5) se evaluó una sola vez en test, sobre las cien corridas de los rivales
+(evaluadas en Colab con el arnés de la campaña, que verifica el SHA-256 de cada checkpoint) y las veinte del original
+({ref}`sec-test-original`). Cada contraste es pareado por grupo: la diferencia $d_j$ es el Dice por grupo de UNet-AT
+menos el del rival, con las tres pruebas del protocolo (Wilcoxon de rangos con signo, bootstrap pareado por grupos con
+10.000 réplicas y semilla 20261130, y t pareado) y Holm con m = 10 sobre cada una. El detalle de las tres pruebas, con
+los p crudos y ajustados, Shapiro-Wilk y la diferencia mínima detectable, está en
+`test_final/resultados_test/resultados_test.md`, generado por `experiments/analizar_test_e3.py`.
+
+```{code-cell} python3
+:tags: [hide-input]
+import json
+from pathlib import Path
+import pandas as pd
+t = json.loads(Path('../data/test_original.json').read_text(encoding='utf-8'))
+v1 = next(m for m in t['modelos'] if m['clave'] == 'v1_dbnet_at:dbnet_at')
+
+def lectura(c):
+    if c['supera']:
+        return 'UNet-AT lo supera'
+    if c['p_max_holm'] < 0.05 and c['ic95'][1] < 0:
+        return 'el rival es mejor'
+    return 'sin diferencia decisiva'
+
+filas = [{'Rival': r['nombre'], 'Dice por grupo': round(r['dice'], 4), 'Tercil chico': round(r['dice_chico'], 4),
+          'd (v1 − rival)': round(r['v1']['media_d'], 4),
+          'IC 95 %': f"[{r['v1']['ic95'][0]:.4f}, {r['v1']['ic95'][1]:.4f}]",
+          'p máx. (Holm)': round(r['v1']['p_max_holm'], 4), 'δ de Cliff': round(r['v1']['cliff'], 3),
+          'Conclusión': lectura(r['v1'])} for r in sorted(t['rivales'], key=lambda r: -r['dice'])]
+print(f"UNet-AT v1: Dice por grupo {v1['dice']:.4f}; tercil chico {v1['dice_chico']:.4f}")
+display(pd.DataFrame(filas).style.hide(axis='index'))
+print('R3 (supera a los diez):', 'cumple' if t['R3_supera_a_los_10'] else 'no cumple')
 ```
 
-La tabla siguiente fija el formato de la comparación; sus celdas se llenan desde ese script.
+UNet-AT no supera a ningún rival. Cinco rivales son significativamente mejores, con diferencias de 0,03 a 0,075 de
+Dice por grupo, y frente a los otros cinco no hay diferencia que cumpla el criterio. El resultado es coherente con la
+hipótesis refutada: el original rinde por debajo de su propia base, y la base queda en la mitad baja del grupo.
+Cambiar de métrica después de ver el resultado no cambiaría el veredicto, que el protocolo fija en el Dice por grupo;
+como descripción, con IoU el original queda penúltimo y con HD95 octavo de trece.
 
-```{list-table} Pruebas de hipótesis de UNet-AT frente a cada rival (formato; datos pendientes)
-:header-rows: 1
-:name: tab-pruebas
-
-* - Prueba
-  - H0
-  - Supuestos verificados
-  - Estadístico
-  - p crudo
-  - p ajustado (Holm, m = 10)
-  - Tamaño del efecto
-  - IC 95 %
-  - Conclusión
-* - Wilcoxon de rangos con signo, pareado por grupo
-  - Mediana de $d_j$ igual a 0
-  - Pares independientes entre grupos; simetría de $d_j$ (gráfico)
-  - Pendiente
-  - Pendiente
-  - Pendiente
-  - $\delta$ de Cliff
-  - Bootstrap por grupos
-  - Pendiente
-* - Bootstrap pareado por grupos (10.000 réplicas)
-  - Media de $d_j$ igual a 0
-  - Grupos intercambiables
-  - Pendiente
-  - Pendiente
-  - Pendiente
-  - Diferencia media
-  - Percentil
-  - Pendiente
-* - t pareado por grupo
-  - Media de $d_j$ igual a 0
-  - Normalidad de $d_j$ (Shapiro-Wilk, reportado)
-  - Pendiente
-  - Pendiente
-  - Pendiente
-  - $d$ de Cohen pareado
-  - t
-  - Pendiente
-```
+**Supuestos.** Los grupos son la unidad independiente; los pares se forman por grupo, no por imagen. El t pareado
+supone normalidad de $d_j$ y se reporta Shapiro-Wilk; por eso el veredicto exige que las tres pruebas coincidan.
 
 **Condición de superioridad** (protocolo, §5): el mayor de los tres p ajustados es menor que 0,05, la diferencia media
 es al menos 0,02, $\lvert\delta\rvert\ge 0{,}147$ y el límite inferior del IC 95 % es mayor que 0 {cite:p}`holm1979`
@@ -129,6 +122,16 @@ es al menos 0,02, $\lvert\delta\rvert\ge 0{,}147$ y el límite inferior del IC 9
 
 ## Complementos que no deciden
 
-Friedman con Iman-Davenport, Nemenyi y diagrama de diferencia crítica {cite:p}`demsar2006`, modelo de efectos mixtos y
-probabilidad de superioridad: pendientes del mismo script. El valor de la diferencia crítica de Nemenyi del
-benchmark del E2 está en `data/tabla_maestra_meta.json`.
+```{code-cell} python3
+:tags: [hide-input]
+f = t['friedman']
+nombres = {r['clave']: r['nombre'] for r in t['rivales']} | {'v1_dbnet_at:dbnet_at': 'UNet-AT v1'}
+print(f"Friedman: χ² = {f['chi2']:.1f}; Iman-Davenport F = {f['iman_davenport_F']:.1f}; p = {f['p']:.2g}; "
+      f"diferencia crítica de Nemenyi = {f['nemenyi_cd']:.3f}")
+display(pd.DataFrame([{'Modelo': nombres[k], 'Rango medio (1 = mejor)': round(v, 2)}
+                      for k, v in sorted(f['rango_medio'].items(), key=lambda x: x[1])]).style.hide(axis='index'))
+```
+
+Friedman con la corrección de Iman-Davenport rechaza que los once modelos rindan igual {cite:p}`demsar2006`. UNet-AT
+tiene el peor rango medio; la diferencia con la U-Net compacta, la mejor, supera con holgura la diferencia crítica de
+Nemenyi. Es una descripción del conjunto y no reemplaza a la familia confirmatoria.

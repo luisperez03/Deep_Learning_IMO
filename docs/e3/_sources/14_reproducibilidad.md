@@ -37,11 +37,12 @@ La secuencia v4 y el lanzador único conservan checkpoints por época y permiten
 
 La campaña prevista comprende 120 corridas: 20 del original y 100 de rivales. Las 55 nuevas de rivales completan las compactas y corrigen SegFormer; no basta añadir cinco semillas indiscriminadamente a cada resultado histórico. La auditoría y las predicciones de validación son etapas separadas. Los tiempos finales, aceleradores realmente asignados y resultados deben leerse de sus registros, sin asumir que todas las sesiones usarán L4.
 
-El libro usa resultados livianos y no entrena modelos al compilar. La demostración de test contiene 2.180 máscaras verificadas de diez redes; su inventario está en `data/demo_test_verificacion.json`. Las fotografías permanecen en el paquete local. La aplicación utiliza `http://[::1]:8051/modelos` en este equipo.
+El libro usa resultados livianos y no entrena modelos al compilar. La demostración de test contiene 2.180 máscaras verificadas de diez redes; su inventario está en `data/demo_test_verificacion.json`. Las 218 fotografías de test viajan con el tablero publicado, con la licencia MIT de HAZMAT-13.
 
-## Lista recuperada del plan inicial
+## Lista de verificación
 
-La tabla siguiente conserva el plan inicial como antecedente. Sus recetas uniformes, estimaciones de cómputo, hardware previsto y estados pendientes no sustituyen la secuencia v4 ni un registro de ejecución. El tag de congelamiento y la reproducción independiente todavía deben verificarse.
+La tabla resume el estado de cada ítem al cierre. Las corridas que se reportan son las de la secuencia v4. El congelamiento quedó verificado contra la etiqueta `e3-protocolo-v2`, y la reproducción
+independiente de las cifras publicadas está en {ref}`sec-anexo-reproduccion`.
 
 
 ```{list-table} Lista de verificación de reproducibilidad
@@ -61,8 +62,8 @@ La tabla siguiente conserva el plan inicial como antecedente. Sus recetas unifor
   - 11, 23, 37, 53, 71, 89, 97, 101, 103, 107; reserva 127, 131, 137, 139, 149
   - `experiments/protocolo.md`, §3
 * - Determinismo
-  - Pendiente: indicadores `torch.use_deterministic_algorithms` y de cuDNN usados por el arnés, y prueba de dos corridas con igual semilla
-  - Bloque A del plan
+  - No verificado: no se registraron los indicadores `torch.use_deterministic_algorithms` y de cuDNN del arnés ni se hizo la prueba de dos corridas con igual semilla. La reproducibilidad se apoya en checkpoints con SHA-256, no en reentrenar
+  - {ref}`sec-limitaciones`
 * - Rangos de hiperparámetros
   - Receta fija por red, sin búsqueda en los rivales (Adam, lr 1e-3, lote 2, hasta 30 épocas, paciencia 5); el original recibe lo mismo. Sensibilidad a $g_0\in\{2, 8\}$ px, exploratoria
   - `experiments/protocolo.md`, §2 y §10
@@ -73,17 +74,26 @@ La tabla siguiente conserva el plan inicial como antecedente. Sus recetas unifor
   - DE entre semillas e IC 95 % por grupos en la tabla principal
   - {ref}`sec-resultados`
 * - Datos
-  - HAZMAT-13: enlace y huellas en la declaración de datos; no se redistribuyen imágenes
+  - HAZMAT-13 (MIT, MRL 2021): enlace, licencia, cita y huellas en la declaración de datos; las 218 fotografías de test se redistribuyen en el tablero con su licencia
   - `data/DATA_STATEMENT.md`
 * - Código
-  - Pendiente: URL del repositorio y etiqueta `e3-protocolo` (sin commit ni push hasta el visto bueno del equipo). SHA-256 de los módulos del original
-  - `experiments/procedencia.md`
+  - <https://github.com/luisperez03/Deep_Learning_IMO>, licencia MIT. Protocolo congelado con la etiqueta `e3-protocolo-v2` (2026-11-24, antes de las corridas); `experiments/verificar_congelamiento.py` comprueba en CI que protocolo, estándar, procedencia y bitácora no cambiaron. Reproducción independiente en {ref}`sec-anexo-reproduccion`
+  - `experiments/procedencia.md`, `experiments/verificar_congelamiento.py`
 * - Tiempo de cómputo
-  - Medido: 3,28 h de L4 por semilla de los rivales (E2). Estimado: unas 20 h de L4 para el E3 (semillas 6 a 10 de los rivales, dos brazos del original con 10 semillas, búsqueda)
-  - `plan.md`, sección Cómputo
+  - Medido: 3,28 h de L4 por semilla de los rivales (E2) y 28,7 h en las 72 corridas del E3 con tiempo registrado (semillas 6 a 10 de los rivales, compactas a0498 y los dos brazos del original)
+  - `data/avance_colab_corridas.csv`
 * - Energía estimada
-  - Pendiente de cálculo final: energía $\approx$ horas de GPU $\times$ potencia máxima declarada del acelerador (L4: 72 W); es una cota superior, no una medición
-  - Este capítulo
+  - Cota superior de unos 2,1 kWh: 28,7 h de GPU por 72 W, la potencia máxima declarada de la L4. No es una medición y no cubre las corridas de la ablación, t4 y v3, que no tienen tiempo en ese registro
+  - Celda siguiente
+```
+
+```{code-cell} python3
+:tags: [hide-input]
+# Cota superior de energía: horas de GPU registradas por la potencia máxima de la L4 (72 W).
+import pandas as pd
+c = pd.read_csv("../data/avance_colab_corridas.csv")
+h = c["segundos"].sum() / 3600
+print(f"{len(c)} corridas con tiempo registrado: {h:.1f} h de GPU; cota superior {h * 72 / 1000:.2f} kWh")
 ```
 
 ## Reproducción independiente
@@ -102,10 +112,8 @@ $$
 \Delta_{\max} = \max_{j,\,c}\ \bigl\lvert x^{\text{ajena}}_{j,c} - x^{\text{publicada}}_{j,c}\bigr\rvert
 $$ (eq-discrepancia)
 
-```{admonition} Pendiente
-:class: warning
-- **Reproducción independiente:** no se ha hecho; la imagen de Docker no se ha construido (Docker no está verificado en
-  esta máquina). Falta quién la ejecute, la fecha, el equipo y el $\Delta_{\max}$ medido con {eq}`eq-discrepancia`.
-- **Reproducción de las semillas 6 a 10 y del original:** requiere GPU; las cifras del benchmark del E2 sí se
-  regeneran desde `E3_E2_RESULTADOS` con `experiments/generar_tabla_maestra.py`.
-```
+**Estado.** La reproducción por una persona ajena al diseño con el contenedor no se hizo, de modo que
+$\Delta_{\max}$ no está medido. Lo que sí está hecho es la regeneración, sin GPU y desde sus fuentes, de las cifras
+publicadas ({ref}`sec-anexo-reproduccion`), y la construcción del contenedor del tablero en su CI. Reentrenar las
+semillas 6 a 10 y el original requiere GPU; las cifras del benchmark del E2 se regeneran desde `E3_E2_RESULTADOS` con
+`experiments/generar_tabla_maestra.py`. La carencia se declara en {ref}`sec-limitaciones`.

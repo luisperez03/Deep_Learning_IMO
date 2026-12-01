@@ -12,10 +12,8 @@ bootstrap por grupos.
 **Predicciones declaradas antes de correr** (se reportarán cumplidas o fallidas): casi toda la ganancia del tercil
 chico viene de C1; el HD95 del tercil chico baja; la ventaja desaparece al quitar C1 y no aparece con C1 sin C2a.
 
-```{admonition} Pendiente
-:class: warning
-- **Tabla de la ablación (8 variantes, dos familias):** requiere los checkpoints de los dos brazos entrenados con 10
-  semillas; saldrá del script de evaluación de variantes (por escribir en `experiments/`, usando
-  `training/entrenar_original.py` y `src/geometria_at.py`).
-- **Dice de validación de las 6 variantes por inferencia:** `MODELO_ORIGINAL_ESTADO.md` lo lista como no hecho.
+```{admonition} Resultados
+:class: note
+La ablación se evaluó en test con los 20 checkpoints de los dos brazos (`test_final/inferencia_test_original.py`, las
+nueve variantes de inferencia). Tablas, efectos y el contraste de cada predicción declarada: {ref}`sec-test-original`.
 ```

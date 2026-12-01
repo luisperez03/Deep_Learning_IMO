@@ -1,12 +1,13 @@
 
+
 <!DOCTYPE html>
 
 
-<html lang="es" data-content_root="./" >
+<html lang="es" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
     <title>Limitaciones &#8212; Entregable 3: UNet-AT y benchmark de segmentación de rótulos HAZMAT</title>
   
@@ -14,85 +15,86 @@
   
   <script data-cfasync="false">
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link href="_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
 
-    <script src="_static/documentation_options.js?v=78d55cf8"></script>
-    <script src="_static/doctools.js?v=9a2dae69"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
-    <script>let toggleHintShow = 'Haz clic para mostrar';</script>
-    <script>let toggleHintHide = 'Haz clic para ocultar';</script>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js?v=b8b12719"></script>
-    <script src="_static/translations.js?v=d190bf04"></script>
+    <script src="_static/togglebutton.js"></script>
+    <script src="_static/translations.js"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"tex": {"tags": "ams"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '12_limitaciones';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Índice" href="genindex.html" />
     <link rel="search" title="Búsqueda" href="search.html" />
-    <link rel="next" title="Conclusiones del estado verificado" href="13_conclusiones.html" />
+    <link rel="next" title="Conclusiones" href="13_conclusiones.html" />
     <link rel="prev" title="Discusión" href="11_discusion.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="es"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="_static/searchtools.js"></script>
-    <script src="_static/language_data.js"></script>
-    <script src="searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
   
   
-  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
 
   
-  <div id="pst-scroll-pixel-helper"></div>
   
-  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
-    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="search.html"
       method="get">
@@ -100,6 +102,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -107,69 +110,16 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
-
-  <div class="pst-async-banner-revealer d-none">
-  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
-</div>
-
-  
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navegación del sitio">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Búsqueda</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
+</form></div>
   </div>
   
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
   
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Búsqueda</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="En esta página">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
-    </header>
-  
-
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
       
-      
-      
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -182,9 +132,6 @@
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
         <div class="sidebar-primary-item">
-
-  
-    
   
 
 <a class="navbar-brand logo" href="intro.html">
@@ -193,18 +140,10 @@
   
   
   
-  
     <p class="title logo__title">Entregable 3: UNet-AT y benchmark de segmentación de rótulos HAZMAT</p>
   
 </a></div>
-        <div class="sidebar-primary-item">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Búsqueda</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
-        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
@@ -214,7 +153,8 @@
                 </a>
             </li>
         </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Informe</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_introduccion.html">Introducción</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_trabajo_relacionado.html">Trabajo relacionado</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03_metodo.html">Método: UNet-AT</a></li>
@@ -222,15 +162,27 @@
 <li class="toctree-l1"><a class="reference internal" href="05_trazabilidad_e2.html">Trazabilidad de las correcciones del E2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="06_novedad.html">Revisión de novedad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07_resultados.html">Resultados</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20_test_original.html">Test del original: evaluación única</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08_ablacion.html">Ablación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="09_robustez.html">Robustez, eficiencia y calidad (Cuadro 5)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="10_exportacion_dashboard.html">Exportación y tablero de comparación</a></li>
 <li class="toctree-l1"><a class="reference internal" href="11_discusion.html">Discusión</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Limitaciones</a></li>
-<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones del estado verificado</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13_conclusiones.html">Conclusiones</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reproducibilidad y archivo</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="14_reproducibilidad.html">Lista de verificación de reproducibilidad</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15_ficha_modelo.html">Ficha del modelo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19_archivo_autoria.html">Archivo, autoría y anexos</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anexo de historial de la campaña</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="16_compactas_integradas.html">Compactas seleccionadas e inferencia</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18_avance_colab.html">Resultados recibidos de Colab</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Referencias</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="referencias.html">Referencias</a></li>
 </ul>
 
@@ -240,19 +192,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
       
-      <main id="main-content" class="bd-main" role="main">
+      <main id="main-content" class="bd-main">
         
         
 
@@ -261,14 +208,14 @@
           <div class="bd-content">
             <div class="bd-article-container">
               
-              <div class="bd-header-article d-print-none">
+              <div class="bd-header-article">
 <div class="header-article-items header-article__inner">
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</button></div>
+</label></div>
       
     </div>
   
@@ -330,7 +277,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Modo de pantalla completa"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -343,20 +290,26 @@
 </button>
 
 
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="claro/oscuro" aria-label="claro/oscuro" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
+  </button>
+`);
+</script>
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Tema" data-bs-title="Tema"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Claro"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Oscuro"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="Sistema"></i>
-</button>
-
-
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
-</button>
+</label>
 </div></div>
       
     </div>
@@ -376,7 +329,7 @@
                 <h2> Contenido </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#el-estandar-que-exige-el-enunciado-p-3-sin-cambios">1. El estándar que exige el enunciado (p. 3), sin cambios</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lo-que-este-entregable-cumple-y-lo-que-no-declarado-antes-de-correr">2. Lo que este entregable cumple y lo que no, declarado antes de correr</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hallazgo-alternativo-p-47-declarado-antes-de-congelar">3. Hallazgo alternativo (p. 47), declarado antes de congelar</a></li>
@@ -390,22 +343,49 @@
               
                 
 <div id="searchbox"></div>
-                <article class="bd-article">
+                <article class="bd-article" role="main">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="limitaciones">
-<span id="sec-limitaciones"></span><h1>Limitaciones<a class="headerlink" href="#limitaciones" title="Link to this heading">#</a></h1>
-<p>El documento recuperado <code class="docutils literal notranslate"><span class="pre">experiments/estandar.md</span></code> se incluye como antecedente. Su declaración de congelamiento con <code class="docutils literal notranslate"><span class="pre">e3-protocolo</span></code> no está verificada en el checkout local. Las carencias identificadas siguen abiertas; no se interpreta el antecedente como certificación de cumplimiento.</p>
-<blockquote>
-<div><p>es un tope condicionado a R1 y R2 según el enunciado, no una nota garantizada. La potencia y la familia
-completa deben revisarse antes de una campaña confirmatoria. Véase <code class="docutils literal notranslate"><span class="pre">../../AUDITORIA_CIERRE_E3.txt</span></code>.</p>
-</div></blockquote>
+<span id="sec-limitaciones"></span><h1>Limitaciones<a class="headerlink" href="#limitaciones" title="Permalink to this heading">#</a></h1>
+<p>El estándar del E3 se escribió y congeló antes de las corridas (etiqueta <code class="docutils literal notranslate"><span class="pre">e3-protocolo-v2</span></code>, verificada en CI por
+<code class="docutils literal notranslate"><span class="pre">experiments/verificar_congelamiento.py</span></code>); se reproduce abajo sin cambios. Frente a él, el resultado final es:</p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Requisito del enunciado</p></th>
+<th class="head"><p>Estado al cierre</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1. Propiedad demostrada con supuestos y verificación numérica</p></td>
+<td><p>Cumplido: teorema de inversión exacta y pruebas numéricas (<a class="reference internal" href="03_metodo.html#sec-teorema"><span class="std std-ref">Teorema de inversión exacta</span></a>); sin revisión formal independiente</p></td>
+</tr>
+<tr class="row-odd"><td><p>2. Tres conjuntos de datos adicionales</p></td>
+<td><p>No cumplido: no se corrieron</p></td>
+</tr>
+<tr class="row-even"><td><p>3. Superioridad frente a los diez rivales con Holm y tres pruebas</p></td>
+<td><p>No cumplido: UNet-AT no supera a ninguno; cinco son mejores (<a class="reference internal" href="20_test_original.html#sec-test-original"><span class="std std-ref">Test del original: evaluación única</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4. Mejor en al menos 2 de 3 conjuntos adicionales</p></td>
+<td><p>No cumplido: depende del punto 2</p></td>
+</tr>
+<tr class="row-even"><td><p>5. Adecuación y robustez a la prueba elegida</p></td>
+<td><p>Adecuación cumplida (supera a la máscara vacía y a la mayoritaria, Dice 0; <code class="docutils literal notranslate"><span class="pre">experiments/adecuacion_trivial.py</span></code>); la robustez a la prueba se cumple por construcción: cada contraste decide con el p máximo de las tres pruebas tras Holm</p></td>
+</tr>
+<tr class="row-odd"><td><p>6. Potencia de 0,90 y al menos 10 semillas</p></td>
+<td><p>No cumplido: 10 semillas en todos los modelos, pero con la varianza de validación 9 de los 10 contrastes necesitan más (7 de 10 con la de test; <code class="docutils literal notranslate"><span class="pre">experiments/potencia_e3.json</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Como estaba declarado de antemano, R3 no queda demostrada y el tope de nota es 4,0. El texto congelado dice «7 de los
+10 contrastes» en el punto 6: ese número corresponde a la tabla de test; con la de validación, que es la que da el
+rango de 10 a 48 semillas que cita el mismo párrafo, son 9.</p>
 <blockquote>
 <div><p><strong>Trazabilidad.</strong> Escrito el 2026-11-23, antes de entrenar el modelo original y antes de las semillas 6 a 10 de los
 rivales. Fuente: enunciado del E3 (p. 3, 21-27, 42 y 47) y <code class="docutils literal notranslate"><span class="pre">entregable_3/plan.md</span></code> (decisiones del 2026-11-23). Se
 congela con la etiqueta de Git <code class="docutils literal notranslate"><span class="pre">e3-protocolo</span></code> junto con <code class="docutils literal notranslate"><span class="pre">protocolo.md</span></code>. No se reduce después.</p>
 </div></blockquote>
 <section id="el-estandar-que-exige-el-enunciado-p-3-sin-cambios">
-<h2>1. El estándar que exige el enunciado (p. 3), sin cambios<a class="headerlink" href="#el-estandar-que-exige-el-enunciado-p-3-sin-cambios" title="Link to this heading">#</a></h2>
+<h2>1. El estándar que exige el enunciado (p. 3), sin cambios<a class="headerlink" href="#el-estandar-que-exige-el-enunciado-p-3-sin-cambios" title="Permalink to this heading">#</a></h2>
 <p>El modelo original es superior si cumple a la vez:</p>
 <ol class="arabic simple">
 <li><p>Una propiedad demostrada formalmente, con supuestos explícitos y verificación numérica.</p></li>
@@ -418,8 +398,8 @@ familia y tres pruebas por contraste, diferencia mayor que δ, |δ de Cliff| ≥
 </ol>
 </section>
 <section id="lo-que-este-entregable-cumple-y-lo-que-no-declarado-antes-de-correr">
-<h2>2. Lo que este entregable cumple y lo que no, declarado antes de correr<a class="headerlink" href="#lo-que-este-entregable-cumple-y-lo-que-no-declarado-antes-de-correr" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
+<h2>2. Lo que este entregable cumple y lo que no, declarado antes de correr<a class="headerlink" href="#lo-que-este-entregable-cumple-y-lo-que-no-declarado-antes-de-correr" title="Permalink to this heading">#</a></h2>
+<table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Punto</p></th>
 <th class="head"><p>Se hace</p></th>
@@ -450,13 +430,12 @@ familia y tres pruebas por contraste, diferencia mayor que δ, |δ de Cliff| ≥
 </tr>
 </tbody>
 </table>
-</div>
 <p><strong>Por lo tanto, R3 no puede quedar demostrada en este entregable, cualquiera sea el resultado.</strong> El tope de nota es
 4,0, declarado de antemano (p. 42). Si el original sale superior en HAZMAT-13 con las tres pruebas, eso se reporta
 como evidencia en un solo conjunto, no como R3.</p>
 </section>
 <section id="hallazgo-alternativo-p-47-declarado-antes-de-congelar">
-<h2>3. Hallazgo alternativo (p. 47), declarado antes de congelar<a class="headerlink" href="#hallazgo-alternativo-p-47-declarado-antes-de-congelar" title="Link to this heading">#</a></h2>
+<h2>3. Hallazgo alternativo (p. 47), declarado antes de congelar<a class="headerlink" href="#hallazgo-alternativo-p-47-declarado-antes-de-congelar" title="Permalink to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p><strong>Benchmark riguroso</strong> de las 10 redes con 10 semillas, pruebas pareadas por grupo, Holm, tamaños de efecto y
 potencia reportada.</p></li>
@@ -469,15 +448,29 @@ propia base (hipótesis del mecanismo).</p></li>
 </ol>
 </section>
 <section id="otras-limitaciones">
-<h2>Otras limitaciones<a class="headerlink" href="#otras-limitaciones" title="Link to this heading">#</a></h2>
+<h2>Otras limitaciones<a class="headerlink" href="#otras-limitaciones" title="Permalink to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Test observado.</strong> Los rivales se evaluaron en E1 y E2; ahora el comparador visual permite inspeccionar las 218 imágenes. Esta exposición debe declararse en el cierre, sin usarla para ajustar recetas o seleccionar semillas. No se presenta como una evaluación confirmatoria independiente.</p></li>
-<li><p><strong>Un solo conjunto de datos</strong>, con licencia de imágenes sin confirmar (<code class="docutils literal notranslate"><span class="pre">data/DATA_STATEMENT.md</span></code>).</p></li>
+<li><p><strong>Test observado.</strong> Los rivales se evaluaron en test en el E1 y el E2. En el E3 el test se evaluó una sola vez para
+el original, v3 y los rivales, y el comparador visual se habilitó después; ninguna decisión se tomó con test.</p></li>
+<li><p><strong>Test agotado</strong>: cualquier variante nueva necesita datos de test sin usar.</p></li>
+<li><p><strong>Un solo conjunto de datos</strong> (HAZMAT-13, licencia MIT; <code class="docutils literal notranslate"><span class="pre">data/DATA_STATEMENT.md</span></code>).</p></li>
 <li><p><strong>Sin metadatos de adquisición</strong>: la agrupación por similitud perceptual no sustituye la independencia por escena.</p></li>
 <li><p><strong>Supuestos del teorema</strong> violados por los datos reales (píxeles, no convexidad, errores de la red;
-<a class="reference internal" href="03_metodo.html#sec-teorema"><span class="std std-ref">Teorema de inversión exacta</span></a>).</p></li>
+<a class="reference internal" href="03_metodo.html#sec-teorema"><span class="std std-ref">Teorema de inversión exacta</span></a>), y demostración sin revisión formal independiente.</p></li>
+<li><p><strong>Novedad acotada a fuentes abiertas</strong>: no se ejecutaron las búsquedas en Scopus, Web of Science e IEEE Xplore ni la
+verificación por un tercero (<a class="reference internal" href="06_novedad.html#sec-novedad"><span class="std std-ref">Revisión de novedad</span></a>).</p></li>
+<li><p><strong>Procedencia incompleta del E2</strong>: la equivalencia con el <code class="docutils literal notranslate"><span class="pre">etiquetas.py</span></code> histórico no se pudo comprobar porque el
+archivo no se recuperó (<a class="reference internal" href="05_trazabilidad_e2.html#sec-trazabilidad"><span class="std std-ref">Trazabilidad de las correcciones del E2</span></a>).</p></li>
+<li><p><strong>Estudios de robustez no realizados</strong>: perturbaciones, calibración, sensibilidad a <span class="math notranslate nohighlight">\(g_0\)</span>, curva de aprendizaje,
+interpretabilidad y escalamiento de tiempo y memoria con la resolución (<a class="reference internal" href="09_robustez.html#sec-robustez"><span class="std std-ref">Robustez, eficiencia y calidad (Cuadro 5)</span></a>).</p></li>
+<li><p><strong>Reproducción independiente parcial</strong>: las cifras publicadas se regeneran desde sus fuentes sin GPU
+(<a class="reference internal" href="19_archivo_autoria.html#sec-anexo-reproduccion"><span class="std std-ref">Anexo A. Reproducción independiente</span></a>), pero nadie ajeno al diseño reconstruyó el contenedor ni repitió los
+entrenamientos, y no se verificó el determinismo con dos corridas de igual semilla (<a class="reference internal" href="14_reproducibilidad.html#sec-reproducibilidad"><span class="std std-ref">Lista de verificación de reproducibilidad</span></a>).</p></li>
 <li><p><strong>Asimetría de esfuerzo de diseño</strong> del original frente a los rivales (<code class="docutils literal notranslate"><span class="pre">design_log.md</span></code>).</p></li>
-<li><p><strong>Energía solo estimada</strong>, calibración del original solo sobre el núcleo.</p></li>
+<li><p><strong>Energía solo estimada</strong> como cota superior y sobre parte de la campaña (<a class="reference internal" href="14_reproducibilidad.html#sec-reproducibilidad"><span class="std std-ref">Lista de verificación de reproducibilidad</span></a>).</p></li>
+<li><p><strong>Localización por objeto exploratoria</strong>: se definió después de ver test en Dice; describe, no decide.</p></li>
+<li><p><strong>Sin punto de operación común</strong>: cada modelo se comparó con su propio umbral, así que precisión y recall no están
+igualados entre modelos.</p></li>
 </ul>
 </section>
 </section>
@@ -507,10 +500,11 @@ propia base (hipótesis del mecanismo).</p></li>
 
               
               
-              
-              
-                <footer class="prev-next-footer d-print-none">
+                <footer class="bd-footer-article">
                   
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
 <div class="prev-next-area">
     <a class="left-prev"
        href="11_discusion.html"
@@ -526,28 +520,28 @@ propia base (hipótesis del mecanismo).</p></li>
        title="siguiente página">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">siguiente</p>
-        <p class="prev-next-title">Conclusiones del estado verificado</p>
+        <p class="prev-next-title">Conclusiones</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
+</div></div>
+  
 </div>
+
                 </footer>
               
             </div>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
-
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contenido
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#el-estandar-que-exige-el-enunciado-p-3-sin-cambios">1. El estándar que exige el enunciado (p. 3), sin cambios</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lo-que-este-entregable-cumple-y-lo-que-no-declarado-antes-de-correr">2. Lo que este entregable cumple y lo que no, declarado antes de correr</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hallazgo-alternativo-p-47-declarado-antes-de-congelar">3. Hallazgo alternativo (p. 47), declarado antes de congelar</a></li>
@@ -566,14 +560,13 @@ propia base (hipótesis del mecanismo).</p></li>
   <div class="footer-item">
     
 <p class="component-author">
-Por Autores: por completar
+Por Daniel Carbonó y Luis Pérez
 </p>
 
   </div>
   
   <div class="footer-item">
     
-
   </div>
   
   <div class="footer-item">
@@ -593,8 +586,8 @@ Por Autores: por completar
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
 
   <footer class="bd-footer">
   </footer>
