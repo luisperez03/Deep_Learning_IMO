@@ -8,7 +8,7 @@ El código, el protocolo, el libro y las tablas de este entregable están en el 
 metadatos de cita en `e3/CITATION.cff`. No se asignó un identificador persistente (DOI): la versión de referencia es
 el commit que acompaña la entrega.
 
-Cita recomendada: Carbonó Domínguez, D. y Pérez, L. (2026). *Deep_Learning_IMO, Entregable 3: UNet-AT y benchmark de
+Cita recomendada: Carbonó, D. y Pérez, L. (2026). *Deep_Learning_IMO, Entregable 3: UNet-AT y benchmark de
 segmentación de rótulos de mercancías peligrosas (HAZMAT-13)* (versión 1.0.0-e3) [software]. GitHub.
 
 Componentes publicados aparte:
@@ -29,7 +29,7 @@ licencia MIT del conjunto (`datos_test/LICENSE_HAZMAT13`).
 El trabajo es de los dos integrantes. La tabla resume la contribución principal de cada uno por componente; ambos
 revisaron el conjunto y responden por él en la sustentación.
 
-| Componente | Daniel Carbonó Domínguez | Luis Pérez |
+| Componente | Daniel Carbonó | Luis Pérez |
 |---|---|---|
 | Diseño del mecanismo (C1, C2), bitácora de diseño y demostración | Principal | Revisión |
 | Estándar, protocolo congelado y análisis de potencia | Principal | Revisión |
